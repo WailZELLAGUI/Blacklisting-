@@ -1,0 +1,268 @@
+% Section 6 -- Simulating the money phase
+\section{Simulating the money phase}
+\label{sec:bl-sim}
+
+To measure how well the grades separate the involved accounts from the innocent ones, we need exchange accounts whose
+role in each fraud is known. No such data are public. The datasets that exchanges publish describe the market,
+with prices and order books, and contain no deposits, withdrawals or accounts, so they cannot be used to evaluate
+the grades. We therefore generate simulated worlds of the money phase, in which every account that receives money of
+a seed has a known label. Section~\ref{sec:bl-rel-synth} reviewed other simulators of laundering; ours differs in that
+it starts from a blacklisted address and generates, next to the accounts of the fraud, the innocent accounts that
+receive money from the same seed.
+
+A simulator only gives results as good as its settings. For each setting, we therefore state whether it is measured
+on real data, taken from a published source, or set by hand, and Section~\ref{sec:bl-eval-stress} varies the settings
+set by hand to see where the results break. The section follows the path of the money: the world and its accounts
+(Section~\ref{sec:bl-sim-world}), the way from the seed to the exchanges (Section~\ref{sec:bl-sim-money}), the
+accounts involved in the fraud (Section~\ref{sec:bl-sim-involved}), and the innocent accounts
+(Section~\ref{sec:bl-sim-innocent}). Section~\ref{sec:bl-sim-status} sums up the status of every setting.
+
+\subsection{A simulated world}
+\label{sec:bl-sim-world}
+
+In the simulator, a \emph{fraud} is what happens to the money of one seed once the victims have paid it. We do not
+simulate how the victims are deceived, which is the stage that Chapter~\ref{ch:classifeur} addresses; the victims
+appear only through the money they pay to the seed and, for some of them, the money they receive back. A fraud is
+therefore a laundering scenario: the amount stolen, the dates at which the money moves, the pattern that decides
+which accounts receive it and what they do with it (Section~\ref{sec:bl-sim-involved}), and the innocent accounts
+that also receive part of it (Section~\ref{sec:bl-sim-innocent}). The seeds themselves are simulated: each is a
+numbered address, blacklisted at its own listing date, whose amount, pattern and dates are drawn at random. A world
+is fully determined by its number, so that running it again gives the same frauds and the same accounts.
+
+In our reference setting, a world contains five exchanges and 40 frauds, each with its own seed, and runs for 365
+days; time is continuous and counted in hours. Each experiment uses 20 such worlds, so 800 frauds. A world simulates
+the accounts that receive money from at least one seed, since the grades only concern these accounts, together with
+their everyday activity. On average over the 20 worlds of the final test in the reference setting, this gives
+about 1{,}700 accounts, 2{,}000 payments from the seeds, 1{,}700 candidate pairs, of which about 125 are involved in a fraud, and 1.5 million deposits and
+withdrawals over the year, three quarters of them by ordinary customers and about a fifth by shops and payment
+services. Most innocent pairs receive only a few euros: 78\,\% of them receive less than EUR~20. These sizes are those
+of our experiments, not limits of the simulator: it also runs in the browser, on the website of the repository given
+in Section~\ref{sec:bl-intro}, where a reader can create new worlds and change the number of frauds, the fraud
+patterns, the share of the money that reaches the exchanges and other settings.
+
+An ordinary customer receives deposits at a rate drawn for each customer, about one every one to two days on
+average, of a median amount of about EUR~450, and withdraws money in euros or in cryptocurrency. A customer who
+withdraws cryptocurrency sends it either to an address of their own or to one of twenty popular addresses, most of
+which are labeled as an exchange or a known service; the others can create a common destination between innocent
+customers by chance. Each exchange also holds four accounts of shops and payment services, which receive many
+payments and settle them every few days. These amounts, rates and numbers are set by hand. They matter for $\kappa$,
+since the everyday income of a customer is what dilutes the money of a seed, and the final test also uses worlds in
+which they are halved and doubled (Section~\ref{sec:bl-eval-protocol}).
+
+Each account belongs to one person, and a person can hold accounts at several exchanges. An account carries the two
+keys of Section~\ref{sec:bl-co-share}. When a person opens a further account, it uses a different identity document
+in 20\,\% of the cases. Each account carries the key made of the name and the date of birth of its owner in 95\,\% of
+the cases, so that two accounts of one person share this key in about 90\,\% of the cases. Both rates are set by
+hand; Section~\ref{sec:bl-eval-stress} varies them.
+
+Each fraud steals an amount $F(s)$, drawn from a log-normal distribution with a median of EUR~30{,}000 and a standard
+deviation of 1.2 on the logarithmic scale, kept between EUR~500 and EUR~2 million. This size is set by hand. The
+phishing addresses of our real data are much smaller, with a median of EUR~1{,}874 (Section~\ref{sec:bl-real}), and
+Section~\ref{sec:bl-eval} also reports worlds in which the sizes are drawn from these real addresses. In our worlds,
+the authority knows the amount stolen, so that $\hat F(s) = F(s)$.
+
+\subsection{From the seed to the exchanges}
+\label{sec:bl-sim-money}
+
+The timing of each fraud is measured on real data. For each simulated seed, we draw one real phishing address of the
+ScamSniffer list (Section~\ref{sec:bl-real}) and copy two of its delays: the time between the first payment it
+received and its listing date, and the times at which its money reached deposit addresses of exchanges. We draw among
+the 199 addresses whose money reached at least one deposit address; their median delay to listing is 10.5 days,
+against 6.1 days over all 551 addresses of the list. The simulated seed receives the money of its victims, is listed
+after the first delay, and pays the exchange accounts at the times of the second. A variant takes the listing date
+from the addresses frozen by Tether, which are listed later (Section~\ref{sec:bl-eval}).
+
+The money then follows the routes of Section~\ref{sec:bl-framework}. In a share of the frauds, the seed first sends
+its money to a collector wallet, which passes it on one to three days later, a delay set by hand. This share is
+drawn for each world between 26.7 and 71.2\,\%: among the phishing addresses of our real data, 26.7\,\% sent at least
+99\,\% of their money to a single address, and 71.2\,\% sent at least half of it. When the money goes through a
+collector, the trace can also be lost there, in 8.9\,\% of the cases, as for 26 of the 293 phishing addresses that we
+examined for this purpose. The accounts then still receive the money, but the exchange cannot trace it back to the
+seed, so it counts as ordinary income.
+
+Not all the stolen money reaches an exchange. The seed sends between 80 and 95\,\% of the amount stolen to the
+people who handle it, a range set by hand, and half of this money goes to the five exchanges of the world, which we
+treat as the exchanges taking part in the protocol; the rest leaves through routes we do not follow. Chainalysis
+reports that more than half of illicit funds reached centralized exchanges since
+2019~\cite{chainalysis2024laundering}, a figure we know only from its press release. Since this share covers all
+centralized exchanges, we read it as an upper bound for the exchanges of the protocol, and the final test also uses
+30\,\%. It also uses 86\,\%: in the first version of their study, Griffin and Mei traced USD~4.3 billion of the
+more than 5 billion that the addresses reported by pig-butchering victims received to exchanges, within at most five
+hops, so up to about 86\,\%~\cite{griffin2024v1} (Section~\ref{sec:bl-eval-protocol}).
+The money that leaves through routes we do not follow still counts in $O(s)$, so it lowers the share $\sigma$ of
+every account.
+
+Finally, a fraud never sends more than it stole. When the payments of a seed to the involved and innocent accounts
+add up to more than $F(s)$, all of them are scaled down in the same proportion. An earlier version of the simulator
+lacked this rule and paid the innocent accounts on top of the money stolen in 83\,\% of the frauds; we found the
+error and corrected it before the final test.
+
+\subsection{The accounts involved in a fraud}
+\label{sec:bl-sim-involved}
+
+Each fraud follows one of eight laundering patterns, drawn at random with equal chances
+(Table~\ref{tab:bl-patterns}), which combine the involved accounts of Section~\ref{sec:bl-fw-actors}. Three of them can
+spread the money over several exchanges: the fraudster's own accounts in T3, and the mules in T5 and T7, whose
+exchange is drawn for each mule. A ninth pattern of earlier versions, T6, sent the money of the other patterns through a collector wallet; the collector is now a setting of its
+own, applied to every pattern (Section~\ref{sec:bl-sim-money}).
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{The laundering patterns of the simulator. $k$ is the number of payments or mules, drawn between 2 and 10.}
+  \label{tab:bl-patterns}
+  \begin{tabular}{lp{11.2cm}}
+    \hline
+    Pattern & Who receives the money \\
+    \hline
+    T1 & one account of the fraudster, in one payment \\
+    T2 & one account of the fraudster, in $k$ payments \\
+    T3 & accounts of the fraudster at several exchanges, opened under the same identity, in $k$ payments \\
+    T4 & $k$ mules at one exchange \\
+    T5 & $k$ mules, each at an exchange drawn at random \\
+    T7 & $k$ mules, each at an exchange drawn at random, whose accounts are busy and who wait about two days
+      before passing the money on \\
+    T8 & a professional launderer, whose account serves several frauds, in one to three payments \\
+    T9 & an old, active account of the fraudster, in small monthly payments over three to six months \\
+    \hline
+  \end{tabular}
+\end{table}
+
+The patterns, their equal chances and the values in the table, such as the number $k$ of payments or mules, are set
+by hand, as are the details below that are not attributed to a source. How the money is split between the accounts
+of a fraud is also drawn for each fraud. The payments are unequal by up to 80\,\%, and they are made within a window
+of 24 hours for the mules, 48 hours for T3 and 72 hours for T2 and T8, multiplied for each fraud by a factor drawn
+between 1/24 and 7: the mules of a fraud are thus paid within one hour to seven days, and the accounts of the
+fraudster or of the launderer within up to three weeks. No source gives these values.
+
+The mules of T4 and T5 pass the money on quickly. The time before such a mule sends the money onwards follows the
+data of a British bank reported by RUSI: about 28\,\% of the money leaves within 15 minutes, a further 25\,\% within
+an hour, and less than 15\,\% is still there after 24 hours~\cite[p.~7]{westmore2025mules}. Within each of the first
+two intervals the delays are uniform; from one hour to 24 hours and from 24 hours to seven days they are spread evenly
+on a logarithmic scale, and the last part leaves within seven days, a bound set by hand.
+Half of these mules send the money as cryptocurrency to an address of the fraud, which creates the common
+destination of Section~\ref{sec:bl-gr-link}, and the other half withdraw it in euros; this half is set by hand, and
+Section~\ref{sec:bl-eval-stress} varies it from none to all of the mules. Most mule accounts are not new: in the same
+bank data, about 60\,\% of the accounts of known mules were more than one year old~\cite[p.~7]{westmore2025mules}. We
+therefore draw for each world a share of new accounts among these mules between 25 and 50\,\%, a range set by
+hand. In the bank data, roughly 40\,\% of the accounts were younger than one year, a wider class than our new
+accounts; the data therefore do not fix our share, and our range also covers worlds with more new accounts than they
+suggest. A new account is opened up to 20 days before the fraud
+and is almost unused otherwise; the other mules are customers recruited with their existing account, whose everyday
+income dilutes the money of the fraud, as $\kappa$ measures. The mules of T7 differ on all three points: they hold
+busy existing accounts, wait about two days on average before moving the money, and withdraw it in euros.
+
+The fraudster keeps the money longer. The time before the fraudster moves money out of an own account is drawn from
+the holding times of the 129 real scam addresses of the BLTE dataset~\cite{blte}. The fraudster then withdraws the
+money in euros or, in one case out of five, sends it as cryptocurrency to an address of their own. Half of the
+accounts of the fraudster are old accounts with everyday activity, the others are opened 1 to 200 days before the
+fraud; Section~\ref{sec:bl-eval-stress} varies this share, and T9 always uses an old account, which receives
+EUR~400 a month. A world holds three professional launderers, whose busy accounts receive the money of several
+frauds and of other customers, and send everything onwards every six hours.
+
+The simulator also generates the paid helpers of Section~\ref{sec:bl-fw-actors}, with the label $\bot$: in every
+fraud, the seed pays up to three ordinary customers for a service, and in 30\,\% of the frauds it pays one to three
+of them a monthly salary. In half of the frauds with an account of the fraudster, this account pays one to three
+further people, who are outside the scope of the method (Section~\ref{sec:bl-fw-io}).
+
+\subsection{The innocent accounts}
+\label{sec:bl-sim-innocent}
+
+Every fraud also pays innocent accounts, of the kinds described in Section~\ref{sec:bl-fw-actors}. Only the refunds
+to victims are measured; the other kinds, their frequencies and their amounts are set by hand. Unless stated
+otherwise, the amounts below are fixed in euros and do not grow with the size of the fraud.
+
+Victims receive money back in 17\,\% of the frauds, the share of the 129 scam addresses of the BLTE dataset that paid
+back at least one of their victims~\cite{blte}. The number of victims paid back in a fraud and the share of the fraud
+that each receives are drawn from the same addresses: most paid back a single victim, a few paid back dozens, and the
+median refund is about 0.1\,\% of the money of the address, but one in ten exceeds 4.6\,\%. In 15\,\% of the frauds, the seed also pays three to
+eight victims apparent returns, as in a Ponzi-like scheme: each paid 2 to 10\,\% of the fraud and receives between
+half and one and a half times what they paid. A victim pays the seed from their account at the exchange in 70\,\% of
+the cases, and from elsewhere otherwise, which the signal $v$ cannot see (Section~\ref{sec:bl-gr-inside}); this
+share is set by hand, and Section~\ref{sec:bl-eval-stress} varies it.
+
+In half of the frauds, the fraudster sells part of the stolen cryptocurrency to two to ten P2P buyers, each of whom
+receives between EUR~300 and EUR~3{,}000. A buyer resells what they buy within hours with a probability of one half,
+or if they already sell every deposit quickly (below), so that about two thirds of the buyers do. Each fraud also
+pays one to three shops or payment services, each 0.5 to 3\,\% of the fraud. In 30\,\% of the frauds, the seed sends
+a large amount, 5 to 15\,\% of the fraud, to one ordinary customer, to cast suspicion on them. Three kinds of
+customers receive small or regular amounts: in 30\,\% of the frauds, 20 to 200 customers receive dust of EUR~1 to
+EUR~20; in 20\,\% of the frauds, one to three customers receive EUR~100 to EUR~300 every month as decoys; and in
+20\,\% of the frauds, a landlord receives a monthly rent of EUR~500 to EUR~1{,}500. These monthly payments, like the
+salaries of the paid helpers, last three to six months.
+
+Apart from the shops and payment services, all these innocent accounts are ordinary customers with the everyday
+activity of Section~\ref{sec:bl-sim-world}. Among all the ordinary customers, 35\,\% sell every deposit within a few hours, as
+some traders do; this share, set by hand, decides how often an innocent account passes the condition on $\pi$.
+
+\subsection{What is measured, sourced or set by hand}
+\label{sec:bl-sim-status}
+
+Table~\ref{tab:bl-sim-status} sums up the settings of the reference world and their status. Five are measured on
+real data, two come from published sources, and the others are set by hand. Section~\ref{sec:bl-eval-protocol}
+describes the twelve settings of the final test, which change the size of the frauds, the share of the money that
+reaches the exchanges, the P2P sales, the amounts paid to the innocent accounts, and the activity of the customers
+and the payments between them; Section~\ref{sec:bl-eval-stress} varies the
+other settings marked in the last column, one at a time, to see where the results break, and adds innocent accounts
+that receive a large share of a fraud or are paid at two exchanges.
+
+\begin{table}[t]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \caption{Settings of the reference world. Status: M, measured on real data; S, taken from a published source; H, set
+    by hand. Last column: whether the final test or the breaking points vary the setting.}
+  \label{tab:bl-sim-status}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{5.0cm}cc@{}}
+    \toprule
+    Setting & Value & Status & Varied \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textbf{World} (Section~\ref{sec:bl-sim-world})} \\
+    Exchanges, frauds, duration & 5; 40 per world; 365 days & H & no \\
+    Activity of ordinary customers & a deposit every 1--2 days, median EUR~450 & H & yes \\
+    Customers who sell every deposit & 35\,\% & H & no \\
+    Different identity document & 20\,\% of further accounts & H & yes \\
+    Name and date-of-birth key & 95\,\% of the accounts & H & yes \\
+    Amount stolen $F(s)$ & log-normal, median EUR~30{,}000 & H & yes \\
+    Amount known to the authority & $\hat F(s) = F(s)$ & H & yes \\
+    \addlinespace
+    \multicolumn{4}{@{}l}{\textbf{From the seed to the exchanges} (Section~\ref{sec:bl-sim-money})} \\
+    Listing delay and pay-out times & 199 ScamSniffer addresses & M & yes \\
+    Collector wallet & 26.7--71.2\,\% of the frauds & M & no \\
+    Trace lost at the collector & 8.9\,\% & M & no \\
+    Share sent to the handlers & 80--95\,\% & H & no \\
+    Share reaching the exchanges & 50\,\% & S & yes \\
+    \addlinespace
+    \multicolumn{4}{@{}l}{\textbf{Involved accounts} (Section~\ref{sec:bl-sim-involved})} \\
+    Patterns and their chances & T1--T9 except T6, equal & H & no \\
+    Number $k$ of payments or mules & 2--10 & H & yes \\
+    Split and timing of the payments & up to 80\,\% unequal, 1 hour to 7 days & H & yes \\
+    Speed of the mules & RUSI curve, shape between its points by hand & S, H & no \\
+    Mules sending to a common address & 50\,\% & H & yes \\
+    New mule accounts & 25--50\,\% & H & no \\
+    Holding time of the fraudster & 129 BLTE addresses & M & no \\
+    Old, active account of the fraudster & 50\,\% & H & yes \\
+    \addlinespace
+    \multicolumn{4}{@{}l}{\textbf{Innocent accounts} (Section~\ref{sec:bl-sim-innocent})} \\
+    Refunded victims & 17\,\% of the frauds, from BLTE & M & no \\
+    Victims paying from their account & 70\,\% & H & yes \\
+    Ponzi-like returns & 15\,\% of the frauds & H & no \\
+    P2P buyers & half of the frauds, EUR~300--3{,}000 & H & yes \\
+    Shops, framed customers, dust, decoys, landlords & Section~\ref{sec:bl-sim-innocent} & H & yes \\
+    Popular addresses, launderers, monthly payments, paid helpers & Sections~\ref{sec:bl-sim-world}--\ref{sec:bl-sim-innocent} & H & no \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The simulator leaves out three things on purpose. It does not run the cryptography of the protocol: it links the
+accounts whose keys would give the same pseudonym, which is what the protocol computes. It does not let a fraudster
+pay the seed from an own account to obtain $v = 1$, nor adapt in any other way to the grades
+(Section~\ref{sec:bl-discussion}). And in the reference world, ordinary customers do not send money to each other, so
+that only the money of the frauds links their accounts. One setting of the final test lets 30\,\% of their deposits
+come from other customers; with the real sizes of frauds, it lowers the precision of G2 by about two points at
+$\tau + 90$ days (Section~\ref{sec:bl-eval-protocol}).
+
+A large language model, Claude Opus~5.5 (Anthropic), helped in two ways. It proposed laundering scenarios, which we
+then checked one by one and kept only when they were plausible. And when we found no source or measurement for a
+value, we set it ourselves or with its help; these are the values marked H in Table~\ref{tab:bl-sim-status}, the most important
+of which Section~\ref{sec:bl-eval-stress} varies.

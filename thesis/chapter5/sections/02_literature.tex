@@ -1,0 +1,200 @@
+% Section 2 -- Literature review (humanizer pass done 30 Nov 2026)
+\section{Literature review}
+\label{sec:bl-related}
+
+This chapter draws on three lines of research. The first follows illicit funds across public blockchains, up to the
+point where they reach an exchange. The second detects, inside financial institutions, the accounts that launder
+money, including those of money mules. The third lets institutions share what they know about suspicious accounts
+without exposing their other customers. Since labeled data on laundering are rarely available, we also review how
+previous work has used synthetic data. The fraud schemes themselves, and the steps that lead a victim to pay, are
+described in Chapter~\ref{ch:TODO}; this section only covers what happens to the money once it has been paid.
+
+\subsection{Tracing illicit funds on blockchains}
+\label{sec:bl-rel-tracing}
+
+On a public blockchain every transaction is visible, so the funds that leave a scam address can be followed from one
+address to the next. The difficulty starts when an address holds both stolen and clean funds and then makes several
+payments: a rule must decide which payments carry the stolen money. Möser et al.\ looked at the question from the
+side of a merchant or a service. If authorities had the histories of stolen coins blacklisted, how likely is it that
+coins received today will be blacklisted later? They proposed a risk model and a way to predict this risk from public
+data, with preliminary results on known thefts, but the small number of events kept them from calibrating the
+model~\cite{moser2014risk}. The two usual taint rules either mark every output of a mixed address as tainted
+(\emph{poison}) or spread the taint in proportion to the amounts (\emph{haircut}). On past Bitcoin thefts, Anderson
+et al.\ found that haircut spreads the taint very widely, with fewer than a quarter of accounts left untouched. They
+proposed instead first-in, first-out (FIFO), the rule of Clayton's case, in which an English court held in 1816 that
+the first funds paid into a running account are the first paid out~\cite{claytonscase1816}, and argued that exchanges
+could apply FIFO tracing under existing law with only minor changes~\cite{anderson2018redux}. Courts do not always
+follow this rule: for the proceeds of an advance-fee fraud, the High Court declined to apply it, because tracing the
+payments out of a bank account would have been extremely onerous, and shared the funds among the victims in
+proportion instead~\cite{commerzbank2004}. We use FIFO on the blockchain and inside exchange accounts as a tracing
+convention (Section~\ref{sec:bl-framework}) and come back to this choice in Section~\ref{sec:bl-discussion}.
+
+Tracing also requires knowing which addresses belong to the same entity. On Bitcoin, Meiklejohn et al.\ grouped
+addresses with two heuristics, addresses spent together as inputs of one transaction and one-time change addresses,
+and named many of the resulting clusters by transacting themselves with exchanges, wallet services and vendors. They
+could then follow stolen bitcoins and the funds of the Silk Road marketplace to known
+services~\cite{meiklejohn2013fistful}. Ethereum uses accounts rather than unspent outputs, so these heuristics do not
+carry over. Victor proposed three heuristics for Ethereum, based on exchange deposit addresses, on participation in
+several airdrops, and on token authorizations; together they cluster about 17.9\,\% of the active accounts, and the
+deposit address heuristic is the most effective~\cite{victor2020clustering}. An exchange typically gives each customer
+a deposit address that forwards what it receives to a wallet of the exchange. We use this forwarding pattern only to
+recognize deposit addresses in our real data, where we see the blockchain from outside the exchanges
+(Section~\ref{sec:bl-real}); an exchange that applies our method already knows its own deposit addresses.
+
+More recent work follows laundering at a larger scale. Starting, as we do, from known malicious addresses, Wu et al.\
+identify the addresses that launder the proceeds of Ethereum heists, divide laundering into three phases, and show
+that the methods have become more elaborate, up to creating counterfeit tokens and posing as
+speculators~\cite{wu2024assetflows}. Longer and better hidden paths are one reason why a trace can be lost before it
+reaches an exchange. Moving the funds to another blockchain does not necessarily break the trace: Lin et al.\ link the
+two sides of transfers through decentralized bridges, with an F1 score of 94.9\,\% in the forward direction on twelve
+bridges, and apply their tool to laundering cases~\cite{lin2025trackandtrace}. For phishing on Ethereum, the fraud
+behind our real data, Chen et al.\ measured 130{,}637 phishing transactions and more than \$341.9~million in losses
+over 300 days, and found that five groups caused 40.7\,\% of the losses and that the stolen funds are cashed out
+following recurring patterns~\cite{chen2025ptxphish}. When a few groups run many phishing addresses, the same account
+can receive money from several of them, which is one of the signals our grades use.
+
+These works stop at the deposit address. Which customer owns the account behind it, whether the money is sold, and
+where it is withdrawn are known only to the exchange, and none of these studies grades the accounts that receive the
+money. Our work starts at this boundary and looks at these accounts from inside the exchange.
+
+\subsection{Laundering, cash-out and money mules}
+\label{sec:bl-rel-mules}
+
+Griffin and Mei traced the crypto flows of pig-butchering scams, starting from addresses reported by victims. On
+Ethereum, the funds were largely converted into Tether and left through large exchanges; the authors estimate that
+about \$27.8~billion a year flowed into suspicious exchange deposit accounts between 2021 and
+2023~\cite{griffin2024slavery}. They also document small payments that scammers send back to victims to gain their
+trust. Such payments mean that the account of a victim can receive money from the scam address, which is why our
+simulator includes refunded victims among the innocent receivers (Section~\ref{sec:bl-sim}).
+
+Many frauds rely on money mules, people who receive stolen money on their own account and pass it on. Using
+transaction data from Lloyds Banking Group between June and August 2024, Westmore and Owen found that nearly 28\,\% of
+the money left known mule accounts within 15 minutes, a further 25\,\% within an hour, and that less than 15\,\%
+remained after 24 hours. Mule accounts were not all new: about 60\,\% were older than one
+year~\cite{westmore2025mules}. In a review of 35 UK firms, the Financial Conduct Authority found that the money is
+usually cashed out from the second to the fifth mule account, after it has been split into smaller payments, and asked
+firms to look at networks of accounts rather than at single accounts~\cite{fca2026mules}. These findings inform two
+settings of our simulator, the speed at which mules pass the money on and the share of recently opened mule accounts
+(Section~\ref{sec:bl-sim}), and they explain why the age of an account is not one of our signals. They also mark a
+limit of our method: it grades the first exchange accounts that receive the money of a seed, and the accounts further
+down a chain of mules are outside its scope (Section~\ref{sec:bl-discussion}).
+
+Other work detects laundering directly, increasingly with graph learning. On public blockchain data, Weber et al.\
+released the Elliptic dataset of about 200{,}000 Bitcoin transactions, about 2\,\% of them labeled illicit, and found
+that a random forest outperformed graph convolutional networks~\cite{weber2019elliptic}. The labels describe
+transactions rather than account holders, and the result suggests that well-chosen features matter at least as much
+as the model. Li et al.\ detect laundering spread across many ordinary participants on TRON, a pattern close to a
+network of mules, again from the blockchain alone~\cite{li2025mccld}. Closer to our setting, two banks have studied
+their own accounts. At DNB, Norway's largest bank, Johannessen and Jullum trained a heterogeneous graph neural network
+on real customer transactions and business roles~\cite{johannessen2025hetgnn}, and at NatWest, Tare et al.\ used
+embeddings of a bank-wide transaction graph to rank accounts in a money mule detection model~\cite{tare2025graphsage}.
+
+These studies work inside a single institution, or on the blockchain alone, and look for suspicious accounts with no
+starting point. The bank studies also learn from real labeled accounts, which are not public and could not be shared
+for our evaluation. Our grades start from a known fraud, consider only the accounts that received its money, and
+combine what several exchanges see. They use rules that an analyst can read, and they are built to separate the
+accounts involved in the fraud from the innocent accounts that also received its money, such as refunded victims and
+P2P buyers.
+
+\subsection{Synthetic data for anti-money laundering}
+\label{sec:bl-rel-synth}
+
+Real laundering data are rarely available to researchers, since financial institutions cannot share the transactions
+of their customers~\cite{altman2023amlworld}. Synthetic data offer a way around this, and the term covers two
+different practices. Synthetic data can be generated by a model from a real dataset, so that the data can be shared
+without exposing the people in it; guides such as that of Singapore's Personal Data Protection Commission address
+this case and its risks of re-identification~\cite{pdpc2024synthetic}. Synthetic data can also be simulated without
+any real dataset, from knowledge of how the actors behave. Our data are of the second kind: no account-level exchange
+data exist to start from, so our simulator generates the money phase from stated assumptions.
+
+Anti-money laundering research mostly uses the second kind. In AMLworld, Altman et al.\ simulate a world in which some
+agents launder illicit income, so that the label of every transaction is known~\cite{altman2023amlworld}. IBM's AMLSim
+simulates bank transactions for anti-money laundering research~\cite{amlsim}, SAML-D generates transactions from 28
+laundering typologies designed with input from specialists~\cite{oztas2023samld}, AMLgentex, developed with two
+Swedish banks, spreads laundering over several banks~\cite{ostman2025amlgentex}, and Truman uses agents driven by
+large language models~\cite{kute2025truman}. Our simulator follows the same principles: every account has a known
+role, frauds follow a set of laundering schemes in the manner of typologies, and the money can reach several
+institutions, here several exchanges.
+
+On the crypto side, Srivasthav P and Apte built a simulator of Bitcoin-like transactions from case studies of
+accounts reported by OFAC and the US Department of Justice. It covers placement, layering and integration with
+entities such as mixers, exchanges, mules, peer-to-peer trades through escrow and licit users, who may receive small
+amounts from illicit accounts as a way to blur the trail~\cite{srivasthav2025beyond}. Exchanges appear there as sets
+of addresses on the blockchain, and the accounts of their customers are not modeled. Models trained on these data
+reach near-perfect scores on synthetic test data and recognize the 116 Bitcoin accounts of the Lazarus group listed by
+OFAC, a test that contains only illicit accounts and therefore says nothing about false alerts on real data.
+
+None of the simulators above models the accounts that customers hold at exchanges. Our simulator also includes licit
+accounts that receive small amounts from the scam address, as Srivasthav P and Apte do, and the minimum amount
+required by our grades keeps them out (Section~\ref{sec:bl-grading}). It adds innocent receivers that none of these
+simulators includes: refunded victims, P2P buyers, and customers to whom the fraudster sends a large amount to cast
+suspicion on them, all of whom can receive a large share of the money of a scam.
+
+Synthetic data also carry a known risk. Chen et al.\ observe that benchmarks built by injecting fixed laundering
+patterns favor static structural motifs and give overly optimistic assessments of robustness~\cite{chen2026transxion}.
+The risk applies to us in part. Every quantity in our simulator, from the number of accounts that receive the money
+of a fraud to the share each one receives and the time a mule keeps it, is drawn at random from a range, and the main
+assumptions change from one test world to another. The laundering schemes themselves, however, form a fixed set that
+we wrote, and a method can look good on a simulator that encodes the patterns it was designed to find. We address
+this in four ways. First, Section~\ref{sec:bl-sim} gives each setting of the simulator with its origin,
+whether measured on real data, taken from a published source, or set by hand. Second, Section~\ref{sec:bl-eval-protocol} sets
+the thresholds on one group of simulated worlds, tests them once on twelve others, and reports the precision of every
+grade together with the share of involved accounts it finds. Third, Section~\ref{sec:bl-eval-stress} pushes each
+assumption until the method breaks down. Finally, the code of the simulator is public, so that every assumption can
+be checked.
+
+\subsection{Information sharing between institutions}
+\label{sec:bl-rel-sharing}
+
+Laws already let financial institutions share information about suspected money laundering, under conditions. In
+the United States, section~314(b) of the USA PATRIOT Act gives eligible institutions a safe harbor from liability
+when they share such information with each other. Each institution must first notify FinCEN, with a new notice every
+year, take reasonable steps to check that the other institution has done the same, and use the information only for
+the purposes the rule allows~\cite{cfr1010540}. In the European Union, Article~75 of the Anti-Money Laundering
+Regulation, which applies from 10 July 2027, provides for partnerships in which obliged entities exchange information
+when this is strictly necessary. The partners must notify their supervisors, who check that a data protection impact
+assessment has been carried out, and information on suspicious transactions can be shared only with the agreement of
+the financial intelligence unit that received the report~\cite{amlr2024}.
+
+The crypto industry has also built its own network. In Beacon Network, launched by TRM Labs in August 2025 with
+Binance, Coinbase, Kraken and OKX among its founding members, verified investigators flag illicit addresses, the
+funds are traced automatically, and a member receives an alert when flagged funds reach it~\cite{trm2025beacon}. As
+publicly described, Beacon works on addresses and alerts, much like the blacklist we assume; it is not described as
+telling exchanges whether the accounts that received the funds at different exchanges belong to the same person.
+Answering that question requires comparing customers, and doing so in the clear would show each exchange the
+identity of the customers of the others, including those who received the money innocently.
+
+Privacy-enhancing technologies limit what has to be disclosed when institutions analyze data together, and Li et
+al.\ survey their use for financial intelligence~\cite{li2024privtechfinintel}. With secure multi-party computation,
+van Egmond et al.\ propagate risk over the joint transaction graph of several banks without any bank revealing its
+transactions to the others~\cite{vanegmond2024ppaml}. Federated learning trains a model while each institution keeps
+its data: Kanamori et al.\ evaluated it for the detection of fraudulent transactions across five Japanese
+banks~\cite{kanamori2022ppfl}. Starlit, by Abadi et al., combines vertical federated learning with private set
+intersection, which lets a payment network and banks find their common customers without disclosing the rest of their
+records, and with differential privacy on the account-level flags they share~\cite{abadi2025starlit}. Keeping the raw
+data in place does not stop every leak, since the model updates or learned representations that the parties
+exchange can still reveal information about the data. Closest
+to our setting, Commey et al.\ let crypto exchanges share learned representations of the accounts at the boundary of
+their networks, and their own analysis shows that these representations can be partly inverted to recover
+information about the accounts~\cite{commey2026fedgraphvasp}.
+
+Our protocol relies on a simpler primitive. An oblivious pseudorandom function (OPRF) lets a client obtain the output
+of a keyed function on its input without the key holder seeing the input or the client learning the
+key~\cite{freedman2005oprf}; it is now standardized~\cite{rfc9497}. In our design, the authority that keeps the
+blacklist holds the key, and each exchange obtains for each account in G1 a pseudonym of the account holder for the
+case at hand, without the authority seeing the identity. The same person receives the same pseudonym at every exchange
+for the same case, so exchanges can find the customers they share and nothing else (Section~\ref{sec:bl-collab}). Unlike
+the federated approaches above, the protocol trains no model. To our
+knowledge, no previous work matches the customers of several exchanges in this way, starting from a blacklisted
+address and with the authority that keeps the blacklist as the holder of the key.
+
+\subsection{Positioning}
+\label{sec:bl-rel-position}
+
+Each line of work above covers part of our problem. Tracing studies start from a known fraud but stop at the deposit
+address, outside the exchange. Detection methods inside banks see the accounts but start from no known fraud and
+work within a single institution, and privacy-preserving collaborations join several institutions to train models or
+compute scores rather than to find a shared customer. Our work combines these elements: it starts from a blacklisted
+address, grades the accounts that received its money from inside each exchange, lets exchanges find the customers
+they share without revealing the others, and separates the accounts involved in the fraud from the innocent accounts
+that also received its money.

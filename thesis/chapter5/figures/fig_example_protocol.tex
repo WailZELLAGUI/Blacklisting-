@@ -1,0 +1,130 @@
+% Figure for Section 4.4: an example of the grades, each exchange alone.
+% Needs: tikz (positioning, fit, backgrounds, arrows.meta, calc, decorations.pathreplacing), xcolor, pifont, eurosym.
+\definecolor{blInv}{HTML}{D55E00}
+\definecolor{blInn}{HTML}{0072B2}
+\definecolor{blSeed}{HTML}{B2182B}
+\definecolor{blYes}{HTML}{009E73}
+\definecolor{blAuth}{HTML}{009E73}
+  \begin{tikzpicture}[
+      font=\small,
+      acc/.style={rounded corners=3pt, minimum width=1.95cm, minimum height=0.75cm, align=center,
+                  text=white, font=\small\bfseries},
+      inv/.style={acc, fill=blInv},
+      inn/.style={acc, fill=blInn},
+      exch/.style={rounded corners=6pt, fill=black!5, draw=black!30, inner xsep=7pt, inner ysep=7pt},
+      exlab/.style={font=\footnotesize\bfseries, text=black!60},
+      money/.style={-{Stealth[length=6pt, width=5pt]}, draw=black!55},
+      amt/.style={fill=white, inner sep=1.2pt, font=\footnotesize},
+      cell/.style={rounded corners=2pt, text=black, font=\scriptsize, minimum width=1.95cm, minimum height=0.46cm},
+      yes/.style={cell, fill=blYes!15},
+      no/.style={cell, fill=black!14},
+      new/.style={cell, fill=blAuth!22, draw=blAuth, line width=0.6pt},
+      skip/.style={text=black!35, font=\scriptsize, minimum height=0.46cm},
+      badge/.style={rounded corners=7pt, font=\footnotesize\bfseries, minimum width=1.95cm, minimum height=0.52cm},
+      g1/.style={badge, fill=blInn!12, draw=blInn},
+      g2/.style={badge, fill=blInv!12, draw=blInv},
+      g3/.style={badge, fill=blInv!35, draw=blInv},
+      rowlab/.style={font=\scriptsize, text=black!70, anchor=east, align=right}]
+    \node[rounded corners=4pt, fill=blSeed, text=white, font=\small\bfseries, minimum width=3.4cm,
+          minimum height=0.85cm] (seed) at (-1.3,3.0) {Seed (blacklisted)};
+    \node[rowlab] at (-10.2,-1.05) {G1: part of the fraud};
+    \node[rowlab] at (-10.2,-1.6) {G2: not a victim};
+    \node[rowlab] at (-10.2,-2.15) {G2: large part};
+    \node[rowlab] at (-10.2,-2.7) {G2: relays the money};
+    \node[rowlab] at (-10.2,-3.25) {G3: confirmed};
+    \node[rowlab, font=\footnotesize\bfseries] at (-10.2,-4.0) {Grade};
+    \node[inn] (vi) at (-9.0,0) {Refunded\\[-2pt]victim};
+    \draw[money, line width=0.9pt] (seed) -- node[amt, pos=0.74] {\euro{}4k} (vi);
+    \node[yes] at (-9.0,-1.05) {\ding{51} share 4\,\%};
+    \node[no] at (-9.0,-1.6) {\ding{55} paid the seed};
+    \node[skip] at (-9.0,-2.15) {--};
+    \node[skip] at (-9.0,-2.7) {--};
+    \node[skip] at (-9.0,-3.25) {--};
+    \node[g1] (gvi) at (-9.0,-4.0) {G1};
+    \node[inn] (pp) at (-6.9,0) {P2P buyer};
+    \draw[money, line width=2.0pt] (seed) -- node[amt, pos=0.74] {\euro{}12k} (pp);
+    \node[yes] at (-6.9,-1.05) {\ding{51} share 12\,\%};
+    \node[yes] at (-6.9,-1.6) {\ding{51}};
+    \node[yes] at (-6.9,-2.15) {\ding{51} \euro{}12k};
+    \node[no] at (-6.9,-2.7) {\ding{55} $\kappa{=}17\%$, $\pi{=}0$};
+    \node[skip] at (-6.9,-3.25) {--};
+    \node[g1] (gpp) at (-6.9,-4.0) {G1};
+    \node[inv] (fa) at (-4.8,0) {Fraudster};
+    \draw[money, line width=2.6pt] (seed) -- node[amt, pos=0.74] {\euro{}25k} (fa);
+    \node[yes] at (-4.8,-1.05) {\ding{51} share 25\,\%};
+    \node[yes] at (-4.8,-1.6) {\ding{51}};
+    \node[new] at (-4.8,-2.15) {\ding{51} person 33\,\%};
+    \node[yes] at (-4.8,-2.7) {\ding{51} $\kappa = 100\,\%$};
+    \node[new] at (-4.8,-3.25) {\ding{51} same person};
+    \node[g3] (gfa) at (-4.8,-4.0) {G2 $\to$ G3};
+    \node[inv] (m1) at (-2.7,0) {Mule 1};
+    \draw[money, line width=1.3pt] (seed) -- node[amt, pos=0.74] {\euro{}6k} (m1);
+    \node[yes] at (-2.7,-1.05) {\ding{51} share 6\,\%};
+    \node[yes] at (-2.7,-1.6) {\ding{51}};
+    \node[yes] at (-2.7,-2.15) {\ding{51} same address};
+    \node[yes] at (-2.7,-2.7) {\ding{51} out in 2 h};
+    \node[yes] at (-2.7,-3.25) {\ding{51} same address};
+    \node[g3] (gm1) at (-2.7,-4.0) {G3};
+    \node[inv] (m2) at (-0.6,0) {Mule 2};
+    \draw[money, line width=1.1pt] (seed) -- node[amt, pos=0.74] {\euro{}4k} (m2);
+    \node[yes] at (-0.6,-1.05) {\ding{51} share 4\,\%};
+    \node[yes] at (-0.6,-1.6) {\ding{51}};
+    \node[yes] at (-0.6,-2.15) {\ding{51} same address};
+    \node[yes] at (-0.6,-2.7) {\ding{51} out in 3 h};
+    \node[yes] at (-0.6,-3.25) {\ding{51} same address};
+    \node[g3] (gm2) at (-0.6,-4.0) {G3};
+    \node[inv] (ma) at (1.5,0) {Mule 3};
+    \draw[money, line width=1.3pt] (seed) -- node[amt, pos=0.74] {\euro{}6k} (ma);
+    \node[yes] at (1.5,-1.05) {\ding{51} share 6\,\%};
+    \node[yes] at (1.5,-1.6) {\ding{51}};
+    \node[new] at (1.5,-2.15) {\ding{51} person \euro{}12k};
+    \node[yes] at (1.5,-2.7) {\ding{51} out in a day};
+    \node[new] at (1.5,-3.25) {\ding{51} same person};
+    \node[g3] (gma) at (1.5,-4.0) {G1 $\to$ G3};
+    \node[inv] (fb) at (4.4,0) {Fraudster};
+    \draw[money, line width=1.5pt] (seed) -- node[amt, pos=0.74] {\euro{}8k} (fb);
+    \node[yes] at (4.4,-1.05) {\ding{51} share 8\,\%};
+    \node[yes] at (4.4,-1.6) {\ding{51}};
+    \node[new] at (4.4,-2.15) {\ding{51} person 33\,\%};
+    \node[yes] at (4.4,-2.7) {\ding{51} $\kappa = 100\,\%$};
+    \node[new] at (4.4,-3.25) {\ding{51} same person};
+    \node[g3] (gfb) at (4.4,-4.0) {G1 $\to$ G3};
+    \node[inv] (mb) at (6.5,0) {Mule 3};
+    \draw[money, line width=1.3pt] (seed) -- node[amt, pos=0.74] {\euro{}6k} (mb);
+    \node[yes] at (6.5,-1.05) {\ding{51} share 6\,\%};
+    \node[yes] at (6.5,-1.6) {\ding{51}};
+    \node[new] at (6.5,-2.15) {\ding{51} person \euro{}12k};
+    \node[yes] at (6.5,-2.7) {\ding{51} out in a day};
+    \node[new] at (6.5,-3.25) {\ding{51} same person};
+    \node[g3] (gmb) at (6.5,-4.0) {G1 $\to$ G3};
+    \begin{scope}[on background layer]
+      \node[exch, fit=(vi)(ma)(gvi)(gma), inner ysep=9pt] (A) {};
+      \node[exch, fit=(fb)(mb)(gfb)(gmb), inner ysep=9pt] (B) {};
+    \end{scope}
+    \node[exlab, anchor=south west] at ([xshift=2pt, yshift=1pt]A.north west) {Exchange A};
+    \node[exlab, anchor=south east] at ([xshift=-2pt, yshift=1pt]B.north east) {Exchange B};
+    \draw[decorate, decoration={brace, mirror, amplitude=5pt}, draw=blInv, line width=0.9pt]
+      ([yshift=-4pt]gm1.south west) -- ([yshift=-4pt]gm2.south east)
+      node[midway, below=6pt, font=\scriptsize\bfseries, text=blInv] {both send to the same address};
+    % the same person behind two accounts (twice)
+    \newcommand{\person}[1]{\fill[blInv] (#1) ++(0,0.42) circle (0.17);
+      \fill[blInv] ($(#1)+(-0.3,-0.12)$) -- ++(0,0.2) arc[start angle=180, end angle=0, radius=0.3] -- ++(0,-0.2) -- cycle;}
+    \coordinate (P) at (-0.6,-6.95);
+    \person{P}
+    \node[font=\scriptsize\bfseries, text=blInv, anchor=north] at ($(P)+(0,-0.2)$) {fraudster};
+    \draw[blAuth, densely dashed, line width=1pt] ($(P)+(-0.35,0.3)$) to[out=180, in=-90] (fa.south |- A.south);
+    \draw[blAuth, densely dashed, line width=1pt] ($(P)+(0.35,0.3)$) to[out=0, in=-90] (fb.south |- B.south);
+    \coordinate (Q) at (2.95,-5.55);
+    \person{Q}
+    \node[font=\scriptsize\bfseries, text=blInv, anchor=north] at ($(Q)+(0,-0.2)$) {mule 3};
+    \draw[blAuth, densely dashed, line width=1pt] ($(Q)+(-0.35,0.3)$) to[out=180, in=-90] (ma.south |- A.south);
+    \draw[blAuth, densely dashed, line width=1pt] ($(Q)+(0.35,0.3)$) to[out=0, in=-90] (mb.south |- B.south);
+    \node[font=\footnotesize, text=blAuth, align=center, anchor=north] at (1.6,-7.75)
+      {\textbf{same pseudonym}: the protocol links the two accounts of each person};
+    \node[inv, minimum width=0.35cm, minimum height=0.35cm, label={[font=\footnotesize]right:involved}]
+      at (-8.4,-8.5) {};
+    \node[inn, minimum width=0.35cm, minimum height=0.35cm, label={[font=\footnotesize]right:innocent}]
+      at (-6.3,-8.5) {};
+    \node[new, minimum width=0.35cm, minimum height=0.35cm, label={[font=\footnotesize]right:changed by the protocol}]
+      at (-4.2,-8.5) {};
+  \end{tikzpicture}

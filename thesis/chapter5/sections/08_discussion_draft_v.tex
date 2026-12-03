@@ -1,0 +1,42 @@
+% Draft for Section 8 (discussion): the weakness of the signal v. Not final; to place in the discussion.
+\paragraph{The victim signal can be gamed.}
+The signal $v$ is the only condition that acts as a veto: an account with $v = 1$ cannot reach G2, whatever its
+other signals. A fraudster who sends a payment to the seed from an account of their own before receiving its money
+therefore keeps that account in G1, and this costs little, since the payment goes to an address the fraudster
+controls. The same can happen without intent, when the fraudster pays the transaction fees of the seed from an
+exchange account. Our simulator does not generate this behavior, so our results hold for fraudsters who do not
+know the rule. Like the transaction monitoring of banks and exchanges, the grades are meant to stay internal to the
+exchange, and we assume that fraudsters do not know their conditions or thresholds. The damage is also limited: the
+account stays on the watch list, and with the protocol of Section~\ref{sec:bl-collab} the other accounts of the same
+person still count its amount.
+
+The weakness could be reduced by one further condition on $v$. Counting a payment to the seed only above $X_{\min}$
+would remove most payments of transaction fees, which are usually small. Requiring, in addition, that the account
+paid the seed at least part of what it later received would make the deliberate case more costly, since a refunded
+victim gets back a small payment to gain their trust (Section~\ref{sec:bl-fw-actors}), less than they paid. This second condition has a cost of its own: the victims of a Ponzi-like
+scheme can receive more than they paid, and would then lose the protection of $v$. Setting such a condition needs
+to know how often fraudsters pay their own seeds, and how much victims pay and get back through exchange accounts.
+Our simulator does not generate the first, and our real data, seen from the blockchain, do not show the accounts
+behind the deposit addresses. We therefore leave this condition to future work with data from an exchange.
+
+
+% Draft for Section 8: an exchange that deviates from the protocol (moved from 5.2 on 2 Dec).
+\paragraph{An exchange that deviates from the protocol.}
+An exchange that changed its own software could still
+submit the key of someone who is not its customer, for instance a person it suspects, obtain the pseudonym of that
+person for the case, and look for it on the board; if the pseudonym appears, the exchange learns that this person
+holds an account in G1 at another exchange. The OPRF cannot prevent this, since the authority never sees what it
+evaluates. It does see which exchange asks and, because the seed is a public input, for which case. Each exchange
+therefore declares to the authority how many of its accounts are in G1 in the case, and the authority evaluates at
+most two keys per declared account and keeps a log of every request. To test other names, an exchange would have to
+overstate its declaration, which a supervisor can later check against its accounts. These rules make the attack
+costly and visible, but they do not rule it out.
+
+% Draft for Section 8: an authority that deviates (board kept by the authority; decided 2 Dec).
+\paragraph{An authority that deviates from the protocol.}
+Because the authority holds the key and keeps the board, it could compute the pseudonym of any name and date of
+birth of its choice for a case and look for it among the records, and so learn whether a given person holds an
+account in G1 in that case. It also knows which exchange sent each record. Keeping the board with a third party, or
+posting the records through a channel that hides their origin, would remove the second point but not the first,
+which follows from the authority holding the key. Splitting the key between several parties is a possible remedy
+that we did not study.

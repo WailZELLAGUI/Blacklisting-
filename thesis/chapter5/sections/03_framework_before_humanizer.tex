@@ -1,0 +1,126 @@
+% Section 3 -- Framework (opening with the single-exchange figure; subsections to come)
+\section{Framework}
+\label{sec:bl-framework}
+
+We first describe the setting with a single exchange, shown in Figure~\ref{fig:bl-framework-one};
+Section~\ref{sec:bl-collab} extends it to several exchanges. (1)~Victims pay a scam address, the seed, which may pass
+the money through a collector wallet before it reaches the exchange. Up to this point, anyone can follow the money
+on the public blockchain. (2)~A central authority adds the seed to its blacklist and sends the exchange the address,
+the date on which it was listed and, when the reports of the victims make it known, the amount stolen. (3)~The
+exchange looks among its customers for the accounts that received money from the seed and grades them 90 days after
+the listing date, using what it sees inside each account: the identity of the holder, the deposits and the
+withdrawals. These accounts include those of the fraudster and of mules, but also innocent accounts, such as that of
+a refunded victim or of a person who bought cryptocurrency from the fraudster. (4)~An analyst at the exchange acts
+on the grades: an account in G1 is put on a watch list, an account in G2 leads to a case, and an account in G3
+justifies action, such as freezing the funds.
+
+\begin{figure}[t]
+  \centering
+  \resizebox{\linewidth}{!}{\input{figures/fig_framework_one}}
+  \caption{The framework with a single exchange (illustrative accounts and grades).}
+  \label{fig:bl-framework-one}
+\end{figure}
+
+The rest of this section defines these elements: the actors (Section~\ref{sec:bl-fw-actors}), the input, output and
+timing of the method (Section~\ref{sec:bl-fw-io}), the notation (Section~\ref{sec:bl-fw-notation}), the measures
+(Section~\ref{sec:bl-fw-measures}), and the objective that guides the choice of thresholds
+(Section~\ref{sec:bl-fw-objective}).
+
+\subsection{Actors}
+\label{sec:bl-fw-actors}
+
+The \emph{authority} keeps the blacklist. Such an authority is a design assumption of our method: no official list
+of scam addresses is shared with exchanges today. We assume that the authority builds its list from the reports of
+victims, for instance a victim who sent a ransom to a given address in a ransomware attack, and from the results of
+investigations. Lists of this kind already exist for other purposes: the first cryptocurrency addresses added to
+the sanctions list of the US Office of Foreign Assets Control, in 2018, had been used to exchange ransom payments of
+the SamSam ransomware~\cite{ofac_sdn_crypto}, and communities such as ScamSniffer publish lists of scam
+addresses~\cite{scamsniffer}. For each seed, the list gives the address, the date on which it was listed and, when
+the reports of the victims make it known, the amount stolen. Deciding which addresses enter the list is the
+responsibility of the authority, and we assume that every listed address belongs to a fraud. The authority sends the
+list to the exchange but learns nothing about its customers in return: our method does not tell the authority which
+accounts received money from a seed, who holds them, or which grade they get. Section~\ref{sec:bl-collab} gives the
+authority a second role when several exchanges take part.
+
+The \emph{exchange} knows its customers, since it checked their identity when they opened their accounts. Each
+customer receives deposit addresses of their own, so the exchange knows which account every deposit belongs to. For
+each account, it sees every deposit, with the address it came from, its amount and its time, and every withdrawal,
+with its amount, its time and its destination, whether a blockchain address or a bank account. Like anyone, it can
+also read the public blockchain, which lets it follow the money of a seed up to its own deposit addresses. It does
+not see the accounts that customers hold at other exchanges. Finally, it can freeze the funds that are still in an
+account, but not the money that has already left.
+
+The \emph{analyst} works for the exchange and acts on the grades. An account in G1 is put on a watch list, an account
+in G2 leads the analyst to open a case, and an account in G3 gives enough evidence to act, for instance by freezing
+the funds. The grades are an internal decision of the exchange. What follows a case, in particular a report to the
+financial intelligence unit when the exchange suspects money laundering, is governed by the rules that already
+apply to exchanges and is outside the scope of this chapter.
+
+The \emph{fraudster} controls the seed and decides where its money goes. Three kinds of accounts that receive this
+money are involved in the fraud. The first are accounts that the fraudster holds at the exchange. The second are
+accounts of mules: people who lend their account, knowingly or not, to receive the money and pass it on quickly, so
+that it moves further away from the fraudster. The third is the account of a professional launderer, who handles the
+money of several frauds.
+
+The money can also reach innocent accounts. A victim may receive money from the fraudster: a small payment back, to
+gain the victim's trust before asking for more, or, in a Ponzi-like scheme, apparent returns paid out of the money of
+other victims. A peer-to-peer (P2P) buyer is a person who buys cryptocurrency directly from another person rather than
+through an exchange, and pays in cash or by bank transfer; when the fraudster sells the stolen cryptocurrency this
+way, the buyer receives money from the seed and the fraudster receives ordinary money in return. We treat P2P buyers
+as innocent. P2P trading is not always neutral, however: in its advisory on illicit activity involving virtual
+currency, FinCEN names peer-to-peer exchangers among the channels that criminals exploit~\cite{fincen2019cvc}, which
+is why an analyst may still want to look at a P2P buyer flagged by our grades. A shop or a service paid by the
+fraudster receives money for a real sale, and a landlord may receive rent every month. Some customers receive tiny
+amounts, a few euros at most, or small payments every month that the fraudster sends on purpose, as decoys, to
+customers who have no part in the fraud. A fraudster may also deliberately send a large amount to an ordinary
+customer, to cast suspicion on them. Finally, a fraudster may pay ordinary customers for a service, once or every
+month; we call them paid helpers and leave them out of the measures, since their part in the fraud is unclear.
+Section~\ref{sec:bl-sim} describes how our simulator generates each of these roles.
+
+\subsection{Input, output and timing}
+\label{sec:bl-fw-io}
+
+The input of the method is one seed, its listing date and, when it is known, the amount stolen. The exchange first
+traces the money of the seed to its own deposit addresses. The money may come straight from the seed or after a
+collector wallet that received it; along the way and inside each account, we follow the rule of
+first-in, first-out (Section~\ref{sec:bl-rel-tracing}). Every account that received at least one traced payment is a
+candidate; G1 then requires at least \euro{}100 (Section~\ref{sec:bl-grading}). The output is a grade for each
+candidate account: none, G1, G2 or G3.
+
+The method grades the first exchange accounts that receive the money of the seed. The collector wallet is treated
+as a wallet of the fraudster, not as a step. When the holder of an exchange account pays someone else, the person
+paid is one step further from the seed and is not graded; the people that a fraudster pays in this way are
+outside the scope of the method. When the seed is itself a deposit address of an exchange, the exchange knows the
+holder directly and no tracing is needed (Section~\ref{sec:bl-real}).
+
+The authority can only list a seed once a fraud has been reported, so the listing date comes after the first
+payments of the victims. In our real data, a scam address is listed a median of 6.1 days after it first receives
+money, and 66\,\% of the money sent by the listed addresses leaves them after their listing date
+(Section~\ref{sec:bl-real}). Money that left earlier may already have reached an exchange and left it again, which
+is why the grades look at the whole history of each account up to the date of grading, and not only at what happens
+after the listing date. The money also keeps arriving after the listing date: in our real data, 35\,\% of the deposit
+addresses that the money of a listed address eventually reaches have received it by the listing date, 48\,\% seven
+days later and 74\,\% thirty days later. The exchange therefore grades the candidate accounts 90 days after the
+listing date, using only what it can see up to that date. By then, 91.5\,\% of the involved accounts of our reference
+world have received a traced payment. This date was set from this arrival curve and was not tuned on the results;
+Section~\ref{sec:bl-eval} also reports the grades 1, 7 and 30 days after the listing date.
+
+\subsection{Notation}
+\label{sec:bl-fw-notation}
+
+We write $s$ for a seed, $\tau(s)$ for its listing date and $\hat F(s)$ for the amount reported stolen, when it is
+known. Each
+exchange account $a$ belongs to one exchange $e(a)$ and is held by one person $h(a)$; these two attributes only matter
+when several exchanges take part (Section~\ref{sec:bl-collab}). The grades of a seed are given at the date
+$t(s) = \tau(s) + \Delta$, with $\Delta = 90$ days unless stated otherwise, and $X(s,a)$ is the money traced from $s$
+to $a$ up to $t(s)$, in euros (on real data, each payment is converted at the price of its day). The candidate pairs are
+\begin{equation}
+  \mathcal{C} = \{ (s,a) : X(s,a) > 0 \}.
+\end{equation}
+Each pair has a label $y(s,a) \in \{1, 0, \bot\}$: $1$ when $a$ is involved in the fraud of $s$ (an account of the
+fraudster, of a mule or of a professional launderer), $0$ when $a$ is innocent, and $\bot$ for a paid helper, whom we
+report separately and leave out of the measures. The exchange does not know this label; our simulator does, which is
+what allows us to evaluate the method. A grading rule gives each pair a grade $g(s,a) \in \{0,1,2,3\}$, and we write
+$G_k = \{ (s,a) \in \mathcal{C} : g(s,a) \geq k \}$ for the pairs graded $k$ or higher, so that
+$G_3 \subseteq G_2 \subseteq G_1$. Grades are given to pairs rather than to accounts because the same account can
+receive money from several seeds and deserve a different grade for each.

@@ -1,0 +1,30 @@
+% OPTIONAL positioning table (not included for now). Needs \usepackage{amssymb}.
+% If used, add after the Positioning paragraph: "Table~\ref{tab:bl-positioning} summarizes this comparison."
+\begin{table}[t]
+  \centering
+  \small
+  \caption{Comparison with the closest work. \emph{Known fraud}: the work starts from an address already
+    linked to a fraud. \emph{Customer accounts}: it looks at the accounts customers hold inside an institution, not
+    only at blockchain addresses. \emph{Several institutions}: several banks or exchanges take part.
+    \emph{Protected sharing}: what they share is protected by a privacy-enhancing technology.
+    \emph{Innocent receivers}: it tells apart the innocent accounts that received the money.
+    $\checkmark$: yes; $\circ$: in part; $\times$: no; --: no sharing involved.}
+  \label{tab:bl-positioning}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{lccccc}
+    \hline
+    Work & \shortstack{Known\\fraud} & \shortstack{Customer\\accounts} & \shortstack{Several\\institutions}
+         & \shortstack{Protected\\sharing} & \shortstack{Innocent\\receivers} \\
+    \hline
+    Anderson et al.~\cite{anderson2018redux}           & $\checkmark$ & $\times$     & $\times$     & --           & $\times$ \\
+    Chen et al.~\cite{chen2025ptxphish}                & $\checkmark$ & $\times$     & $\times$     & --           & $\times$ \\
+    Griffin \& Mei~\cite{griffin2024slavery}           & $\checkmark$ & $\times$     & $\times$     & --           & $\circ$  \\
+    Johannessen \& Jullum~\cite{johannessen2025hetgnn}& $\times$     & $\checkmark$ & $\times$     & --           & $\times$ \\
+    Starlit~\cite{abadi2025starlit}                    & $\times$     & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\times$ \\
+    FedGraph-VASP~\cite{commey2026fedgraphvasp}        & $\times$     & $\circ$      & $\checkmark$ & $\circ$      & $\times$ \\
+    Beacon Network~\cite{trm2025beacon}                & $\checkmark$ & $\times$     & $\checkmark$ & --           & $\times$ \\
+    \hline
+    This chapter                                       & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+    \hline
+  \end{tabular}
+\end{table}

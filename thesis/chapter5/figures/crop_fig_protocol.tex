@@ -1,0 +1,11 @@
+\documentclass{article}
+\usepackage{tikz,eurosym,pifont,amssymb}
+\usetikzlibrary{positioning,fit,backgrounds,arrows.meta,calc,decorations.pathreplacing}
+\begin{document}
+\newsavebox\figbox
+\sbox\figbox{\input{fig_protocol.tex}}
+\pdfhorigin=0pt \pdfvorigin=0pt
+\pdfpagewidth=\dimexpr\wd\figbox+8pt\relax
+\pdfpageheight=\dimexpr\ht\figbox+\dp\figbox+8pt\relax
+\shipout\hbox{\kern4pt\vbox{\kern4pt\hbox{\usebox\figbox}\kern4pt}}
+\end{document}

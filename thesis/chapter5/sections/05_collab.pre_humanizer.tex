@@ -1,0 +1,177 @@
+% Section 5 -- Several exchanges and the collaboration protocol
+\section{Several exchanges and the collaboration protocol}
+\label{sec:bl-collab}
+
+When the money of a fraud is spread over several exchanges, each exchange sees only its own part of it.
+Section~\ref{sec:bl-gr-example} showed the consequence: a person who received a small share at each of two
+exchanges can stay in G1 at both, although together the two accounts received enough to reach G2. The exchanges
+could find such a person by comparing their customers, but none of them wants to disclose its customers to its
+competitors, and the rules that allow financial institutions to share information set conditions on what they may
+share and with whom (Section~\ref{sec:bl-rel-sharing}). This section describes a protocol that lets the exchanges
+learn what the others saw of the same person in the same fraud, without learning who the person is or at which
+exchange the money arrived.
+
+Figure~\ref{fig:bl-collab} shows the setting. The authority that keeps the blacklist also holds the secret key of
+the protocol. Each exchange still grades its own customers with the signals of Section~\ref{sec:bl-grading}; the
+protocol only adds, for each account in G1, what the other exchanges report about the same person. The rest of this
+section describes what the exchanges share (Section~\ref{sec:bl-co-share}), how the protocol produces and compares
+the pseudonyms (Section~\ref{sec:bl-co-oprf}), and how the grades change, on the example of
+Section~\ref{sec:bl-gr-example} (Section~\ref{sec:bl-co-grades}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig_collab.pdf}
+  \caption{The framework with several exchanges. The authority sends the blacklist to every exchange and holds the
+    key with which the exchanges compute pseudonyms of their customers; accounts with the same pseudonym belong to the
+    same person (illustrative accounts and grades).}
+  \label{fig:bl-collab}
+\end{figure}
+
+\subsection{What the exchanges share}
+\label{sec:bl-co-share}
+
+The exchanges share one record for each pair $(s,a)$ in G1, once the exchange of $a$ has graded it alone. A record
+holds four items: the seed $s$, which identifies the case and is public; two pseudonyms of the holder $h(a)$ for this
+case, one for each of the keys described below; the amount $X(s,a)$; and the addresses, not labeled as an exchange or a known service, to which $a$ sent
+money of $s$ as cryptocurrency.
+Each item serves one purpose. The pseudonyms let an exchange recognize that another record belongs to one of its own
+customers. The amount lets it add up what this person received in the case at every exchange. The addresses let it
+see whether money of the seed went from its own customer and from a customer of another exchange to the same place,
+which extends the common destination of Section~\ref{sec:bl-gr-link} to several exchanges.
+
+The record leaves out everything else. It does not name the person, the other exchanges do not learn which exchange
+holds the account, and the other signals, $\kappa$, $\pi$ and $v$, stay with the exchange that computed them. Only accounts in G1 are shared, so a
+customer who received a negligible part of the fraud is never reported. The pseudonym is also specific to the case:
+the same person receives the same pseudonym at every exchange for a given seed, but unrelated pseudonyms for two
+different seeds. Records from different cases therefore cannot be joined to follow a person from one fraud to the
+next. This is a choice: it keeps innocent customers who appear in several cases, such as shops paid by several
+frauds, from building up a history visible to every exchange, but it also means that the second seed of
+Section~\ref{sec:bl-gr-link} is only counted within each exchange (Section~\ref{sec:bl-discussion}).
+
+The pseudonym is computed from the identity that the exchange checked when the account was opened. We use two keys:
+the number of the identity document, and the name with the date of birth. Two records belong to the same person
+when either key gives the same pseudonym, so that a person who opened a second account with another document is
+still recognized through the name and the date of birth. Neither key is perfect. A person can use a different
+document at each exchange, and the name or the date of birth can be written differently. Our simulator sets by hand
+how often each key fails (Section~\ref{sec:bl-sim}).
+
+\subsection{The protocol}
+\label{sec:bl-co-oprf}
+
+The pseudonyms must satisfy two conditions. Every exchange must obtain the same pseudonym for the same person in the
+same case, and no exchange must be able to compute a pseudonym on its own, since it could otherwise compute the
+pseudonyms of any names it likes and look for them among the records of the others. A hash of the identity fails
+the second condition. We therefore use an oblivious pseudorandom function (OPRF)~\cite{freedman2005oprf}, in the
+partially oblivious variant standardized in RFC~9497~\cite{rfc9497}. The authority holds a secret key $k$, and the
+pseudonym of a key $x$ of the holder in the case of seed $s$ is $F(k, x, s)$, where $F$ is a pseudorandom function. The
+exchange provides $x$ and the authority provides $k$; the seed $s$ is a public input known to both. At the end of an
+evaluation, the exchange learns $F(k, x, s)$ but not $k$, and the authority learns neither $x$ nor the
+result~\cite{rfc9497}.
+
+For each seed, the protocol runs in four steps at the date of grading:
+\begin{enumerate}
+  \item Each exchange grades its own accounts alone, as in Section~\ref{sec:bl-grading}.
+  \item For each pair $(s,a)$ in G1, it computes the two keys of the holder, writes them in a standard form, and
+    obtains their pseudonyms for the case $s$ through the OPRF with the authority.
+  \item It sends one record for each such pair (Section~\ref{sec:bl-co-share}) to a board kept by the authority.
+  \item The authority shows each exchange the records of the case sent by the others, without saying who sent
+    them. The exchange matches their pseudonyms with those of its own records, compares the addresses, and grades its
+    accounts again with what it learns (Section~\ref{sec:bl-co-grades}).
+\end{enumerate}
+Since an exchange never sees its own records on the board, it cannot count the same money twice.
+
+Figure~\ref{fig:bl-protocol} follows these steps on an example. Alice holds an account in G1 at exchange~A, opened
+with her identity card, and another at exchange~B, opened with her passport; Bob holds one at exchange~B. Each
+exchange obtains two pseudonyms for each of its customers in G1, one from the document and one from the name with the
+date of birth, without the authority seeing either key. The document pseudonyms of Alice differ between the two
+exchanges, but her name pseudonym, \texttt{2b9d}, is the same. Each exchange therefore finds \texttt{2b9d} among the records
+of the others and learns that Alice also received money of the seed at another exchange, without learning which one.
+Together, her two accounts received EUR~12{,}000, as mule~3 did in Figure~\ref{fig:bl-example}, and
+Section~\ref{sec:bl-co-grades} shows what this changes for her grade. The pseudonyms of Bob appear in no other
+record, but his address W does: exchange~B learns that money of the seed went from Bob and from an account elsewhere
+to the same address, which gives $c = 1$ for Bob without any link between the identities.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig_protocol.pdf}
+  \caption{The protocol on an example (illustrative identities, pseudonyms and amounts). (1)~Each exchange grades its
+    accounts alone. (2)~For each account in G1, it obtains a pseudonym of each key of the holder from the authority,
+    which applies its key without seeing the input. (3)~It sends its records to the board kept by the
+    authority. (4)~It sees the records of the others, without their origin, and matches them with its own through
+    either pseudonym or through the addresses.}
+  \label{fig:bl-protocol}
+\end{figure}
+
+Each party learns little. The authority sees which exchange asks for an evaluation and for which seed, and how many
+evaluations it asks for. As the keeper of the board, it also sees every record and which exchange sent it: the
+pseudonyms, the amounts and the addresses, but never a name, a date of birth or a document number. An exchange learns, for each of its own customers in
+G1, how much the same person received at the other exchanges in the case, whether this happened at at least one
+other exchange, and whether money of the seed went to the same address from an account elsewhere. About the
+customers of the others, it sees only pseudonyms it cannot reverse, amounts and addresses, without knowing at which
+exchange they are; the addresses are public on the blockchain in any case.
+
+We assume that the authority and the exchanges follow the protocol: the requests are produced automatically for the
+accounts in G1, no exchange submits other inputs, and the authority uses its key only to answer these requests.
+Section~\ref{sec:bl-discussion} discusses what a party could learn if it did not.
+
+\subsection{The grades with the protocol}
+\label{sec:bl-co-grades}
+
+With what it reads on the board, an exchange computes the following quantities for each of its pairs $(s,a)$ in G1. The
+amount of the person,
+\begin{equation}
+  \bar X(s,a) = X(s,a) + \sum_{r} X_r,
+\end{equation}
+adds to $X(s,a)$ the amounts $X_r$ of the records $r$ of the others that share a pseudonym with the record of
+$(s,a)$, and the share of the person is $\bar\sigma(s,a) = \bar X(s,a) / \max\big(O(s), \hat F(s)\big)$. We set
+$\rho(s,a) = 1$ when at least one such record exists, that is, when the holder of $a$ also received money of $s$ at
+another exchange. Finally, $\bar c(s,a) = 1$ when $a$ has a common destination with another account of the same
+exchange, as in Section~\ref{sec:bl-gr-link}, or with an account elsewhere, through the addresses of the records.
+An account elsewhere that sent a record is in G1, so it received at least $X_{\min}$, as the common destination of
+Section~\ref{sec:bl-gr-link} requires.
+
+The rules of Section~\ref{sec:bl-gr-grades} keep their form and use these quantities. G1 does not change, since an
+account only takes part in the protocol once it is in G1 at its own exchange. A pair in G1 reaches the second grade
+when
+\begin{equation}
+  v = 0 \;\wedge\; \big(\bar\sigma \geq \sigma_2 \;\vee\; \bar X \geq X_{\mathrm{big}} \;\vee\; \bar c\big)
+  \;\wedge\; \big(\kappa \geq \kappa^\ast \;\vee\; \pi \geq \pi^\ast\big),
+\end{equation}
+and a pair in G2 reaches the third grade when
+\begin{equation}
+  m(a) \geq 2 \;\vee\; \rho = 1 \;\vee\; \big(\bar c \;\wedge\; (\bar\sigma \geq \sigma_1 \;\vee\; \bar X \geq X_{\mathrm{big}})\big).
+\end{equation}
+The amount and the share now describe the person rather than the account, so that a fraudster or a mule who split
+the money between several exchanges is graded on the whole of it. The common destination can come from another
+exchange. The behavior, $\kappa$ and $\pi$, and the victim signal $v$ stay local, since they describe how this
+account used the money. An account with $v = 1$ cannot reach G2, but its amount still counts for the other accounts
+of the same person. The second seed $m(a)$ also stays local (Section~\ref{sec:bl-co-share}).
+
+The third grade gains a signal of its own, $\rho = 1$: the same person received money of the seed at two exchanges
+or more, and the account already passed the conditions of G2. Opening accounts at several exchanges and receiving
+the money of the same fraud at each of them is what a fraudster does to stay below the attention of each exchange
+(Section~\ref{sec:bl-gr-example}). An ordinary customer has fewer reasons to receive the money of the same fraud at
+two exchanges, but it can happen: a person who sells cryptocurrency to others at two exchanges can receive money of
+the same seed at both. We return to this case in Section~\ref{sec:bl-discussion}.
+
+The thresholds are those of Table~\ref{tab:bl-thresholds}, except $\kappa^\ast$, which is 50\,\% with the protocol
+instead of 70\,\%: the calibration chose the thresholds separately for a single exchange and with the protocol
+(Section~\ref{sec:bl-eval-protocol}).
+
+Figure~\ref{fig:bl-example-protocol} returns to the example of Section~\ref{sec:bl-gr-example} with the protocol.
+Only the accounts of the two people who received money at both exchanges change. The fraudster received
+EUR~25{,}000 at exchange~A and EUR~8{,}000 at exchange~B, a share of 33\,\% for the person, so the account at
+exchange~B now passes the condition on the share and reaches G2; both accounts then reach G3 through $\rho = 1$.
+Mule~3 received EUR~6{,}000 at each exchange, EUR~12{,}000 in total, which is more than $X_{\mathrm{big}}$; since it
+withdraws the money within a day, both of its accounts reach G2 and then G3 in the same way. The other accounts keep
+their grades: the protocol adds nothing about a person seen at a single exchange, and the victim and the P2P buyer
+still stop at the same conditions as before.
+
+\begin{figure}[t]
+  \centering
+  \makebox[\linewidth][c]{\includegraphics[width=1.3\linewidth]{figures/fig_example_protocol.pdf}}
+  \caption{The example of Figure~\ref{fig:bl-example} with the protocol. The cells framed in green use what the
+    exchange learns from the others: the amount or the share of the person, and the same person at the other
+    exchange. Amounts and signals are illustrative; each share is the amount divided by EUR~100{,}000.}
+  \label{fig:bl-example-protocol}
+\end{figure}

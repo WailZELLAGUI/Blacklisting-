@@ -1,0 +1,156 @@
+% Section 1 -- Introduction (steps 1 to 5, humanizer pass done)
+\section{Introduction}
+\label{sec:bl-intro}
+
+Chapter~\ref{ch:classifeur} classified the intent of cryptocurrency discussions at scale, separating posts that
+promote a fraud from posts that warn against it. Such a classifier acts before or during the fraud. Once the victim
+has paid, the money sits on an address the fraudster controls, and the classifier cannot stop it from moving. This
+chapter addresses what happens next, the money phase, in which the stolen funds are moved and mixed with other funds,
+then converted into money the fraudster can spend.
+
+Chainalysis estimates that crypto scams took in about \$17~billion in 2025, and that impersonation scams grew by
+1{,}400\,\% over the year~\cite{chainalysis2026}. Most of this money has to be converted at some point, and
+centralized exchanges (CEXs), where a customer deposits cryptocurrency and withdraws euros or dollars, are the usual
+place for it. Since 2019, more than half of all illicit crypto funds have reached a CEX, directly or through
+intermediaries~\cite{chainalysis2024laundering}. CEXs are also the only actors in this chain that know their
+customers, since they check their identity when an account is opened (know your customer, KYC), and they can freeze a
+suspicious deposit.
+
+% Step 2: the blind spot and the blacklist
+On a public blockchain, anyone can follow stolen funds from one address to the next, but addresses carry no names and
+the trail stops at the exchange. Deposits are pooled in the exchange's own wallets, so only the exchange knows which
+customer owns the deposit address, whether the money was sold, and where it was withdrawn. The funds therefore leave
+public view at the point where they are laundered and cashed out. This chapter examines what an exchange can learn,
+from the inside, about the accounts that received the money of a known fraud.
+
+To start from a known fraud, we assume that a central authority keeps a blacklist of fraudulent addresses and shares
+it with every exchange, together with the date on which each address was listed. We call a blacklisted address a
+\emph{seed}. To our knowledge, no official list of scam addresses is systematically shared with exchanges today. Some
+lists come close without being official: ScamSniffer, an anti-scam company, publishes its blacklists on
+GitHub~\cite{scamsniffer}, and stablecoin issuers such as Tether can freeze addresses in their own token
+contract~\cite{tether_freeze}. We use both in \cref{sec:bl-real}. Sanctions lists are official but cover only
+sanctioned persons: the US Office of Foreign Assets Control (OFAC) has listed cryptocurrency addresses since
+2018~\cite{ofac_sdn_crypto}. In the European Union, the new Anti-Money
+Laundering Authority (AMLA)~\cite{amla2024}, working with the national financial intelligence units (FIUs), would be a
+natural candidate, and the Anti-Money Laundering Regulation already provides for partnerships in which obliged
+entities share information~\cite{amlr2024}.
+
+% Step 3: the naive first idea, its limits, and the research question
+A first, naive idea is to look at the amount alone: an exchange flags every account that received at least
+\euro{}10{,}000 traced from a seed. The figure comes from the rules on large cash amounts. In the European Union, the
+Anti-Money Laundering Regulation requires customer due diligence for occasional transactions of at least
+\euro{}10{,}000 and limits cash payments to that amount~\cite[Art.~19(1)(b) and~80(1)]{amlr2024}, and in the United
+States, financial institutions must report cash transactions of more than \$10{,}000~\cite{us_ctr}. For
+crypto-asset service providers, the same regulation sets a lower threshold of \euro{}1{,}000~\cite[Art.~19(3)]{amlr2024},
+so no rule requires exchanges to use \euro{}10{,}000 for crypto-assets. The rule is easy to apply and to explain, but
+it errs in both directions. A fraudster can split the money over many deposits below the threshold, or over several
+exchanges, so that no single account receives a large amount. An innocent account, on the other hand, can receive a
+large amount from a seed, for instance a victim who is refunded, or a person who bought cryptocurrency from the
+fraudster in a peer-to-peer (P2P) trade. Each exchange also applies the rule to its own customers only, and cannot see
+that the same person received money at another exchange. Comparing customers across exchanges would reveal this, but
+no exchange wants to disclose its customers to its competitors. The authority that keeps the blacklist could also run
+a protocol that lets exchanges compare their customers without disclosing them (see
+Section~\ref{sec:bl-collab}).
+
+Figure~\ref{fig:bl-thresholdA} illustrates these limits on an example. The fraudster splits the stolen money
+between their own accounts at two exchanges (\euro{}8{,}000 and \euro{}7{,}000) and a mule (\euro{}9{,}000), and a
+person who bought cryptocurrency from the fraudster in a P2P trade receives \euro{}12{,}000. When each exchange applies
+the threshold alone, it misses the three involved accounts and flags only the buyer. Sharing customers does not make
+the threshold sufficient: once the exchanges see that the two accounts belong to the same person, they add up to
+\euro{}15{,}000 and the fraudster is found, but the mule is still missed and the buyer is still flagged.
+The accounts involved in a fraud play different roles. The fraudster's own accounts may collect most of the money,
+while a mule receives a part of it and often passes it on within hours. An amount threshold can catch the first kind
+of account but not the second, and it cannot tell either of them from an innocent buyer. The amount received is one
+sign that an account may belong to the fraudster or an accomplice, but finding the others requires looking at other
+signals, such as how long the money stays in the account.
+
+\begin{figure}[t]
+  \centering
+  \input{figures/fig_thresholdA}
+  \caption{The \euro{}10{,}000 threshold on an example (illustrative amounts).}
+  \label{fig:bl-thresholdA}
+\end{figure}
+
+This leads to our central research question: \emph{Starting from a blacklisted address, can centralized exchanges
+identify the accounts of the potential fraudster and their accomplices among those that received its funds, without
+revealing their customers to one another?} We divide it into three sub-questions:
+\begin{enumerate}
+  \item[SQ1.] Besides the amount received, which signals can an exchange observe in its own accounts that separate
+    the accounts of the fraudster and their accomplices from innocent receivers?
+  \item[SQ2.] How can exchanges combine what each of them sees of the same fraud without revealing their customers to
+    one another?
+  \item[SQ3.] How can such a method be evaluated when no labeled data exist, and how much do its results depend on
+    what we assume about fraudsters?
+\end{enumerate}
+
+% Step 4: approach, contributions, results
+To answer these questions, we replace the amount threshold with three nested grades. Each exchange grades the
+accounts that received money from a seed using several signals, of which the amount is one. Some come from inside the
+account: the share of the fraud it received, how much of its recent deposits comes from the fraud, how fast the money
+leaves again, and whether the account paid the seed before receiving money from it, as a victim would. Others link
+the account to the rest of the fraud: whether it sends money to the same destination as another account paid by the
+seed, whether the same person received money from the seed at another exchange, and whether a second, unrelated
+blacklisted address also paid it. Section~\ref{sec:bl-grading} gives the thresholds and how the signals combine into
+each grade. Exchanges learn about the same person at other exchanges through a protocol based on oblivious
+pseudorandom functions (OPRFs)~\cite{rfc9497}, run by the authority that keeps the blacklist. Exchange data with
+labeled fraudulent accounts are not public, so we evaluate the method on simulated worlds of the money phase, and we
+check on real Ethereum data what can be seen from the blockchain.
+
+Figure~\ref{fig:bl-thresholdB} shows how the grades relate to each other and to the \euro{}10{,}000 threshold. G1
+contains the accounts that received more than a negligible part of the fraud, G2 those on which an analyst should open
+a case, and G3 those on which the exchange has enough evidence to act, so that every account in G3 is also in G2 and
+every account in G2 is also in G1. Every account flagged by the threshold is in G1, since G1 accepts any account that
+received \euro{}10{,}000 or more. Only some of them reach G2, which also requires that the account is not a victim and
+that the fraud money either dominates its recent deposits or leaves it quickly. G2 also contains involved accounts
+that received less than the threshold, such as mules that pass the money on quickly. Some involved accounts remain
+outside every grade.
+
+\begin{figure}[t]
+  \centering
+  \input{figures/fig_thresholdB}
+  \caption{The three grades and the \euro{}10{,}000 threshold (schematic, not to scale).}
+  \label{fig:bl-thresholdB}
+\end{figure}
+
+We make the following contributions:
+\begin{itemize}
+  \item We define three grades for the exchange accounts that received money from a seed. G1 marks the accounts that
+    received more than a negligible part of the fraud, G2 those on which an analyst should open a case, and G3 those on which
+    the exchange has enough evidence to act. The grades rely only on what an exchange observes in its own accounts,
+    plus what the collaboration protocol tells it, and they separate the accounts of the fraudster and their mules
+    from innocent receivers such as refunded victims and P2P buyers.
+
+  \item We design a collaboration protocol in which the authority that keeps the blacklist also runs an OPRF. With
+    it, exchanges learn that the same person received money from a seed at several of them, without disclosing their
+    customers to one another.
+
+  \item The simulator of the money phase that we build generates frauds that send their money to the fraudster's own
+    accounts, to mules at one or several exchanges, or to a professional launderer, together with the innocent
+    accounts that receive money from the same seed. For each setting of the simulator, we state whether it is
+    measured on real data, taken from a published source, or set by hand, and we vary the settings set by hand.
+
+  \item We evaluate the grades with a protocol written before the computation: the thresholds are set on one group
+    of simulated worlds and tested once on twelve others. We then look for the assumptions under which the method
+    breaks down, and we check on real phishing data from Ethereum what can be observed without access to an
+    exchange.
+\end{itemize}
+
+In our reference world, where the median fraud is \euro{}30{,}000 and half of the stolen money reaches exchanges, G2
+finds 41.5\,\% of the involved accounts with a precision of 95.3\,\% and 0.06 false alerts per fraud. The
+\euro{}10{,}000 threshold finds 13.7\,\% of them with a precision of 81.0\,\%, and an exchange that applies G2
+without the protocol finds 26.1\,\%. Over the twelve test worlds, G2 finds 1.9 to 4.6 times more involved accounts
+than the threshold, with a better precision in every world, and G3 keeps a precision of at least 98.2\,\%. The
+breaking points depend on the assumption: the behavior of innocent receivers lowers the precision, the behavior of
+mules lowers the share of accounts found, and only the size of the frauds lowers both.
+
+% Step 5: outline and code
+The rest of the chapter is organized as follows. Section~\ref{sec:bl-related} reviews previous work on tracing
+illicit funds, money mules, and information sharing between financial institutions. Section~\ref{sec:bl-framework}
+defines the setting, the notation, and the measures. Section~\ref{sec:bl-grading} presents the grades, and
+Section~\ref{sec:bl-collab} the collaboration protocol. Section~\ref{sec:bl-sim} describes how we simulate the money
+phase and where each setting comes from. Section~\ref{sec:bl-exp} reports the experiments,
+Section~\ref{sec:bl-stress} the breaking points, and Section~\ref{sec:bl-real} the checks on real data.
+Section~\ref{sec:bl-discussion} discusses the limits of the method and the threats to validity, and
+Section~\ref{sec:bl-conclusion} concludes the chapter. The code of the method and of the simulator is available at
+\url{https://github.com/WailZELLAGUI/Blacklisting-}.
+% TODO: confirm the repository is public (or give the archive link) before submission.

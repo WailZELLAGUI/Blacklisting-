@@ -1,0 +1,133 @@
+% Several exchanges and the collaboration protocol (Section 5). Drawing only; caption/label in the chapter.
+% Needs: tikz (libraries positioning, fit, backgrounds, arrows.meta, calc), xcolor, eurosym.
+\definecolor{blInv}{HTML}{D55E00}
+\definecolor{blInn}{HTML}{0072B2}
+\definecolor{blSeed}{HTML}{B2182B}
+\definecolor{blAuth}{HTML}{009E73}
+\definecolor{blG}{HTML}{E69F00}
+\definecolor{ethC}{HTML}{F7931A}
+\definecolor{cubeC}{HTML}{7A5200}
+\newcommand{\ethicon}{\tikz[baseline=-0.6ex, -, line cap=butt, rotate=14, transform shape]{\node[inner sep=0pt, text=white, font=\sffamily\bfseries\footnotesize, anchor=base] (b) at (0,0) {B}; \foreach \dx in {-1.1pt, 0.8pt} {\draw[white, line width=0.8pt] (\dx,5.4pt) -- (\dx,7.6pt); \draw[white, line width=0.8pt] (\dx,0.3pt) -- (\dx,-1.9pt);}}}
+\begin{tikzpicture}[
+    font=\small,
+    acc/.style={rounded corners=3pt, minimum width=2.7cm, minimum height=0.62cm, align=center,
+                text=white, font=\footnotesize\bfseries},
+    inv/.style={acc, fill=blInv},
+    inn/.style={acc, fill=blInn},
+    g1/.style={rounded corners=6pt, draw=black!50, fill=white, font=\scriptsize\bfseries,
+               minimum width=0.8cm, minimum height=0.45cm},
+    g2/.style={g1, fill=blG!35},
+    g3/.style={g1, fill=blG, text=white, draw=blG!70!black},
+    box/.style={rounded corners=3pt, draw=black!50, fill=black!4, minimum width=2.6cm, minimum height=0.7cm,
+                align=center, font=\footnotesize},
+    panel/.style={rounded corners=6pt, draw=black!30, fill=white, inner sep=7pt},
+    head/.style={font=\footnotesize\bfseries, text=black!70},
+    money/.style={-{Stealth[length=6pt]}, draw=black!60, line width=1.6pt},
+    info/.style={-{Stealth[length=5pt]}, draw=blAuth, line width=1pt, dashed},
+    coin/.style={circle, fill=ethC, draw=none, inner sep=0pt, minimum size=0.5cm},
+    stepn/.style={circle, fill=black!80, text=white, font=\scriptsize\bfseries, inner sep=1.2pt, minimum size=0.48cm}]
+
+  % ======== columns ========
+  \begin{scope}[on background layer]
+    \fill[black!3, rounded corners=8pt] (-1.6,-4.3) rectangle (1.6,3.0);
+    \fill[blInn!6, rounded corners=8pt] (2.3,-4.3) rectangle (9.9,3.0);
+    \fill[blG!8,  rounded corners=8pt] (10.6,-4.3) rectangle (14.4,3.0);
+  \end{scope}
+  \node[head] at (0,2.65) {Public blockchain};
+  \node[head] at (6.1,2.65) {Inside the exchanges};
+  \node[head] at (12.5,2.65) {Decision of the analyst};
+
+  % ======== public side: the fraud and the money ========
+  \node[box] (vic) at (0,1.6) {Victims};
+  \node[box, fill=blSeed, text=white, draw=blSeed, font=\footnotesize\bfseries] (seed) at (0,0.0)
+        {Seed\\[-1pt]{\scriptsize blacklisted}\\[-2pt]{\scriptsize scam address}};
+  \node[box] (col) at (0,-1.6) {Collector wallet\\[-1pt]{\scriptsize(optional)}};
+  \draw[money] (vic) -- node[coin, left=4pt] {\ethicon} node[stepn, right=4pt] {1} (seed);
+  \draw[money] (seed) -- node[coin, left=4pt] {\ethicon} (col);
+
+  % ======== exchanges ========
+  \node[inv] (fa) at (4.4, 1.6) {Fraudster};
+  \node[inn] (rv) at (4.4, 0.85) {Refunded victim};
+  \node[inn] (pb) at (4.4, 0.1) {P2P buyer};
+  \node[g3] (gfa) at (6.35, 1.6) {G3};
+  \node[g1] (grv) at (6.35, 0.85) {G1};
+  \node[g1] (gpb) at (6.35, 0.1) {G1};
+  \node[inv] (fb) at (4.4,-1.35) {Fraudster};
+  \node[inv] (mu) at (4.4,-2.1) {Mule};
+  \node[g3] (gfb) at (6.35,-1.35) {G3};
+  \node[g2] (gmu) at (6.35,-2.1) {G2};
+  \begin{scope}[on background layer]
+    \node[panel, fit=(fa)(pb)(gfa)] (A) {};
+    \node[panel, fit=(fb)(mu)(gmu)] (B) {};
+    \node[panel, draw=black!20, minimum width=4.05cm, minimum height=0.7cm, dashed] (C) at (5.38,-3.45) {};
+  \end{scope}
+  \node[font=\scriptsize\bfseries, text=black!55, anchor=south west] at ([xshift=2pt,yshift=-1pt]A.north west) {Exchange A};
+  \node[font=\scriptsize\bfseries, text=black!55, anchor=south west] at ([xshift=2pt,yshift=-1pt]B.north west) {Exchange B};
+  \node[font=\scriptsize, text=black!45] at (C) {Exchange C, D, \dots};
+
+  % money into the exchanges (directly to the accounts' exchanges)
+  \draw[money] (col.east) to[out=0, in=180] node[stepn, pos=0.55, above=1pt] {3} (A.west);
+  \draw[money] (col.east) to[out=0, in=180] (B.west);
+  \draw[money, draw=black!30] (col.east) to[out=0, in=180] (C.west);
+  \node[coin] at (1.95,-1.6) {\ethicon};
+
+  % ======== authority, blacklist, key ========
+  \node[rounded corners=4pt, fill=blAuth, text=white, font=\footnotesize\bfseries, align=center,
+        minimum height=0.9cm, minimum width=3.6cm] (auth) at (6.1,4.6)
+        {Central authority};
+  % blacklist document
+  \begin{scope}[shift={(2.35,4.6)}]
+    \draw[fill=white, draw=black, line width=1pt] (-1.75,-0.8) rectangle (1.75,0.8);
+    \fill[black] (-1.75,0.32) rectangle (1.75,0.8);
+    \node[font=\scriptsize\bfseries, text=white] at (0,0.56) {BLACKLIST};
+    \node[font=\tiny\bfseries] at (-1.05,0.12) {address}; \node[font=\tiny\bfseries] at (0.05,0.12) {listed on};
+    \node[font=\tiny\bfseries] at (1.1,0.12) {loss};
+    \draw[black!20] (-1.65,-0.12) -- (1.65,-0.12);
+    \node[font=\tiny\ttfamily, text=black!60] at (-1.05,-0.32) {0x7a3f\dots}; \node[font=\tiny, text=black!60] at (0.05,-0.32) {12 Mar};
+    \node[font=\tiny, text=black!60] at (1.1,-0.32) {if known};
+    \node[font=\scriptsize, text=black!50] at (0,-0.6) {\dots};
+  \end{scope}
+  \node (bl) at (2.35,4.6) [minimum width=3.5cm, minimum height=1.5cm] {};
+  \draw[blAuth, line width=0.8pt] (auth.west) -- (bl.east);
+  % key icon
+  \begin{scope}[shift={(9.0,4.6)}, draw=blAuth, line width=1.3pt]
+    \draw (0,0) circle (0.22);
+    \draw (0.22,0) -- (0.85,0);
+    \draw (0.65,0) -- (0.65,-0.18);
+    \draw (0.8,0) -- (0.8,-0.14);
+  \end{scope}
+  \node[font=\scriptsize\bfseries, text=blAuth] at (9.45,5.05) {OPRF key};
+  \draw[blAuth, line width=0.8pt] (auth.east) -- (8.78,4.6);
+
+  % step 2: blacklist sent to the exchanges
+  \draw[info] (auth.south) -- node[stepn, pos=0.45, left=2pt] {2} node[pos=0.75, left=18pt, font=\scriptsize\itshape, text=blAuth, align=right] {sends each listed address,\\its date and the loss\\to every exchange} (6.1,3.0);
+
+  % ======== protocol (OPRF) ========
+  \draw[blInv, line width=1.2pt, densely dashed] (gfa.east) to[out=0, in=0, looseness=1.0]
+    node[stepn, pos=0.5, right=3pt] (s4) {4} (gfb.east);
+  \node[font=\scriptsize\bfseries, text=blInv, align=left, anchor=west] (sp) at ([xshift=1pt]s4.east) {same pseudonym\\$\Rightarrow$ same person};
+  \draw[info, <->] (9.0,4.35) -- (9.0,0.5);
+  \node[font=\scriptsize\itshape, text=blAuth, align=left, anchor=west] at (9.15,3.55) {pseudonym computed with the key;\\the authority does not see the identity};
+
+  % ======== decision ========
+  \node[stepn] at (11.0, 1.95) {5};
+  \node[g3] (d3) at (11.3, 1.1) {G3};
+  \node[g2] (d2) at (11.3, 0.1) {G2};
+  \node[g1] (d1) at (11.3,-0.9) {G1};
+  \node[font=\footnotesize, anchor=west] at (11.8, 1.1) {act (e.g.\ freeze)};
+  \node[font=\footnotesize, anchor=west] at (11.8, 0.1) {open a case};
+  \node[font=\footnotesize, anchor=west] at (11.8,-0.9) {watch list};
+
+  % ======== timeline ========
+  \draw[-{Stealth[length=6pt]}, black!60, line width=1pt] (-1.6,-5.1) -- (14.4,-5.1) node[right, font=\footnotesize] {time};
+  \foreach \x/\t in {0/{victims pay\\(the fraud)}, 6.1/{seed added to\\the blacklist}, 12.5/{90 days later:\\accounts graded}}
+    {\fill[black!70] (\x,-5.1) circle (2.5pt); \node[font=\scriptsize, align=center, below] at (\x,-5.2) {\t};}
+
+  % ======== legend ========
+  \node[inv, minimum width=0.4cm, minimum height=0.35cm] at (-1.3,-6.35) {};
+  \node[font=\footnotesize, anchor=west] at (-1.0,-6.35) {involved in the fraud};
+  \node[inn, minimum width=0.4cm, minimum height=0.35cm] at (2.4,-6.35) {};
+  \node[font=\footnotesize, anchor=west] at (2.7,-6.35) {innocent};
+  \draw[money] (4.4,-6.35) -- (5.2,-6.35); \node[font=\footnotesize, anchor=west] at (5.3,-6.35) {stolen crypto-assets};
+  \draw[info] (8.2,-6.35) -- (9.0,-6.35); \node[font=\footnotesize, anchor=west] at (9.1,-6.35) {information from the authority};
+\end{tikzpicture}

@@ -1,0 +1,47 @@
+% Appendix candidate: summary of the notation of the chapter (sections 3 and 4).
+% To complete with the symbols of sections 5 and 6 (protocol, true amount F(s), simulator settings).
+\begin{table}[ht]
+  \centering
+  \small
+  \caption{Notation of the chapter.}
+  \label{tab:bl-notation}
+  \begin{tabular}{lp{10.5cm}}
+    \hline
+    Symbol & Meaning \\
+    \hline
+    \multicolumn{2}{l}{\emph{Seeds, accounts and dates (Section~\ref{sec:bl-fw-notation})}} \\
+    $s$ & a seed: a blacklisted scam address \\
+    $\tau(s)$ & listing date of $s$ \\
+    $\hat F(s)$ & amount reported stolen, when it is known \\
+    $a$ & an exchange account \\
+    $e(a)$, $h(a)$ & exchange of $a$, and person who holds $a$ \\
+    $\Delta$ & delay between the listing date and the date of grading (90 days unless stated otherwise) \\
+    $t(s)$ & date of grading, $\tau(s) + \Delta$ \\
+    $X(s,a)$ & money traced from $s$ to $a$ up to $t(s)$, in euros \\
+    $\mathcal{C}$ & candidate pairs, $\{(s,a) : X(s,a) > 0\}$ \\
+    $y(s,a)$ & label: 1 involved, 0 innocent, $\bot$ paid helper (known only in simulation) \\
+    $g(s,a)$ & grade of the pair, in $\{0,1,2,3\}$ \\
+    $G_k$ & pairs graded $k$ or higher, so that $G_3 \subseteq G_2 \subseteq G_1$ \\
+    \hline
+    \multicolumn{2}{l}{\emph{Signals (Sections~\ref{sec:bl-gr-inside} and~\ref{sec:bl-gr-link})}} \\
+    $O(s)$ & all the money sent by $s$ up to $t(s)$, including through its collector wallet and to addresses not followed \\
+    $\sigma(s,a)$ & share of the fraud, $X(s,a) / \max(O(s), \hat F(s))$ \\
+    $t_0(s,a)$ & time of the first payment from $s$ to $a$ \\
+    $W(s,a)$ & window of 15 days on each side of $t_0(s,a)$ \\
+    $X_W(s,a)$, $I_W(a)$ & money from $s$ received by $a$ in $W(s,a)$, and all money received by $a$ in $W(s,a)$ \\
+    $\kappa(s,a)$ & concentration, $X_W(s,a) / I_W(a)$ \\
+    $\pi(s,a)$ & share of $X(s,a)$ that leaves $a$ within 24 hours of its arrival (first-in, first-out) \\
+    $v(s,a)$ & 1 if $a$ paid $s$ before $t_0(s,a)$, 0 otherwise \\
+    $c(s,a)$ & 1 if $a$ sends money of $s$ to an unlabeled address to which another account of the same
+      exchange, with $X \geq X_{\min}$, also sends money of $s$ \\
+    $m(a)$ & number of seeds that each paid $a$ at least $X_{\min}$ and a share of at least $\sigma_m$ \\
+    \hline
+    \multicolumn{2}{l}{\emph{Thresholds (Section~\ref{sec:bl-gr-grades}, Table~\ref{tab:bl-thresholds})}} \\
+    $X_{\min}$ & minimum amount, EUR~100 \\
+    $X_{\mathrm{big}}$ & large amount, EUR~10{,}000 \\
+    $\sigma_1$, $\sigma_2$ & shares required for G1 (1\,\%) and G2 (20\,\%) \\
+    $\kappa^\ast$, $\pi^\ast$ & thresholds of concentration (70\,\%) and of the share passed on (90\,\%) \\
+    $\sigma_m$ & share required from a second seed (5\,\%) \\
+    \hline
+  \end{tabular}
+\end{table}

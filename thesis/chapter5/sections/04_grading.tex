@@ -1,0 +1,180 @@
+% Section 4 -- Grading the receiving accounts (one exchange): opening and 4.1
+\section{Grading the receiving accounts}
+\label{sec:bl-grading}
+
+An exchange that receives the blacklist grades each candidate pair $(s,a)$ from what it sees in the account $a$.
+This section describes the signals it uses, first those read in the account itself (Section~\ref{sec:bl-gr-inside}),
+then its links with other accounts (Section~\ref{sec:bl-gr-link}), and shows how they combine
+into the three grades (Section~\ref{sec:bl-gr-grades}) before applying them to an example
+(Section~\ref{sec:bl-gr-example}). Everything in this section is available to a single exchange;
+Section~\ref{sec:bl-collab} adds what several exchanges can learn together.
+
+\subsection{Signals from the account itself}
+\label{sec:bl-gr-inside}
+
+The signals of this section describe each account on its own: what it received from the seed and how it behaves
+once the money has arrived. They are the basis of the first two grades.
+
+Several of these signals are close to red flag indicators that the Financial Action Task Force (FATF) drew from more
+than one hundred case studies of crimes involving virtual assets~\cite{fatf2020redflags}. The FATF lists, among others,
+depositing funds from addresses identified as holding stolen funds, which is the starting point of our method;
+depositing funds at an exchange and then withdrawing them immediately, which $\pi$ measures; and deposits or
+purchases that are not consistent with the financial profile of the customer, which is close to what $\kappa$
+measures.
+The FATF gives no numerical values for these indicators, and it notes that a single indicator does not necessarily
+point to a crime: it is the presence of several indicators without a logical business explanation that raises
+suspicion. Each of our grades likewise combines several signals, with values chosen as described in
+Section~\ref{sec:bl-gr-grades}.
+
+The first signal is the amount itself. An account that received only a few euros from a seed tells the exchange
+nothing, and scammers do send tiny amounts to very many addresses: in address poisoning, they send zero or tiny
+transfers to plant lookalike addresses in the history of their victims, and Tsuchiya et al.\ counted 270 million such
+attempts on Ethereum and BNB Smart Chain over two years~\cite{tsuchiya2025poisoning}. The grades therefore start at a
+minimum amount $X_{\min}$, set by hand to \euro{}100: well above the tiny amounts of address poisoning, and low
+enough that a mule paid a small amount still passes. We use the same floor to count deposit addresses in our real
+data. The grades also keep our first threshold of \euro{}10{,}000 as one way, among others,
+to reach a grade.
+
+The second signal is the share of the fraud that the account received,
+\begin{equation}
+  \sigma(s,a) = \frac{X(s,a)}{\max\big(O(s), \hat F(s)\big)},
+\end{equation}
+where $O(s)$ is all the money that the seed sent up to $t(s)$, including what passed through its collector wallet
+and what went to addresses that we do not follow. The accounts of the
+fraudster and of mules usually receive a large part of the money, whereas a shop or a P2P buyer receives a small
+part of it. The denominator uses the amount reported stolen when it is larger than what
+the seed has sent so far, so that an account paid early in a large fraud does not look as if it received the whole
+of it.
+
+The third signal is the concentration of the account. Let $t_0(s,a)$ be the time of the first payment from $s$ to
+$a$, and $W(s,a)$ the window of 15 days on each side of $t_0(s,a)$. Then
+\begin{equation}
+  \kappa(s,a) = \frac{X_W(s,a)}{I_W(a)},
+\end{equation}
+where $X_W(s,a)$ is the money from $s$ that $a$ received in $W(s,a)$, and $I_W(a)$ is all the money that $a$ received
+in the same window. During a fraud, the account of a mule receives mostly the money of that fraud, whereas an
+ordinary customer who is paid by the fraudster also receives money from other sources, so that the money of the seed
+is only a small part of what enters the account. The window of 15 days on each side is a design choice: it is long
+enough to include the regular income of an ordinary customer, and short enough to stay around the time of the
+fraud.
+
+The fourth signal is the speed at which the money leaves. We write $\pi(s,a)$ for the share of $X(s,a)$ that leaves
+the account within 24 hours of its arrival, following the rule of first-in, first-out. Mules pass the money on
+quickly: in the data of a British bank, nearly 28\,\% of the money reaching known mule accounts left them within
+15 minutes, and less than 15\,\% remained after 24 hours~\cite{westmore2025mules}.
+
+The last signal concerns victims. We set $v(s,a) = 1$ when the account paid the seed before $t_0(s,a)$, that is, when
+its holder sent money to the scam address before receiving any from it, as a victim who is later paid back would.
+The exchange only sees payments made from the account itself: a victim who paid from a wallet of their own, or from
+another exchange, keeps $v(s,a) = 0$. Victims are not easy to tell from mules in any case: the FATF groups the
+profiles of potential money mules and of scam victims together, because some victims are deceived into transferring
+the money of a fraud themselves~\cite{fatf2020redflags}. The signal can also be turned against the method: a
+fraudster who first sends a payment to the seed from an account of their own, for instance to pay its transaction
+fees, gives that account $v = 1$ and keeps it out of G2. Section~\ref{sec:bl-discussion} discusses this weakness.
+
+\subsection{Links with other accounts}
+\label{sec:bl-gr-link}
+
+Two further signals relate the account to other accounts of the same exchange that received money from the same
+seed, and to other seeds that paid it. An innocent customer is less likely to produce such links by chance. Both
+signals confirm a case in the third grade, and the common destination can also bring an account into the first two
+grades in place of a large share.
+
+The first is a common destination. When the money of $s$ leaves an account as cryptocurrency, following the rule of
+first-in, first-out, the exchange knows the address it is sent to. We set $c(s,a) = 1$ when $X(s,a) \geq X_{\min}$, account $a$
+sends money of $s$ to an address that is not labeled as an exchange or a known service, and another account $a'$ of the same
+exchange, with $X(s,a') \geq X_{\min}$, sends money of $s$ to the same address. We assume that mules and the
+accounts of a fraudster often forward what they receive to the same place, such as a wallet of the fraudster, whereas
+innocent receivers spend the money independently of one another. The FATF lists a related indicator, frequent
+transfers by more than one person to the same account~\cite{fatf2020redflags}. The behavior is set by hand in our simulator
+(Section~\ref{sec:bl-sim}), and Section~\ref{sec:bl-eval-stress} shows the results when no mule, or every mule,
+sends to a common address. This signal cannot be measured on the blockchain, since withdrawals
+leave from the wallets of the exchange, but the exchange sees the destination of every withdrawal of its customers.
+
+The second is a second seed. Losses from scams are concentrated in a few groups, each of which can run many
+addresses: among payload-based phishing transactions on Ethereum over 300 days, the five largest organizations
+caused 40.7\,\% of the losses~\cite{chen2025ptxphish}. The same account can then receive money from several seeds. We
+write $m(a)$ for the number of seeds $s'$ that each paid account $a$ at least $X_{\min}$ and a share
+$\sigma(s',a) \geq \sigma_m$ of their money. The signal is $m(a) \geq 2$: at least two seeds each paid the account a
+significant part of their money. The floor $\sigma_m$ keeps shops out: a shop paid by many frauds receives a small
+share from each, and with a low floor it would pass. We set $\sigma_m$ to the lowest value, among 1, 2, 5 and
+10\,\%, at which the accounts that reach the third grade through this signal keep a precision of at least 99\,\% on our
+calibration worlds (Section~\ref{sec:bl-eval-protocol}), which is 5\,\%.
+
+\subsection{The three grades}
+\label{sec:bl-gr-grades}
+
+The grades combine these signals into three nested rules. We write $X_{\mathrm{big}}$ for our first threshold of
+EUR~10{,}000, and leave the other thresholds as symbols.
+
+A pair reaches the first grade when
+\begin{equation}
+  X \geq X_{\min} \;\wedge\; \big(\sigma \geq \sigma_1 \;\vee\; X \geq X_{\mathrm{big}} \;\vee\; c\big),
+\end{equation}
+where all quantities refer to the pair $(s,a)$. In words, the account received at least $X_{\min}$ and either a
+non-negligible share of the fraud, or a large amount, or it sends money of the seed to the same destination as another
+account of the fraud. G1 is a watch list. It is meant to be wide: it holds most of the involved accounts, but also
+many innocent ones, such as the shops and P2P buyers paid by a fraud. The floor $\sigma_1$ is set by hand. As a
+check, on the 129 scam addresses of the BLTE dataset~\cite{blte} that both received and sent money between 2017 and
+2019, about half of the addresses that received money directly from a scam address and are not victims got less than 1\,\% of its money, but together they
+received only 1.1\,\% of the money that the scams sent to non-victims. These are blockchain addresses rather than
+exchange accounts, so the check only shows that the floor removes many small receivers while keeping almost all of
+the money.
+
+A pair in G1 reaches the second grade when
+\begin{equation}
+  v = 0 \;\wedge\; \big(\sigma \geq \sigma_2 \;\vee\; X \geq X_{\mathrm{big}} \;\vee\; c\big)
+  \;\wedge\; \big(\kappa \geq \kappa^\ast \;\vee\; \pi \geq \pi^\ast\big).
+\end{equation}
+Each condition removes a kind of innocent account. The first removes the victims whom the exchange sees paying the
+seed. The second asks for more than in G1: a large share of the fraud, a large amount, or a common destination. The
+third asks the account to behave like a relay: either the money of the fraud makes up most of what it received around
+that time, or most of that money left within 24 hours. A shop or a landlord can receive a large amount, but the money
+then stays among their other income, so they usually fail the third condition. Three kinds of innocent accounts can
+still pass it: a customer to whom the fraudster sends a large amount, when this amount dominates what the customer
+received at that time; a victim who paid the seed from outside the exchange, which the signal $v$ cannot see; and a
+P2P buyer who resells the cryptocurrency within a day. In our simulations they are, in this order, the main sources
+of false alerts in G2 (Section~\ref{sec:bl-eval}). The last is why an analyst may still have to check a P2P buyer
+in G2, the grade at which an analyst opens a case.
+
+A pair in G2 reaches the third grade when
+\begin{equation}
+  m(a) \geq 2 \;\vee\; \big(c \;\wedge\; (\sigma \geq \sigma_1 \;\vee\; X \geq X_{\mathrm{big}})\big).
+\end{equation}
+In words, a second seed paid the account a significant part of its money, or the account shares a destination with
+another account of the fraud. The common destination counts for G3 only if the account also received a non-negligible
+share or a large amount on its own: an account that entered G1 through the common destination alone cannot be
+confirmed by the same signal. G3 is the grade at which the exchange has enough evidence to act. We also tried a signal
+based on payments received in several different months, and dropped it: landlords and paid helpers are paid every
+month as well.
+
+Table~\ref{tab:bl-thresholds} gives the value and the origin of each threshold. The results depend more on the
+structure of the rule than on the exact values. On our calibration worlds, which include the protocol of
+Section~\ref{sec:bl-collab}, they stay close to those of the chosen thresholds over a wide range of $\kappa^\ast$
+and $\pi^\ast$, as long as the last condition of G2 accepts either $\kappa \geq \kappa^\ast$ or
+$\pi \geq \pi^\ast$ instead of requiring both, and the delay of $\pi$ is short
+(Section~\ref{sec:bl-eval-protocol}).
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{Thresholds of the grades for a single exchange. A calibrated value is chosen within the range set by the
+    logic of the signal, as described in Section~\ref{sec:bl-eval-protocol}.}
+  \label{tab:bl-thresholds}
+  \begin{tabular}{llcl}
+    \hline
+    Symbol & Meaning & Value & Origin \\
+    \hline
+    $X_{\min}$ & minimum amount & EUR 100 & set by hand (Section~\ref{sec:bl-gr-inside}) \\
+    $X_{\mathrm{big}}$ & large amount & EUR 10{,}000 & our first threshold \\
+    $\sigma_1$ & share for G1 & 1\,\% & set by hand, checked on real data \\
+    $\sigma_2$ & share for G2 & 20\,\% & large share of the fraud; value calibrated \\
+    $\kappa^\ast$ & concentration & 70\,\% & profile of the account~\cite{fatf2020redflags}; value calibrated$^a$ \\
+    -- & window of $\kappa$ & $\pm$15 days & design choice \\
+    $\pi^\ast$ & share passed on & 90\,\% & immediate withdrawal~\cite{fatf2020redflags}; value calibrated \\
+    -- & delay for $\pi$ & 24 hours & from~\cite{westmore2025mules}; confirmed by calibration \\
+    $\sigma_m$ & share for a second seed & 5\,\% & lowest of 1, 2, 5, 10\,\% keeping G3 precision $\geq 99\,\%$ \\
+    \hline
+    \multicolumn{4}{l}{\footnotesize $^a$ Highest value of the grid we tested.}
+  \end{tabular}
+\end{table}

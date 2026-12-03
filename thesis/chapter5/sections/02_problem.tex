@@ -1,0 +1,65 @@
+% Section 2 -- Problem statement
+\section{Problem statement}
+\label{sec:f1-problem}
+
+\subsection{Actors and setting}
+Four actors take part.
+\begin{itemize}
+  \item \textbf{The authority} publishes the blacklist: a scam address and the date on which it was listed.
+  \item \textbf{Each exchange} finds, among its own customer accounts, those that received money coming from a
+    blacklisted address. It sees everything that happens inside these accounts, but nothing of the other exchanges'
+    customers.
+  \item \textbf{Our method} grades each of these accounts. Exchanges may share what they see through the protocol of
+    \cref{sec:f1-collab}, without revealing their customers.
+  \item \textbf{The analyst} of an exchange opens a case on the accounts graded G2 and acts only on those graded G3.
+\end{itemize}
+The input of the problem is one blacklisted address and its listing date. The output is a grade for each exchange
+account that received its money.
+
+\subsection{Notation}
+Let $\mathcal{B}$ be the set of blacklisted addresses, the \emph{seeds}, and $\tau(s)$ the listing date of seed
+$s \in \mathcal{B}$. We grade each seed at $t = \tau(s) + 90$ days. For a seed $s$ and an exchange account $a$, let
+$X_t(s,a)$ be the money traced from $s$ to $a$ before $t$, following the tracing rule of \cref{sec:f1-tracing}. The
+\emph{candidate pairs} are
+\begin{equation}
+  \mathcal{C}_t = \{ (s,a) : X_t(s,a) > 0 \}.
+\end{equation}
+Each pair carries an unknown label $y(s,a)$, equal to $1$ when $a$ is involved in the fraud (the fraudster's own
+account, a mule, an accomplice) and to $0$ when it is innocent (a refunded victim, a customer set up by the fraudster,
+a landlord, a P2P buyer, a shop). We look for a grading function
+\begin{equation}
+  g_\theta : \mathcal{C}_t \to \{0,1,2,3\},
+\end{equation}
+where $\theta$ gathers the thresholds of the method, and write $G_k = \{ (s,a) \in \mathcal{C}_t : g_\theta(s,a) \ge k \}$,
+so that $G_3 \subseteq G_2 \subseteq G_1 \subseteq \mathcal{C}_t$ by construction.
+
+\subsection{Measures}
+Let $Y = \{ (s,a) \in \mathcal{C}_t : y(s,a) = 1 \}$ be the involved pairs. For a grade $k$,
+\begin{equation}
+  P_k(\theta) = \frac{|G_k \cap Y|}{|G_k|}, \qquad R_k(\theta) = \frac{|G_k \cap Y|}{|Y|}
+\end{equation}
+are the \emph{precision} (among the flagged accounts, the share that is really involved) and the \emph{recall}, which we
+also call the share of involved accounts \emph{found}. $Y$ counts the involved accounts that receive at least one traced
+payment; accounts placed behind a collector wallet that cannot be traced are left out. We also report the
+\emph{false alerts per fraud}, $|G_k \setminus Y|$ divided by the number of frauds, which measures the workload an
+analyst bears, and the \emph{money covered}, the share of the money paid to involved accounts that reached flagged
+accounts.
+% TODO: state the denominator of the false alerts per fraud used in the final test (all frauds of the world).
+
+Intervals are 95\,\% bootstrap intervals obtained by resampling the simulated worlds, not the accounts, since accounts
+of the same world are not independent. The \emph{lower bound} $\hat{P}_k^{\,5\%}$ used below is the 5\,\% quantile of this
+bootstrap distribution.
+
+\subsection{Objective}
+G2 is the grade that triggers the review by an analyst, so we choose $\theta$ for G2:
+\begin{equation}
+  \theta^\star = \arg\max_\theta \; \overline{R_2}(\theta)
+  \quad \text{s.t.} \quad
+  \hat{P}_2^{\,5\%}(\theta, w) \ge 90\,\% \;\text{ and }\; R_2(\theta, w) \ge 2\, R_{\text{\euro 10k}}(w)
+  \quad \forall w \in \mathcal{W},
+\end{equation}
+where $\mathcal{W}$ is a set of plausible simulated worlds fixed before the search (\cref{sec:f1-eval}),
+$\overline{R_2}$ the mean recall over these worlds, and $R_{\text{\euro 10k}}(w)$ the recall of our first threshold in
+world $w$. The first constraint states that at most one G2 alert in ten points at an innocent account, with a safety
+margin; it is a design choice, which we discuss in \cref{sec:f1-limits}. The second, a recall floor, excludes rules that
+are safe because they flag almost nothing.

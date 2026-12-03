@@ -1,0 +1,68 @@
+% Figure A (introduction): the EUR 10k threshold on an example.
+% Needs: tikz (libraries positioning, fit, backgrounds, arrows.meta, calc), xcolor, pifont, eurosym.
+\definecolor{blInv}{HTML}{D55E00}   % involved accounts (Okabe-Ito vermillion, colour-blind safe)
+\definecolor{blInn}{HTML}{0072B2}   % innocent accounts (Okabe-Ito blue)
+\definecolor{blSeed}{HTML}{B2182B}
+\definecolor{blFlag}{HTML}{E69F00}
+  \begin{tikzpicture}[
+      font=\small,
+      acc/.style={rounded corners=3pt, minimum width=1.95cm, minimum height=0.75cm, align=center,
+                  text=white, font=\small\bfseries},
+      inv/.style={acc, fill=blInv},
+      inn/.style={acc, fill=blInn},
+      exch/.style={rounded corners=6pt, fill=black!5, draw=black!30, inner xsep=8pt, inner ysep=7pt},
+      exlab/.style={font=\footnotesize\bfseries, text=black!60},
+      money/.style={-{Stealth[length=6pt, width=5pt]}, draw=black!55},
+      amt/.style={fill=white, inner sep=1.5pt, font=\small},
+      miss/.style={rounded corners=7pt, fill=black!10, text=black!65, font=\footnotesize,
+                   minimum width=1.95cm, minimum height=0.5cm},
+      found/.style={rounded corners=7pt, fill=blInv!18, draw=blInv, text=black, font=\footnotesize\bfseries,
+                   minimum width=1.95cm, minimum height=0.5cm},
+      rowlab/.style={font=\footnotesize\bfseries, text=black!60, anchor=east, align=right},
+      flag/.style={rounded corners=7pt, fill=blFlag!30, draw=blFlag, text=black, font=\footnotesize\bfseries,
+                   minimum width=1.95cm, minimum height=0.5cm}]
+    % seed
+    \node[rounded corners=4pt, fill=blSeed, text=white, font=\small\bfseries, minimum width=3.4cm,
+          minimum height=0.85cm, align=center] (seed) at (0,1.2) {Seed (blacklisted)};
+    % accounts
+    \node[inv] (fa) at (-4.2,-2.0) {Fraudster};
+    \node[inv] (mu) at (-1.95,-2.0) {Mule};
+    \node[inv] (fb) at ( 1.95,-2.0) {Fraudster};
+    \node[inn] (pp) at ( 4.2,-2.0) {P2P buyer};
+    % rule outcome, each exchange alone
+    \node[miss] (ra) at (-4.2,-2.85) {\ding{55}\, missed};
+    \node[miss]      at (-1.95,-2.85) {\ding{55}\, missed};
+    \node[miss] (rb) at ( 1.95,-2.85) {\ding{55}\, missed};
+    \node[flag]      at ( 4.2,-2.85) {\ding{43}\, flagged};
+    % rule outcome, if the exchanges shared their customers
+    \node[found] (sa) at (-4.2,-3.55) {\ding{51}\, found};
+    \node[miss]       at (-1.95,-3.55) {\ding{55}\, missed};
+    \node[found] (sb) at ( 1.95,-3.55) {\ding{51}\, found};
+    \node[flag]       at ( 4.2,-3.55) {\ding{43}\, flagged};
+    \node[rowlab] at (-5.45,-2.85) {\euro{}10k rule,\\each exchange alone};
+    \node[rowlab] at (-5.45,-3.55) {\euro{}10k rule, with\\shared customers};
+    % exchanges
+    \begin{scope}[on background layer]
+      \node[exch, fit=(fa)(mu)(ra)(sa), inner ysep=8pt] (A) {};
+      \node[exch, fit=(fb)(pp)(rb)(sb), inner ysep=8pt] (B) {};
+    \end{scope}
+    \node[exlab, anchor=south west] at ([xshift=2pt, yshift=1pt]A.north west) {Exchange A};
+    \node[exlab, anchor=south east] at ([xshift=-2pt, yshift=1pt]B.north east) {Exchange B};
+    % money (line width grows with the amount)
+    \draw[money, line width=1.6pt] (seed) -- node[amt, pos=0.42] {\euro{}8{,}000} (fa);
+    \draw[money, line width=1.8pt] (seed) -- node[amt, pos=0.62] {\euro{}9{,}000} (mu);
+    \draw[money, line width=1.4pt] (seed) -- node[amt, pos=0.62] {\euro{}7{,}000} (fb);
+    \draw[money, line width=2.4pt] (seed) -- node[amt, pos=0.42] {\euro{}12{,}000} (pp);
+    % the same person behind the two fraudster accounts
+    \coordinate (P) at (-1.1,-5.05);
+    \fill[blInv] (P) ++(0,0.42) circle (0.17);
+    \fill[blInv] ($(P)+(-0.3,-0.12)$) -- ++(0,0.2) arc[start angle=180, end angle=0, radius=0.3] -- ++(0,-0.2) -- cycle;
+    \node[font=\footnotesize\bfseries, text=blInv, anchor=west] at ($(P)+(0.4,0.15)$) {one person, two accounts};
+    \draw[blInv, densely dashed, line width=1pt] ($(P)+(-0.35,0.3)$) to[out=180, in=-90] (fa.south |- A.south);
+    \draw[blInv, densely dashed, line width=1pt] ($(P)+(0.35,0.3)$) to[out=0, in=-90] (fb.south |- B.south);
+    % legend
+    \node[inv, minimum width=0.35cm, minimum height=0.35cm, label={[font=\footnotesize]right:involved}]
+      (l1) at (-1.7,-5.85) {};
+    \node[inn, minimum width=0.35cm, minimum height=0.35cm, label={[font=\footnotesize]right:innocent}]
+      at (0.6,-5.85) {};
+  \end{tikzpicture}

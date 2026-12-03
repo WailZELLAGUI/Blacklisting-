@@ -1,0 +1,120 @@
+% Figure for Section 5.2: the protocol on an example (Alice at two exchanges, Bob at one).
+% Needs: tikz (positioning, fit, backgrounds, arrows.meta, calc), xcolor, eurosym.
+\definecolor{blInv}{HTML}{D55E00}
+\definecolor{blInn}{HTML}{0072B2}
+\definecolor{blAuth}{HTML}{009E73}
+\definecolor{blG}{HTML}{E69F00}
+  \begin{tikzpicture}[
+      font=\small,
+      panel/.style={rounded corners=6pt, draw=black!30, fill=black!3, inner sep=7pt},
+      head/.style={font=\footnotesize\bfseries, text=black!70},
+      acc/.style={rounded corners=3pt, fill=blInv, text=white, font=\footnotesize\bfseries, minimum width=3.0cm,
+                  minimum height=0.6cm},
+      tag/.style={rounded corners=2pt, draw=black!60, fill=white, font=\ttfamily\scriptsize, inner sep=2pt},
+      flow/.style={-{Stealth[length=5pt]}, draw=black!60, line width=0.9pt},
+      oprf/.style={-{Stealth[length=5pt]}, draw=blAuth, line width=1pt},
+      note/.style={font=\scriptsize, text=black!75, align=center},
+      stepn/.style={circle, fill=black!80, text=white, font=\scriptsize\bfseries, inner sep=1.2pt, minimum size=0.46cm},
+      res/.style={font=\scriptsize, align=left, draw=blInv, rounded corners=3pt, fill=white, inner sep=4pt,
+                  text width=5.2cm},
+      idl/.style={font=\scriptsize, anchor=west, inner sep=1pt},
+      ps/.style={rounded corners=2pt, draw=blAuth, fill=blAuth!10, font=\ttfamily\scriptsize, inner sep=2pt}]
+    \newcommand{\envel}[3]{%
+      \filldraw[draw=black!60, fill=#3, line width=0.6pt] ($(#1,#2)+(-0.24,-0.16)$) rectangle ($(#1,#2)+(0.24,0.16)$);
+      \draw[black!60, line width=0.6pt] ($(#1,#2)+(-0.24,0.16)$) -- ($(#1,#2)+(0,-0.02)$) -- ($(#1,#2)+(0.24,0.16)$);}
+
+    % ---------- exchange A: Alice ----------
+    \node[acc, minimum width=4.2cm] (aA) at (-1.55,3.6) {Alice\quad G1};
+    \node[idl] (a1) at (-4.05,3.0) {$x_1$: ID card 48213};
+    \node[idl] (a2) at (-4.05,2.55) {$x_2$: Alice Martin, 12/04/1990};
+    \node[ps, anchor=west] (pa1) at (0.3,3.0) {7f3a};
+    \node[ps, anchor=west] (pa2) at (0.3,2.55) {2b9d};
+    \draw[-{Stealth[length=3pt]}, blAuth] (a1.east) -- (pa1.west);
+    \draw[-{Stealth[length=3pt]}, blAuth] (a2.east) -- (pa2.west);
+    \begin{scope}[on background layer]
+      \node[panel, fit=(aA)(a1)(a2)(pa1)(pa2), inner ysep=9pt] (EA) {};
+    \end{scope}
+    % ---------- exchange B: Alice (other document) and Bob ----------
+    \node[acc, minimum width=4.2cm] (aB) at (14.85,4.0) {Alice\quad G1};
+    \node[idl] (b1) at (12.35,3.4) {$x_1$: passport 77105};
+    \node[idl] (b2) at (12.35,2.95) {$x_2$: Alice Martin, 12/04/1990};
+    \node[ps, anchor=west] (pb1) at (16.7,3.4) {e41c};
+    \node[ps, anchor=west] (pb2) at (16.7,2.95) {2b9d};
+    \draw[-{Stealth[length=3pt]}, blAuth] (b1.east) -- (pb1.west);
+    \draw[-{Stealth[length=3pt]}, blAuth] (b2.east) -- (pb2.west);
+    \node[acc, minimum width=4.2cm] (bB) at (14.85,2.2) {Bob\quad G1};
+    \node[idl] (c1) at (12.35,1.6) {$x_1$: ID card 30958};
+    \node[idl] (c2) at (12.35,1.15) {$x_2$: Bob Leroy, 03/09/1985};
+    \node[ps, anchor=west] (pc1) at (16.7,1.6) {c81e};
+    \node[ps, anchor=west] (pc2) at (16.7,1.15) {90aa};
+    \draw[-{Stealth[length=3pt]}, blAuth] (c1.east) -- (pc1.west);
+    \draw[-{Stealth[length=3pt]}, blAuth] (c2.east) -- (pc2.west);
+    \begin{scope}[on background layer]
+      \node[panel, fit=(aB)(b1)(b2)(pb1)(pb2)(bB)(c1)(c2)(pc1)(pc2), inner ysep=9pt] (EB) {};
+    \end{scope}
+    \node[head, anchor=south west] at ([yshift=1pt]EA.north west) {Exchange A};
+    \node[head, anchor=south east] at ([yshift=1pt]EB.north east) {Exchange B};
+    \node[stepn] at ([xshift=-8pt, yshift=-8pt]EA.north east) {1};
+    \node[stepn] at ([xshift=8pt, yshift=-8pt]EB.north west) {1};
+
+    % ---------- authority ----------
+    \node[rounded corners=4pt, fill=blAuth, text=white, font=\footnotesize\bfseries, minimum width=3.6cm,
+          minimum height=0.8cm, align=center] (auth) at (6.2,6.3) {Central authority\\[-1pt]\scriptsize pseudonym $= F(k, x, \mathrm{S1})$};
+    \begin{scope}[shift={(6.85,7.15)}, draw=blAuth, line width=1.2pt]
+      \draw (0,0) circle (0.17); \draw (0.17,0) -- (0.66,0); \draw (0.5,0) -- (0.5,-0.14); \draw (0.62,0) -- (0.62,-0.11);
+    \end{scope}
+    \node[font=\scriptsize\bfseries, text=blAuth, anchor=east] at (6.6,7.15) {secret key $k$};
+    \node[note, text=blAuth, anchor=north] at ([yshift=-3pt]auth.south)
+      {sees: who asks, for case S1, and the board\\never sees: $x_1$, $x_2$, nor any name};
+    \node[stepn] at ([xshift=10pt]auth.east) {2};
+    % step 2: OPRF evaluations
+    \draw[oprf] ([xshift=8pt]EA.north) |- ([yshift=6pt]auth.west);
+    \draw[oprf] ([yshift=-6pt]auth.west) -| ([xshift=30pt]EA.north);
+    \envel{2.6}{6.51}{black!20}
+    \envel{1.4}{6.09}{blAuth!40}
+    \node[note, text=blAuth, anchor=south] at (1.9,6.7) {$x_1$, $x_2$ blinded, case S1 in clear};
+    \node[note, text=blAuth, anchor=north] at (1.4,5.88) {evaluated with $k$};
+    \draw[oprf] ([xshift=-8pt]EB.north) |- ([yshift=6pt]auth.east);
+    \draw[oprf] ([yshift=-6pt]auth.east) -| ([xshift=-30pt]EB.north);
+    \envel{10.8}{6.51}{black!20}
+    \envel{10.0}{6.09}{blAuth!40}
+    \node[note, text=blAuth, anchor=south] at (10.8,6.7) {the same for each account in G1};
+
+    % ---------- shared board ----------
+    \node[head] (bt) at (6.2,3.7) {Board kept by the authority, case S1};
+    \node[font=\scriptsize\bfseries] (r0c0) at (4.5,3.2) {$p_1$};
+    \node[font=\scriptsize\bfseries] (r0c1) at (5.45,3.2) {$p_2$};
+    \node[font=\scriptsize\bfseries] (r0c2) at (6.6,3.2) {amount};
+    \node[font=\scriptsize\bfseries] (r0c3) at (8.15,3.2) {addresses};
+    \node[font=\scriptsize] (r1c0) at (4.5,2.7) {\texttt{7f3a}};
+    \node[font=\scriptsize] (r1c1) at (5.45,2.7) {\texttt{2b9d}};
+    \node[font=\scriptsize] (r1c2) at (6.6,2.7) {\euro{}6{,}000};
+    \node[font=\scriptsize] (r1c3) at (8.15,2.7) {W};
+    \node[font=\scriptsize] (r2c0) at (4.5,2.25) {\texttt{e41c}};
+    \node[font=\scriptsize] (r2c1) at (5.45,2.25) {\texttt{2b9d}};
+    \node[font=\scriptsize] (r2c2) at (6.6,2.25) {\euro{}6{,}000};
+    \node[font=\scriptsize] (r2c3) at (8.15,2.25) {--};
+    \node[font=\scriptsize] (r3c0) at (4.5,1.8) {\texttt{c81e}};
+    \node[font=\scriptsize] (r3c1) at (5.45,1.8) {\texttt{90aa}};
+    \node[font=\scriptsize] (r3c2) at (6.6,1.8) {\euro{}3{,}000};
+    \node[font=\scriptsize] (r3c3) at (8.15,1.8) {W};
+    \coordinate (envL) at (3.5,2.25); \coordinate (r0) at (r0c0.west); \coordinate (r1) at (r1c0); \coordinate (r3) at (r3c3.east);
+    \envel{3.8}{2.7}{white} \envel{3.8}{2.25}{white} \envel{3.8}{1.8}{white}
+    \node[note, anchor=north] (bn) at (6.2,1.45) {no name; each exchange sees only\\the lines of the others, without their origin};
+    \begin{scope}[on background layer]
+      \node[panel, fill=blG!10, draw=blG, fit=(bt)(r0c0)(r0c3)(r3c3)(bn)(envL), inner xsep=16pt, inner ysep=6pt] (BD) {};
+    \end{scope}
+    \draw[flow] (EA.east |- BD.west) -- node[stepn, pos=0.45] {3} (BD.west);
+    \draw[flow] (EB.west |- BD.east) -- node[stepn, pos=0.45] {3} (BD.east);
+
+    % ---------- step 4 ----------
+    \node[res, anchor=north] (lA) at (-1.6,0.6)
+      {\textbf{Exchange A}: \texttt{2b9d}, the name key of my customer Alice, appears in a line I did not post, so she
+       has an account at another exchange: add its \euro{}6{,}000. Address W also appears elsewhere, so $c = 1$.};
+    \node[res, anchor=north] (lB) at (14.85,-0.1)
+      {\textbf{Exchange B}: \texttt{2b9d} links my Alice to a line from elsewhere, although her document gives another
+       pseudonym (\texttt{e41c}, not \texttt{7f3a}). The pseudonyms of Bob appear nowhere else, but his address W
+       does, so $c = 1$ for Bob.};
+    \draw[flow] ([xshift=-20pt]BD.south) |- node[stepn, pos=0.25] {4} (lA.east);
+    \draw[flow] ([xshift=20pt]BD.south) |- node[stepn, pos=0.25] {4} (lB.west);
+  \end{tikzpicture}

@@ -1,0 +1,55 @@
+\subsection{An example, and the limits of a single exchange}
+\label{sec:bl-gr-example}
+
+Figure~\ref{fig:bl-example} applies the grades to eight accounts that received money from the same seed, six at
+exchange~A and two at exchange~B; each exchange grades its own customers. The values are illustrative and chosen
+to show each condition at work; Section~\ref{sec:bl-eval} gives the results over many frauds. By the date of grading, the seed has sent EUR~100{,}000 in total: EUR~71{,}000 to these eight accounts and
+the rest to addresses that we do not follow. The share of each account is therefore its amount divided by
+EUR~100{,}000. Each column of the figure follows one account through the conditions of the grades, from top to bottom, until a condition fails.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig_example}
+  \caption{The grades of eight accounts paid by the same seed, each exchange grading its own customers. The amounts
+    and signals are illustrative. The seed sent EUR~100{,}000 in total, part of it to addresses that we do not follow,
+    so each share is the amount divided by EUR~100{,}000. Each column follows one account through the conditions of
+    the grades until one fails.}
+  \label{fig:bl-example}
+\end{figure}
+
+All eight accounts received a share of more than 1\,\% and enter G1. Two innocent accounts stop there, for different
+reasons. The refunded victim paid the seed before receiving EUR~4{,}000 back, so $v = 1$ and the account cannot reach
+G2. The P2P buyer received EUR~12{,}000, more than $X_{\mathrm{big}}$, but is a regular trader who received
+EUR~60{,}000 from other customers in the same window, so $\kappa = 17\,\%$, and keeps the cryptocurrency for several
+weeks, so $\pi = 0$: it does not relay the money. Had the buyer resold the cryptocurrency within a day, it would have
+reached G2, as one of the false alerts named in Section~\ref{sec:bl-gr-grades}.
+
+The account of the fraudster at exchange~A received EUR~25{,}000, a share of 25\,\%, and nothing else in the window,
+so $\kappa = 100\,\%$. It reaches G2, and an analyst opens a case. It stops there, because nothing links it to another
+account: it withdraws the money in euros, which leaves no destination address to share, and no second seed paid it.
+Mules~1 and~2 received small shares, 6 and 4\,\%, below $\sigma_2$, but both pass the money on within a few hours to
+the same address, so $c = 1$ for both. The common destination takes the place of a large share in G2 and confirms
+both mules in G3, where the exchange has enough evidence to act.
+
+The other accounts stay in G1, although they belong to the fraud. The fraudster also holds an account at exchange~B,
+which received EUR~8{,}000, a share of 8\,\%. Mule~3 holds one account at each exchange and received EUR~6{,}000, a
+share of 6\,\%, in each; it withdraws the money in euros within a day. Each of these three accounts has a share
+below $\sigma_2$, an amount below $X_{\mathrm{big}}$, and no destination in common with another account of the same exchange. Exchange~B
+thus sees two small shares of the fraud and nothing to link them with, and exchange~A cannot tell that mule~3 also
+received money at exchange~B. The fraudster is only partly found, at exchange~A, and mule~3 stays on the watch list at
+both exchanges and is not counted as found.
+
+A fraudster can exploit this limit of a single exchange on purpose, since each exchange applies its own
+limits and monitors only its own customers. A fraudster who splits the money between accounts at several exchanges keeps
+each of them small, below the amounts and the shares that would draw attention at any one exchange. The FATF lists
+both moves among its red flag indicators: structuring transactions in small amounts or in amounts under reporting
+thresholds, and transferring virtual assets immediately to multiple service providers such as
+exchanges~\cite{fatf2020redflags}. In a case from South Korea, about EUR~300{,}000 stolen from victims of phishing
+and converted to virtual assets were transferred 55 times through 48 accounts held at different service providers
+before reaching a wallet abroad~\cite{fatf2020redflags}. In the laundering of the bitcoin stolen in the 2016 hack of
+a large exchange, the investigators describe deposits into accounts at a variety of exchanges and darknet markets,
+followed by withdrawals, as a technique that ``obfuscates the trail of the transaction history by breaking up the
+fund flow''~\cite{doj2022bitfinex}. Spreading the money also means that a freeze at one exchange
+reaches only the part that sits there. The grades of this section only see the part of a fraud that reaches one
+exchange. Section~\ref{sec:bl-collab} shows how several exchanges can learn that the same person received money from
+a seed at each of them, without disclosing their customers.
