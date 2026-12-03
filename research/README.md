@@ -82,8 +82,19 @@ days) and the share of the euros these seeds send that leaves after the listing 
 extracts of the research folder (`realdata/bq/`), which are not in this repository; it is kept here as the source of
 those two numbers.
 
+## Sweeps of revision 2 (`rev2/`)
+
+`rev2/experiments4.py` (function `sweeps()`) and its output `rev2/sweeps.csv`: twelve settings of the simulator, each
+varied alone (for example `p_self_busy` 0 / 0.5 / 1, `p_doc` 0 / 0.2 / 0.5, `p_second_key_match` 0.5 / 0.8 / 0.95,
+`p_victim_pays_from_account` 0.3 / 0.7 / 1), 10 worlds per value (6000-6009), test settings of revision 2
+(`TEST_CFG`). Limits: the rule is that of revision 2 (sigma_2 15 %, amount branch X >= min(10k, F), protocol view V3),
+the generator has no budget cap (frauds could pay out more than they stole) and the streams are shared. These numbers
+describe an earlier version of the simulator and of the rule; they are kept here so that what was run can be read.
+The script imports modules of the full research folder (`experiments3`, `detectors2`, `sim` of that time).
+
 ## Worlds already used
 
+- 6000-6009: sweeps of revision 2 (`rev2/`).
 - 14000-14019: calibration (hard settings); 15000-15019: test and every stress test until 16 Nov; 16000-16019: the
   preregistered P2P sweep; 19000-19019: customer-activity sweep; 20000-20009 and 30000-30009 (and the other blocks of
   100 above them): earlier speed and mules sweeps.
