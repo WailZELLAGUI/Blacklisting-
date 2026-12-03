@@ -75,6 +75,18 @@ Since 18 Nov 2026 the breaking points (Tables 3 to 6) are rerun with the correct
 43000-43019 (`FP1_W0=43000 FP1_STREAMS=paired`); `results/` holds them, and `results_v16nov/` the earlier ones
 (worlds 15000-15019 and 16000-16019, generator without the cap).
 
+## One exchange only (onecex/, 30 Nov 2026)
+
+Question of the supervisor: do the grades work when every fraud launders through one exchange only? Descriptive run,
+no rule changed: the frozen rule (rev5, V1 and V3) is applied as is, with the generator of the final test
+(`TEST3_CFG`, alert timing, `budget_cap="all"`, `streams="shared"`), at tau + 90 days.
+
+| Script | What it does | Worlds | Output |
+|---|---|---|---|
+| `onecex/experiments30.py` | patterns T1, T2, T4, T8, T9 only (one exchange per fraud) against all eight patterns, with the median or the real fraud sizes; EUR 10k rule, rev5 V1 and V3 | 45000-45019 | `onecex/results30/onecex.json` |
+
+It imports only modules of `py/`, so it runs from this repository: `python3 research/onecex/experiments30.py py OUT_DIR`.
+
 ## Real blacklisting dates (realdata/measure_tau.py)
 
 `measure_tau.py` measures, on our 551 ScamSniffer phishing seeds, the delay from first inflow to listing (median 6.1
@@ -90,4 +102,5 @@ those two numbers.
 - 17000-17019: option B calibration; 18000-18019: final test (frozen).
 - 41000-41019: breaking points with the unpaired generator, stopped before any number was read.
 - 42000-42019: diagnostic of world 12. 43000-43019: breaking points (paired). 44000-44009: paired sweeps.
+- 45000-45019: one exchange only (`onecex/`, 30 Nov 2026); its dry run used 99300-99301.
 - 99000-99199 and 99500: dry runs and tests.
