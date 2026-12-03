@@ -17,7 +17,11 @@ BASE = TEST3_CFG.with_(blacklist_model="alert", horizon_days=365.0)
 SAME_FRAUDS = [dict(cex_share=0.3), dict(cex_share=0.86), dict(p2p_volume=0.1), dict(p2p_volume=0.2, p2p_buyers=1, p2p_two_platforms=0.1),
                dict(legit_amount_scale=0.5, legit_rate_scale=0.5), dict(legit_amount_scale=2.0, legit_rate_scale=2.0),
                dict(innocent_amounts="fraud"), dict(user_transfers=0.3), dict(budget_cap="off"),
-               dict(cex_share=0.3, p2p_volume=0.1, legit_amount_scale=0.5, legit_rate_scale=0.5)]
+               dict(cex_share=0.3, p2p_volume=0.1, legit_amount_scale=0.5, legit_rate_scale=0.5),
+               # 3 Dec 2026: the four hand-set settings of research/hypotheses4/
+               dict(p_self_busy=0.0), dict(p_self_busy=1.0), dict(p_doc=0.0), dict(p_doc=0.5),
+               dict(p_second_key_match=0.5), dict(p_second_key_match=0.8),
+               dict(p_victim_pays_from_account=0.3), dict(p_victim_pays_from_account=1.0)]
 
 
 def frauds(cfg, seed, with_F=True):
@@ -40,6 +44,20 @@ def test_paired():
     assert frauds(sh, 18000) != frauds(sh.with_(legit_amount_scale=0.5, legit_rate_scale=0.5), 18000)
 
 
+def test_identity_settings_change_only_the_keys():
+    """p_doc and p_second_key_match draw the same random numbers whatever their value: only pid / key2 change."""
+    def strip(w):
+        acc = {a: {k: v for k, v in d.items() if k not in ("pid", "key2")} for a, d in w.accounts.items()}
+        return acc, w.events, w.truth
+    for seed in (18000, 99500):
+        ref = BASE.with_(streams="paired")
+        w0 = sim.generate_world(ref, np.random.default_rng(seed))
+        for kw in (dict(p_doc=0.0), dict(p_doc=0.5), dict(p_second_key_match=0.5), dict(p_second_key_match=0.8)):
+            w1 = sim.generate_world(ref.with_(**kw), np.random.default_rng(seed))
+            assert strip(w1) == strip(w0), (seed, kw)
+
+
 if __name__ == "__main__":
     test_paired()
+    test_identity_settings_change_only_the_keys()
     print(f"ok: with paired streams the frauds stay the same under {len(SAME_FRAUDS)} changes of setting")
