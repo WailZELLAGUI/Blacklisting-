@@ -1,0 +1,159 @@
+{
+  "ms_floor_choice": {
+    "V1": [
+      0,
+      NaN
+    ],
+    "V2": [
+      0,
+      NaN
+    ],
+    "V3": [
+      0,
+      NaN
+    ],
+    "V4": [
+      0,
+      NaN
+    ]
+  },
+  "rules": {
+    "V1": {
+      "sigma": 0.2,
+      "kappa": 0.7,
+      "pi": 0.9,
+      "delta": 24,
+      "mode": "OR",
+      "x_min": 100.0,
+      "sigma_dom": 0.1,
+      "amount_route": false,
+      "rep_months": 2,
+      "use_sigma": true,
+      "use_kappa": true,
+      "use_pi": true,
+      "use_v": true,
+      "use_dom": true,
+      "conv_entry": true,
+      "g3_rep": false,
+      "rep_route": false,
+      "sigma_g1": 0.01,
+      "ms_floor": 0.05
+    },
+    "V2": {
+      "sigma": 0.2,
+      "kappa": 0.5,
+      "pi": 0.9,
+      "delta": 24,
+      "mode": "OR",
+      "x_min": 100.0,
+      "sigma_dom": 0.1,
+      "amount_route": false,
+      "rep_months": 2,
+      "use_sigma": true,
+      "use_kappa": true,
+      "use_pi": true,
+      "use_v": true,
+      "use_dom": true,
+      "conv_entry": true,
+      "g3_rep": false,
+      "rep_route": false,
+      "sigma_g1": 0.01,
+      "ms_floor": 0.05
+    },
+    "V3": {
+      "sigma": 0.15,
+      "kappa": 0.5,
+      "pi": 0.9,
+      "delta": 24,
+      "mode": "OR",
+      "x_min": 100.0,
+      "sigma_dom": 0.1,
+      "amount_route": false,
+      "rep_months": 2,
+      "use_sigma": true,
+      "use_kappa": true,
+      "use_pi": true,
+      "use_v": true,
+      "use_dom": true,
+      "conv_entry": true,
+      "g3_rep": false,
+      "rep_route": false,
+      "sigma_g1": 0.01,
+      "ms_floor": 0.05
+    },
+    "V4": {
+      "sigma": 0.15,
+      "kappa": 0.5,
+      "pi": 0.9,
+      "delta": 24,
+      "mode": "OR",
+      "x_min": 100.0,
+      "sigma_dom": 0.1,
+      "amount_route": false,
+      "rep_months": 2,
+      "use_sigma": true,
+      "use_kappa": true,
+      "use_pi": true,
+      "use_v": true,
+      "use_dom": true,
+      "conv_entry": true,
+      "g3_rep": false,
+      "rep_route": false,
+      "sigma_g1": 0.01,
+      "ms_floor": 0.05
+    }
+  },
+  "rules_other_targets": {
+    "0.8": {
+      "sigma": 0.01,
+      "kappa": 0.7,
+      "pi": 0.9,
+      "delta": 1,
+      "mode": "OR",
+      "x_min": 100.0,
+      "sigma_dom": 0.1,
+      "amount_route": false,
+      "rep_months": 2,
+      "use_sigma": true,
+      "use_kappa": true,
+      "use_pi": true,
+      "use_v": true,
+      "use_dom": true,
+      "conv_entry": true,
+      "g3_rep": false,
+      "rep_route": false,
+      "sigma_g1": 0.01,
+      "ms_floor": 0.05
+    },
+    "0.95": {
+      "sigma": 0.15,
+      "kappa": 0.7,
+      "pi": 0.3,
+      "delta": 1,
+      "mode": "OR",
+      "x_min": 100.0,
+      "sigma_dom": 0.1,
+      "amount_route": false,
+      "rep_months": 2,
+      "use_sigma": true,
+      "use_kappa": true,
+      "use_pi": true,
+      "use_v": true,
+      "use_dom": true,
+      "conv_entry": true,
+      "g3_rep": false,
+      "rep_route": false,
+      "sigma_g1": 0.01,
+      "ms_floor": 0.05
+    }
+  },
+  "disclosure_per_seed": {
+    "all_exposed_identities": 43.98,
+    "threshold_reveal": 0.47125,
+    "g3_identities": 0.59
+  },
+  "rows": {
+    "cal": 36466,
+    "test": 35392
+  }
+}

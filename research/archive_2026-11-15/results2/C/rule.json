@@ -1,0 +1,19 @@
+{
+  "sigma": 0.2,
+  "kappa": 0.2,
+  "pi": 0.7,
+  "delta": 168,
+  "mode": "OR",
+  "x_min": 100.0,
+  "sigma_dom": 0.1,
+  "amount_route": false,
+  "rep_months": 2,
+  "use_sigma": true,
+  "use_kappa": true,
+  "use_pi": true,
+  "use_v": true,
+  "use_dom": true,
+  "conv_entry": true,
+  "g3_rep": true,
+  "rep_route": false
+}

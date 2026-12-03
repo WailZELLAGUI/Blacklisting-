@@ -1,0 +1,84 @@
+{
+  "x_min": 100.0,
+  "params": {
+    "V1": {
+      "sigma": 0.01,
+      "kappa": 0.5,
+      "pi": 0.9,
+      "delta": 168,
+      "mode": "AND",
+      "x_min": 100.0,
+      "use_sigma": true,
+      "use_kappa": true,
+      "use_pi": true,
+      "use_v": true,
+      "conv_entry": true,
+      "g3_channels": true,
+      "sigma_dom": 0.2
+    },
+    "V2": {
+      "sigma": 0.01,
+      "kappa": 0.5,
+      "pi": 0.7,
+      "delta": 168,
+      "mode": "AND",
+      "x_min": 100.0,
+      "use_sigma": true,
+      "use_kappa": true,
+      "use_pi": true,
+      "use_v": true,
+      "conv_entry": true,
+      "g3_channels": true,
+      "sigma_dom": 0.2
+    },
+    "V3": {
+      "sigma": 0.01,
+      "kappa": 0.5,
+      "pi": 0.7,
+      "delta": 168,
+      "mode": "AND",
+      "x_min": 100.0,
+      "use_sigma": true,
+      "use_kappa": true,
+      "use_pi": true,
+      "use_v": true,
+      "conv_entry": true,
+      "g3_channels": true,
+      "sigma_dom": 0.2
+    },
+    "V4": {
+      "sigma": 0.01,
+      "kappa": 0.5,
+      "pi": 0.7,
+      "delta": 168,
+      "mode": "AND",
+      "x_min": 100.0,
+      "use_sigma": true,
+      "use_kappa": true,
+      "use_pi": true,
+      "use_v": true,
+      "conv_entry": true,
+      "g3_channels": true,
+      "sigma_dom": 0.2
+    }
+  },
+  "scorecard_coefficients": {
+    "lX": 1.175,
+    "sigma_v": 2.842,
+    "kappa": 0.369,
+    "pi_1": 0.128,
+    "pi_24": 4.73,
+    "pi_168": 4.973,
+    "v": -1.565,
+    "lage": -0.867,
+    "ms2": -0.621,
+    "pidx": 2.483,
+    "conv": 1.38,
+    "fiat_share": 0.207
+  },
+  "disclosure_per_seed": {
+    "paper_protocol_all_exposed_PIDs": 44.40625,
+    "threshold_reveal_PIDs_over_theta": 1.1975,
+    "proposed_G3_identities": 0.71125
+  }
+}

@@ -1,0 +1,358 @@
+{
+ "share of all the seed's money": {
+  "passing": 766,
+  "zone_size": 3,
+  "best_recall_cal": 0.1657,
+  "zone_values": {
+   "sigma": [
+    0.3
+   ],
+   "kappa": [
+    0.7
+   ],
+   "pi": [
+    0.7,
+    0.9
+   ],
+   "delta": [
+    24
+   ],
+   "mode": [
+    "AND"
+   ],
+   "sigma_dom": [
+    0.15,
+    0.2
+   ],
+   "amount_route": [
+    false
+   ]
+  },
+  "zone_share": {
+   "sigma": {
+    "0.01": 0.0,
+    "0.02": 0.0,
+    "0.05": 0.0,
+    "0.1": 0.0,
+    "0.15": 0.0,
+    "0.2": 0.0,
+    "0.3": 1.0
+   },
+   "kappa": {
+    "0.05": 0.0,
+    "0.1": 0.0,
+    "0.2": 0.0,
+    "0.3": 0.0,
+    "0.5": 0.0,
+    "0.7": 1.0
+   },
+   "pi": {
+    "0.3": 0.0,
+    "0.5": 0.0,
+    "0.7": 0.667,
+    "0.9": 0.333
+   },
+   "delta": {
+    "1": 0.0,
+    "24": 1.0,
+    "168": 0.0,
+    "336": 0.0,
+    "720": 0.0
+   },
+   "mode": {
+    "AND": 1.0,
+    "OR": 0.0
+   }
+  },
+  "test": {
+   "tau+7": {
+    "precision": [
+     0.8739,
+     0.8824,
+     0.898
+    ],
+    "recall": [
+     0.0704,
+     0.072,
+     0.0776
+    ],
+    "fp_per_fraud": [
+     0.0149,
+     0.0179,
+     0.0208
+    ]
+   },
+   "tau+30": {
+    "precision": [
+     0.8452,
+     0.8487,
+     0.8618
+    ],
+    "recall": [
+     0.1032,
+     0.1048,
+     0.1136
+    ],
+    "fp_per_fraud": [
+     0.0275,
+     0.0301,
+     0.034
+    ]
+   },
+   "tau+90": {
+    "precision": [
+     0.8945,
+     0.9011,
+     0.9066
+    ],
+    "recall": [
+     0.1312,
+     0.132,
+     0.1424
+    ],
+    "fp_per_fraud": [
+     0.0215,
+     0.0228,
+     0.0265
+    ]
+   },
+   "end": {
+    "precision": [
+     0.9005,
+     0.9116,
+     0.918
+    ],
+    "recall": [
+     0.132,
+     0.1344,
+     0.1448
+    ],
+    "fp_per_fraud": [
+     0.0187,
+     0.02,
+     0.025
+    ]
+   }
+  }
+ },
+ "share of the seed's money reaching our exchanges": {
+  "passing": 1294,
+  "zone_size": 110,
+  "best_recall_cal": 0.1255,
+  "zone_values": {
+   "sigma": [
+    0.05,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.8
+   ],
+   "kappa": [
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.5,
+    0.7
+   ],
+   "pi": [
+    0.3,
+    0.5
+   ],
+   "delta": [
+    1
+   ],
+   "mode": [
+    "AND"
+   ],
+   "sigma_dom": [
+    0.1,
+    0.15,
+    0.2,
+    0.3,
+    0.5,
+    1.01
+   ],
+   "amount_route": [
+    false,
+    true
+   ]
+  },
+  "zone_share": {
+   "sigma": {
+    "0.05": 0.018,
+    "0.1": 0.0,
+    "0.2": 0.0,
+    "0.3": 0.009,
+    "0.4": 0.418,
+    "0.5": 0.264,
+    "0.6": 0.218,
+    "0.8": 0.073
+   },
+   "kappa": {
+    "0.05": 0.445,
+    "0.1": 0.336,
+    "0.2": 0.091,
+    "0.3": 0.073,
+    "0.5": 0.036,
+    "0.7": 0.018
+   },
+   "pi": {
+    "0.3": 0.882,
+    "0.5": 0.118,
+    "0.7": 0.0,
+    "0.9": 0.0
+   },
+   "delta": {
+    "1": 1.0,
+    "24": 0.0,
+    "168": 0.0,
+    "336": 0.0,
+    "720": 0.0
+   },
+   "mode": {
+    "AND": 1.0,
+    "OR": 0.0
+   }
+  },
+  "test": {
+   "tau+7": {
+    "precision": [
+     0.8831,
+     0.9275,
+     0.9692
+    ],
+    "recall": [
+     0.04,
+     0.0504,
+     0.0584
+    ],
+    "fp_per_fraud": [
+     0.003,
+     0.0074,
+     0.0134
+    ]
+   },
+   "tau+30": {
+    "precision": [
+     0.8435,
+     0.88,
+     0.9268
+    ],
+    "recall": [
+     0.0584,
+     0.0696,
+     0.0792
+    ],
+    "fp_per_fraud": [
+     0.0078,
+     0.0157,
+     0.0235
+    ]
+   },
+   "tau+90": {
+    "precision": [
+     0.9021,
+     0.9203,
+     0.9569
+    ],
+    "recall": [
+     0.0736,
+     0.0872,
+     0.1032
+    ],
+    "fp_per_fraud": [
+     0.0063,
+     0.0126,
+     0.0177
+    ]
+   },
+   "end": {
+    "precision": [
+     0.894,
+     0.9244,
+     0.9531
+    ],
+    "recall": [
+     0.072,
+     0.0872,
+     0.108
+    ],
+    "fp_per_fraud": [
+     0.0075,
+     0.0112,
+     0.02
+    ]
+   }
+  }
+ },
+ "reference_rules_on_test": {
+  "revision 4 (shown as Revision 2)": {
+   "tau+7": {
+    "precision": 0.7562,
+    "found": 0.1712,
+    "false_alerts_per_fraud": 0.1027
+   },
+   "tau+30": {
+    "precision": 0.7546,
+    "found": 0.2608,
+    "false_alerts_per_fraud": 0.1386
+   },
+   "tau+90": {
+    "precision": 0.7787,
+    "found": 0.3152,
+    "false_alerts_per_fraud": 0.1416
+   },
+   "end": {
+    "precision": 0.7906,
+    "found": 0.3352,
+    "false_alerts_per_fraud": 0.1388
+   }
+  },
+  "no behaviour test, share 20 %": {
+   "tau+7": {
+    "precision": 0.7912,
+    "found": 0.1728,
+    "false_alerts_per_fraud": 0.0848
+   },
+   "tau+30": {
+    "precision": 0.758,
+    "found": 0.2656,
+    "false_alerts_per_fraud": 0.1386
+   },
+   "tau+90": {
+    "precision": 0.7441,
+    "found": 0.328,
+    "false_alerts_per_fraud": 0.1783
+   },
+   "end": {
+    "precision": 0.7276,
+    "found": 0.3568,
+    "false_alerts_per_fraud": 0.2087
+   }
+  },
+  "10k rule": {
+   "tau+7": {
+    "precision": 0.6607,
+    "found": 0.0888,
+    "false_alerts_per_fraud": 0.0848
+   },
+   "tau+30": {
+    "precision": 0.6357,
+    "found": 0.1368,
+    "false_alerts_per_fraud": 0.1281
+   },
+   "tau+90": {
+    "precision": 0.6278,
+    "found": 0.1768,
+    "false_alerts_per_fraud": 0.1656
+   },
+   "end": {
+    "precision": 0.5949,
+    "found": 0.188,
+    "false_alerts_per_fraud": 0.2
+   }
+  }
+ }
+}

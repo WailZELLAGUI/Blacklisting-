@@ -1,0 +1,4 @@
+model,pairs,median_arrival_minus_tau_d,arrived_by_tau,by_tau7,by_tau30,traced_sent_after_tau,traced_sent_before_tau
+old,2573,-0.6,0.557,0.988,1.0,0.546,0.454
+alert,2599,6.4,0.35,0.513,0.755,0.679,0.321
+freeze,2578,-17.2,0.83,0.992,0.993,0.265,0.735

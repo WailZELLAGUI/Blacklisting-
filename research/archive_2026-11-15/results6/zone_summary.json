@@ -1,0 +1,502 @@
+{
+ "grid_size": 20160,
+ "passing_90pct_cal90": 6561,
+ "best_recall_cal90": 0.5067,
+ "zone_2pt_size": 900,
+ "zone_1pt_size": 768,
+ "rev4_in_zone_2pt": false,
+ "rev4_in_zone_1pt": false,
+ "values_in_zone_2pt": {
+  "sigma": [
+   0.2
+  ],
+  "kappa": [
+   0.05,
+   0.1,
+   0.2,
+   0.3,
+   0.5,
+   0.7
+  ],
+  "pi": [
+   0.3,
+   0.5,
+   0.7,
+   0.9
+  ],
+  "delta": [
+   168,
+   24,
+   336,
+   720
+  ],
+  "mode": [
+   "OR"
+  ],
+  "sigma_dom": [
+   0.1,
+   0.15,
+   0.2,
+   0.3,
+   0.5,
+   1.01
+  ],
+  "amount_route": [
+   false,
+   true
+  ]
+ },
+ "values_in_zone_1pt": {
+  "sigma": [
+   0.2
+  ],
+  "kappa": [
+   0.05,
+   0.1,
+   0.2,
+   0.3,
+   0.5,
+   0.7
+  ],
+  "pi": [
+   0.3,
+   0.5,
+   0.7,
+   0.9
+  ],
+  "delta": [
+   168,
+   336,
+   720
+  ],
+  "mode": [
+   "OR"
+  ],
+  "sigma_dom": [
+   0.1,
+   0.15,
+   0.2,
+   0.3,
+   0.5,
+   1.01
+  ],
+  "amount_route": [
+   false,
+   true
+  ]
+ },
+ "share_of_zone_by_value": {
+  "sigma": {
+   "0.01": 0.0,
+   "0.02": 0.0,
+   "0.05": 0.0,
+   "0.1": 0.0,
+   "0.15": 0.0,
+   "0.2": 1.0,
+   "0.3": 0.0
+  },
+  "kappa": {
+   "0.05": 0.2,
+   "0.1": 0.173,
+   "0.2": 0.16,
+   "0.3": 0.16,
+   "0.5": 0.16,
+   "0.7": 0.147
+  },
+  "pi": {
+   "0.3": 0.267,
+   "0.5": 0.253,
+   "0.7": 0.253,
+   "0.9": 0.227
+  },
+  "delta": {
+   "1": 0.0,
+   "24": 0.053,
+   "168": 0.307,
+   "336": 0.32,
+   "720": 0.32
+  },
+  "mode": {
+   "AND": 0.0,
+   "OR": 1.0
+  },
+  "sigma_dom": {
+   "0.1": 0.167,
+   "0.15": 0.167,
+   "0.2": 0.167,
+   "0.3": 0.167,
+   "0.5": 0.167,
+   "1.01": 0.167
+  },
+  "amount_route": {
+   "False": 0.5,
+   "True": 0.5
+  }
+ },
+ "test": {
+  "tau+7": {
+   "precision": {
+    "min": 0.8403,
+    "median": 0.8434,
+    "max": 0.8463
+   },
+   "found": {
+    "min": 0.1556,
+    "median": 0.1608,
+    "max": 0.1616
+   },
+   "fp_per_fraud": {
+    "min": 0.1139,
+    "median": 0.1187,
+    "max": 0.1218
+   },
+   "share_precision_ge_90": 0.0
+  },
+  "tau+30": {
+   "precision": {
+    "min": 0.8512,
+    "median": 0.8533,
+    "max": 0.8618
+   },
+   "found": {
+    "min": 0.2694,
+    "median": 0.2778,
+    "max": 0.2778
+   },
+   "fp_per_fraud": {
+    "min": 0.1484,
+    "median": 0.1604,
+    "max": 0.1631
+   },
+   "share_precision_ge_90": 0.0
+  },
+  "tau+90": {
+   "precision": {
+    "min": 0.8812,
+    "median": 0.8821,
+    "max": 0.8909
+   },
+   "found": {
+    "min": 0.3569,
+    "median": 0.3693,
+    "max": 0.3697
+   },
+   "fp_per_fraud": {
+    "min": 0.1414,
+    "median": 0.1566,
+    "max": 0.1578
+   },
+   "share_precision_ge_90": 0.0
+  },
+  "end": {
+   "precision": {
+    "min": 0.8635,
+    "median": 0.8642,
+    "max": 0.8857
+   },
+   "found": {
+    "min": 0.3796,
+    "median": 0.3947,
+    "max": 0.3951
+   },
+   "fp_per_fraud": {
+    "min": 0.155,
+    "median": 0.195,
+    "max": 0.195
+   },
+   "share_precision_ge_90": 0.0
+  }
+ },
+ "in_zone_at_all_cal_dates": 876,
+ "zone_sizes_cal": {
+  "7": 900,
+  "30": 912,
+  "90": 900
+ },
+ "fan_out_at_equal_values": {
+  "rev4": {
+   "tau+7": {
+    "precision": 0.8426,
+    "found": 0.1512,
+    "false_alerts_per_fraud": 0.1123
+   },
+   "tau+30": {
+    "precision": 0.8522,
+    "found": 0.2571,
+    "false_alerts_per_fraud": 0.1497
+   },
+   "tau+90": {
+    "precision": 0.8951,
+    "found": 0.3394,
+    "false_alerts_per_fraud": 0.1263
+   },
+   "end": {
+    "precision": 0.903,
+    "found": 0.3669,
+    "false_alerts_per_fraud": 0.1237
+   }
+  },
+  "rev4 + fan-out, same values": {
+   "tau+7": {
+    "precision": 0.8618,
+    "found": 0.2232,
+    "false_alerts_per_fraud": 0.1424
+   },
+   "tau+30": {
+    "precision": 0.8649,
+    "found": 0.3565,
+    "false_alerts_per_fraud": 0.1872
+   },
+   "tau+90": {
+    "precision": 0.8932,
+    "found": 0.4592,
+    "false_alerts_per_fraud": 0.1742
+   },
+   "end": {
+    "precision": 0.894,
+    "found": 0.5002,
+    "false_alerts_per_fraud": 0.1862
+   }
+  },
+  "rev3": {
+   "tau+7": {
+    "precision": 0.8696,
+    "found": 0.2388,
+    "false_alerts_per_fraud": 0.1424
+   },
+   "tau+30": {
+    "precision": 0.8668,
+    "found": 0.3808,
+    "false_alerts_per_fraud": 0.1965
+   },
+   "tau+90": {
+    "precision": 0.8836,
+    "found": 0.4895,
+    "false_alerts_per_fraud": 0.2045
+   },
+   "end": {
+    "precision": 0.8743,
+    "found": 0.5285,
+    "false_alerts_per_fraud": 0.2387
+   }
+  }
+ },
+ "sigma2_with_without_behaviour": {
+  "sigma2=0.1, with behaviour (rev4 k, p, delta)": {
+   "cal90": {
+    "precision": 0.8091,
+    "found": 0.4783,
+    "false_alerts_per_fraud": 0.3597
+   },
+   "tau+7": {
+    "precision": 0.7352,
+    "found": 0.1679,
+    "false_alerts_per_fraud": 0.2405
+   },
+   "tau+30": {
+    "precision": 0.7279,
+    "found": 0.2789,
+    "false_alerts_per_fraud": 0.3503
+   },
+   "tau+90": {
+    "precision": 0.7711,
+    "found": 0.3605,
+    "false_alerts_per_fraud": 0.3396
+   },
+   "end": {
+    "precision": 0.7987,
+    "found": 0.3916,
+    "false_alerts_per_fraud": 0.31
+   }
+  },
+  "sigma2=0.1, no behaviour test": {
+   "cal90": {
+    "precision": 0.7533,
+    "found": 0.5927,
+    "false_alerts_per_fraud": 0.6189
+   },
+   "tau+7": {
+    "precision": 0.6893,
+    "found": 0.1978,
+    "false_alerts_per_fraud": 0.3544
+   },
+   "tau+30": {
+    "precision": 0.6795,
+    "found": 0.3291,
+    "false_alerts_per_fraud": 0.5214
+   },
+   "tau+90": {
+    "precision": 0.7149,
+    "found": 0.4302,
+    "false_alerts_per_fraud": 0.5442
+   },
+   "end": {
+    "precision": 0.7331,
+    "found": 0.4712,
+    "false_alerts_per_fraud": 0.5387
+   }
+  },
+  "sigma2=0.15, with behaviour (rev4 k, p, delta)": {
+   "cal90": {
+    "precision": 0.9134,
+    "found": 0.4495,
+    "false_alerts_per_fraud": 0.1358
+   },
+   "tau+7": {
+    "precision": 0.8426,
+    "found": 0.1512,
+    "false_alerts_per_fraud": 0.1123
+   },
+   "tau+30": {
+    "precision": 0.8522,
+    "found": 0.2571,
+    "false_alerts_per_fraud": 0.1497
+   },
+   "tau+90": {
+    "precision": 0.8951,
+    "found": 0.3394,
+    "false_alerts_per_fraud": 0.1263
+   },
+   "end": {
+    "precision": 0.903,
+    "found": 0.3669,
+    "false_alerts_per_fraud": 0.1237
+   }
+  },
+  "sigma2=0.15, no behaviour test": {
+   "cal90": {
+    "precision": 0.8701,
+    "found": 0.5525,
+    "false_alerts_per_fraud": 0.2629
+   },
+   "tau+7": {
+    "precision": 0.8106,
+    "found": 0.1771,
+    "false_alerts_per_fraud": 0.1646
+   },
+   "tau+30": {
+    "precision": 0.8219,
+    "found": 0.3012,
+    "false_alerts_per_fraud": 0.2193
+   },
+   "tau+90": {
+    "precision": 0.8546,
+    "found": 0.4023,
+    "false_alerts_per_fraud": 0.2172
+   },
+   "end": {
+    "precision": 0.8462,
+    "found": 0.4357,
+    "false_alerts_per_fraud": 0.2487
+   }
+  },
+  "sigma2=0.2, with behaviour (rev4 k, p, delta)": {
+   "cal90": {
+    "precision": 0.9483,
+    "found": 0.4199,
+    "false_alerts_per_fraud": 0.073
+   },
+   "tau+7": {
+    "precision": 0.8575,
+    "found": 0.1389,
+    "false_alerts_per_fraud": 0.0918
+   },
+   "tau+30": {
+    "precision": 0.8788,
+    "found": 0.2423,
+    "false_alerts_per_fraud": 0.1123
+   },
+   "tau+90": {
+    "precision": 0.9121,
+    "found": 0.3179,
+    "false_alerts_per_fraud": 0.0972
+   },
+   "end": {
+    "precision": 0.913,
+    "found": 0.3382,
+    "false_alerts_per_fraud": 0.1013
+   }
+  },
+  "sigma2=0.2, no behaviour test": {
+   "cal90": {
+    "precision": 0.9093,
+    "found": 0.5067,
+    "false_alerts_per_fraud": 0.161
+   },
+   "tau+7": {
+    "precision": 0.8388,
+    "found": 0.1616,
+    "false_alerts_per_fraud": 0.1234
+   },
+   "tau+30": {
+    "precision": 0.8512,
+    "found": 0.2778,
+    "false_alerts_per_fraud": 0.1631
+   },
+   "tau+90": {
+    "precision": 0.8814,
+    "found": 0.3697,
+    "false_alerts_per_fraud": 0.1578
+   },
+   "end": {
+    "precision": 0.8642,
+    "found": 0.3951,
+    "false_alerts_per_fraud": 0.195
+   }
+  },
+  "sigma2=0.3, with behaviour (rev4 k, p, delta)": {
+   "cal90": {
+    "precision": 0.9655,
+    "found": 0.309,
+    "false_alerts_per_fraud": 0.0352
+   },
+   "tau+7": {
+    "precision": 0.8791,
+    "found": 0.1186,
+    "false_alerts_per_fraud": 0.0649
+   },
+   "tau+30": {
+    "precision": 0.8909,
+    "found": 0.1982,
+    "false_alerts_per_fraud": 0.0816
+   },
+   "tau+90": {
+    "precision": 0.909,
+    "found": 0.2662,
+    "false_alerts_per_fraud": 0.0846
+   },
+   "end": {
+    "precision": 0.9129,
+    "found": 0.2961,
+    "false_alerts_per_fraud": 0.0887
+   }
+  },
+  "sigma2=0.3, no behaviour test": {
+   "cal90": {
+    "precision": 0.9255,
+    "found": 0.3429,
+    "false_alerts_per_fraud": 0.0881
+   },
+   "tau+7": {
+    "precision": 0.8619,
+    "found": 0.1341,
+    "false_alerts_per_fraud": 0.0854
+   },
+   "tau+30": {
+    "precision": 0.8627,
+    "found": 0.2224,
+    "false_alerts_per_fraud": 0.119
+   },
+   "tau+90": {
+    "precision": 0.8805,
+    "found": 0.302,
+    "false_alerts_per_fraud": 0.1301
+   },
+   "end": {
+    "precision": 0.8665,
+    "found": 0.3382,
+    "false_alerts_per_fraud": 0.1638
+   }
+  }
+ }
+}

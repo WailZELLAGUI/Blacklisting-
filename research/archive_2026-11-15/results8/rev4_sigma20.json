@@ -1,0 +1,242 @@
+{
+ "cex 0.3 | tau+90 | rev4 (sigma 15 %) | G2+": {
+  "precision": 0.9088,
+  "found": 0.3682,
+  "false_alerts_per_fraud": 0.1212,
+  "flagged_per_fraud": 1.33
+ },
+ "cex 0.3 | tau+90 | rev4 (sigma 15 %) | G3": {
+  "precision": 0.992,
+  "found": 0.2847,
+  "false_alerts_per_fraud": 0.0076,
+  "flagged_per_fraud": 0.942
+ },
+ "cex 0.3 | tau+90 | rev4, sigma 20 % | G2+": {
+  "precision": 0.9325,
+  "found": 0.3455,
+  "false_alerts_per_fraud": 0.0821,
+  "flagged_per_fraud": 1.216
+ },
+ "cex 0.3 | tau+90 | rev4, sigma 20 % | G3": {
+  "precision": 0.9915,
+  "found": 0.2686,
+  "false_alerts_per_fraud": 0.0076,
+  "flagged_per_fraud": 0.889
+ },
+ "cex 0.3 | tau+90 | 10k rule": {
+  "precision": 0.6696,
+  "found": 0.0889,
+  "false_alerts_per_fraud": 0.1439,
+  "flagged_per_fraud": 0.436
+ },
+ "cex 0.3 | end | rev4 (sigma 15 %) | G2+": {
+  "precision": 0.916,
+  "found": 0.3944,
+  "false_alerts_per_fraud": 0.1175,
+  "flagged_per_fraud": 1.399
+ },
+ "cex 0.3 | end | rev4 (sigma 15 %) | G3": {
+  "precision": 0.9912,
+  "found": 0.3036,
+  "false_alerts_per_fraud": 0.0088,
+  "flagged_per_fraud": 0.995
+ },
+ "cex 0.3 | end | rev4, sigma 20 % | G2+": {
+  "precision": 0.9326,
+  "found": 0.3671,
+  "false_alerts_per_fraud": 0.0862,
+  "flagged_per_fraud": 1.279
+ },
+ "cex 0.3 | end | rev4, sigma 20 % | G3": {
+  "precision": 0.9906,
+  "found": 0.2847,
+  "false_alerts_per_fraud": 0.0088,
+  "flagged_per_fraud": 0.934
+ },
+ "cex 0.3 | end | 10k rule": {
+  "precision": 0.6649,
+  "found": 0.0993,
+  "false_alerts_per_fraud": 0.1625,
+  "flagged_per_fraud": 0.485
+ },
+ "cex 0.5 | tau+7 | rev4 (sigma 15 %) | G2+": {
+  "precision": 0.9104,
+  "found": 0.2347,
+  "false_alerts_per_fraud": 0.0935,
+  "flagged_per_fraud": 1.044
+ },
+ "cex 0.5 | tau+7 | rev4 (sigma 15 %) | G3": {
+  "precision": 1.0,
+  "found": 0.1658,
+  "false_alerts_per_fraud": 0.0,
+  "flagged_per_fraud": 0.671
+ },
+ "cex 0.5 | tau+7 | rev4, sigma 20 % | G2+": {
+  "precision": 0.9256,
+  "found": 0.2251,
+  "false_alerts_per_fraud": 0.0732,
+  "flagged_per_fraud": 0.984
+ },
+ "cex 0.5 | tau+7 | rev4, sigma 20 % | G3": {
+  "precision": 1.0,
+  "found": 0.1624,
+  "false_alerts_per_fraud": 0.0,
+  "flagged_per_fraud": 0.657
+ },
+ "cex 0.5 | tau+7 | 10k rule": {
+  "precision": 0.7276,
+  "found": 0.0781,
+  "false_alerts_per_fraud": 0.1184,
+  "flagged_per_fraud": 0.435
+ },
+ "cex 0.5 | tau+30 | rev4 (sigma 15 %) | G2+": {
+  "precision": 0.8936,
+  "found": 0.3394,
+  "false_alerts_per_fraud": 0.14,
+  "flagged_per_fraud": 1.316
+ },
+ "cex 0.5 | tau+30 | rev4 (sigma 15 %) | G3": {
+  "precision": 0.9954,
+  "found": 0.2478,
+  "false_alerts_per_fraud": 0.004,
+  "flagged_per_fraud": 0.863
+ },
+ "cex 0.5 | tau+30 | rev4, sigma 20 % | G2+": {
+  "precision": 0.9247,
+  "found": 0.3305,
+  "false_alerts_per_fraud": 0.0933,
+  "flagged_per_fraud": 1.239
+ },
+ "cex 0.5 | tau+30 | rev4, sigma 20 % | G3": {
+  "precision": 0.9953,
+  "found": 0.2455,
+  "false_alerts_per_fraud": 0.004,
+  "flagged_per_fraud": 0.855
+ },
+ "cex 0.5 | tau+30 | 10k rule": {
+  "precision": 0.7598,
+  "found": 0.1193,
+  "false_alerts_per_fraud": 0.1307,
+  "flagged_per_fraud": 0.544
+ },
+ "cex 0.5 | tau+90 | rev4 (sigma 15 %) | G2+": {
+  "precision": 0.9193,
+  "found": 0.4209,
+  "false_alerts_per_fraud": 0.1212,
+  "flagged_per_fraud": 1.503
+ },
+ "cex 0.5 | tau+90 | rev4 (sigma 15 %) | G3": {
+  "precision": 0.9926,
+  "found": 0.3113,
+  "false_alerts_per_fraud": 0.0076,
+  "flagged_per_fraud": 1.029
+ },
+ "cex 0.5 | tau+90 | rev4, sigma 20 % | G2+": {
+  "precision": 0.9423,
+  "found": 0.4082,
+  "false_alerts_per_fraud": 0.0821,
+  "flagged_per_fraud": 1.422
+ },
+ "cex 0.5 | tau+90 | rev4, sigma 20 % | G3": {
+  "precision": 0.9925,
+  "found": 0.3067,
+  "false_alerts_per_fraud": 0.0076,
+  "flagged_per_fraud": 1.014
+ },
+ "cex 0.5 | tau+90 | 10k rule": {
+  "precision": 0.7734,
+  "found": 0.1497,
+  "false_alerts_per_fraud": 0.1439,
+  "flagged_per_fraud": 0.635
+ },
+ "cex 0.5 | end | rev4 (sigma 15 %) | G2+": {
+  "precision": 0.9265,
+  "found": 0.4559,
+  "false_alerts_per_fraud": 0.1175,
+  "flagged_per_fraud": 1.599
+ },
+ "cex 0.5 | end | rev4 (sigma 15 %) | G3": {
+  "precision": 0.9921,
+  "found": 0.3371,
+  "false_alerts_per_fraud": 0.0088,
+  "flagged_per_fraud": 1.104
+ },
+ "cex 0.5 | end | rev4, sigma 20 % | G2+": {
+  "precision": 0.9429,
+  "found": 0.4386,
+  "false_alerts_per_fraud": 0.0862,
+  "flagged_per_fraud": 1.511
+ },
+ "cex 0.5 | end | rev4, sigma 20 % | G3": {
+  "precision": 0.9919,
+  "found": 0.3297,
+  "false_alerts_per_fraud": 0.0088,
+  "flagged_per_fraud": 1.08
+ },
+ "cex 0.5 | end | 10k rule": {
+  "precision": 0.767,
+  "found": 0.1647,
+  "false_alerts_per_fraud": 0.1625,
+  "flagged_per_fraud": 0.698
+ },
+ "cex 0.86 | tau+90 | rev4 (sigma 15 %) | G2+": {
+  "precision": 0.9291,
+  "found": 0.484,
+  "false_alerts_per_fraud": 0.1212,
+  "flagged_per_fraud": 1.71
+ },
+ "cex 0.86 | tau+90 | rev4 (sigma 15 %) | G3": {
+  "precision": 0.9929,
+  "found": 0.3251,
+  "false_alerts_per_fraud": 0.0076,
+  "flagged_per_fraud": 1.074
+ },
+ "cex 0.86 | tau+90 | rev4, sigma 20 % | G2+": {
+  "precision": 0.9495,
+  "found": 0.4706,
+  "false_alerts_per_fraud": 0.0821,
+  "flagged_per_fraud": 1.626
+ },
+ "cex 0.86 | tau+90 | rev4, sigma 20 % | G3": {
+  "precision": 0.9929,
+  "found": 0.3247,
+  "false_alerts_per_fraud": 0.0076,
+  "flagged_per_fraud": 1.073
+ },
+ "cex 0.86 | tau+90 | 10k rule": {
+  "precision": 0.8445,
+  "found": 0.2382,
+  "false_alerts_per_fraud": 0.1439,
+  "flagged_per_fraud": 0.926
+ },
+ "cex 0.86 | end | rev4 (sigma 15 %) | G2+": {
+  "precision": 0.9354,
+  "found": 0.524,
+  "false_alerts_per_fraud": 0.1175,
+  "flagged_per_fraud": 1.82
+ },
+ "cex 0.86 | end | rev4 (sigma 15 %) | G3": {
+  "precision": 0.9924,
+  "found": 0.354,
+  "false_alerts_per_fraud": 0.0088,
+  "flagged_per_fraud": 1.159
+ },
+ "cex 0.86 | end | rev4, sigma 20 % | G2+": {
+  "precision": 0.9503,
+  "found": 0.5071,
+  "false_alerts_per_fraud": 0.0862,
+  "flagged_per_fraud": 1.734
+ },
+ "cex 0.86 | end | rev4, sigma 20 % | G3": {
+  "precision": 0.9924,
+  "found": 0.3528,
+  "false_alerts_per_fraud": 0.0088,
+  "flagged_per_fraud": 1.155
+ },
+ "cex 0.86 | end | 10k rule": {
+  "precision": 0.8389,
+  "found": 0.2605,
+  "false_alerts_per_fraud": 0.1625,
+  "flagged_per_fraud": 1.009
+ }
+}

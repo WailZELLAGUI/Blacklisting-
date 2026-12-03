@@ -1,0 +1,16 @@
+blacklist,date,visible,involved_reached
+old,tau1,0.1589,0.6681
+old,tau7,0.2522,0.988
+old,tau30,0.3215,1.0
+old,tau90,0.4517,1.0
+old,end,1.0,1.0
+alert,tau1,0.1431,0.3763
+alert,tau7,0.188,0.5129
+alert,tau30,0.2978,0.7553
+alert,tau90,0.461,0.9288
+alert,end,1.0,1.0
+freeze,tau1,0.3782,0.8852
+freeze,tau7,0.4297,0.9919
+freeze,tau30,0.4812,0.993
+freeze,tau90,0.5927,0.993
+freeze,end,1.0,1.0

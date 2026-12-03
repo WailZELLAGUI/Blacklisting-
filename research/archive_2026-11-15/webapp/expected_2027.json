@@ -1,0 +1,31 @@
+{
+ "seed": 2027,
+ "frauds": 40,
+ "accounts": 2454,
+ "rows": 1014,
+ "results": {
+  "10k": {
+   "precision": 0.8125,
+   "recall": 0.2261,
+   "tp": 26,
+   "fp": 6
+  },
+  "rev3": {
+   "precision": 0.963,
+   "recall": 0.6783,
+   "tp": 78,
+   "fp": 3
+  },
+  "rev5": {
+   "precision": 0.9583,
+   "recall": 0.4,
+   "tp": 46,
+   "fp": 2
+  }
+ },
+ "params": {
+  "seed": 2027,
+  "blacklist": "alert",
+  "eval_days": 90
+ }
+}

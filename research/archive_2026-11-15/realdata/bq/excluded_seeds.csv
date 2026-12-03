@@ -1,0 +1,18 @@
+address,etherscan_name,labels
+0x6b175474e89094c44da98b954eedeac495271d0f,Maker: Dai Stablecoin,maker
+0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0,Lido: wrapped stETH Token,lido
+0x4fabb145d64652a948d72533023f6e7a623c7c53,Binance USD,binance
+0x95ad61b0a150d79219dcf64e1e6cc01f0b64c4ce,Shiba Inu: SHIB Token,shiba-inu
+0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48,Centre: USD Coin,centre|stablecoin
+0xdac17f958d2ee523a2206206994597c13d831ec7,Tether: USDT Stablecoin,bitfinex|blocked|stablecoin
+0x0f5d2fb29fb7d3cfee444a200298f468908cc942,Decentraland: MANA Token,decentraland
+0x221657776846890989a759ba2973e427dff5c9bb,Augur: REPv2 Token,augur
+0x2260fac5e5542a773aa44fbcfedf7c193bc2c599,Wrapped BTC: WBTC Token,wrapped-bitcoin
+0x767fe9edc9e0df98e07454847909b5e959d7ca0e,Illuvium: ILV Token,illuvium
+0x9f8f72aa9304c8b593d555f12ef6589cc3a579a2,Maker: MKR Token,maker
+0xbb0e17ef65f82ab018d8edd776e8dd940327b28b,Axie Infinity: AXS Token,axie-infinity
+0xd26114cd6ee289accf82350c8d8487fedb8a0c07,OMG Network: OMG Token,omg-network
+0xe41d2489571d322189246dafa5ebde1f4699f498,0x: ZRX Token,0x-protocol
+0x495f947276749ce646f68ac8c248420045cb7b5e,OpenSea: OPENSTORE Token,collectibles|opensea
+0x57f1887a8bf19b14fc0df6fd9b2acc9af147ea85,ENS: Base Registrar Implementation,ens
+0x60f80121c31a0d46b5279700f9df786054aa5ee5,Rarible: RARI Token 2,rarible

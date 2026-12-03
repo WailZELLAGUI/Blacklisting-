@@ -1,0 +1,411 @@
+{
+ "config": {
+  "cex_share": 0.5,
+  "p_new_mule_range": [
+   0.25,
+   0.5
+  ],
+  "blacklist_model": "alert",
+  "split_model": "pilot"
+ },
+ "zone": {
+  "passing": 4927,
+  "size": 1044,
+  "best_recall_cal": 0.4847,
+  "rev4_in_zone": false,
+  "rev4_cal": {
+   "precision": 0.9172,
+   "recall": 0.4582,
+   "prec_lo5": 0.9023
+  },
+  "values": {
+   "sigma": [
+    0.2,
+    0.3
+   ],
+   "kappa": [
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.5,
+    0.7
+   ],
+   "pi": [
+    0.3,
+    0.5,
+    0.7,
+    0.9
+   ],
+   "delta": [
+    168,
+    24,
+    336,
+    720
+   ],
+   "mode": [
+    "OR"
+   ],
+   "sigma_dom": [
+    0.1,
+    0.15,
+    0.2,
+    0.3,
+    0.5,
+    1.01
+   ],
+   "amount_route": [
+    false,
+    true
+   ]
+  },
+  "share": {
+   "sigma": {
+    "0.01": 0.0,
+    "0.02": 0.0,
+    "0.05": 0.0,
+    "0.1": 0.0,
+    "0.15": 0.0,
+    "0.2": 0.092,
+    "0.3": 0.908
+   },
+   "kappa": {
+    "0.05": 0.184,
+    "0.1": 0.172,
+    "0.2": 0.172,
+    "0.3": 0.161,
+    "0.5": 0.161,
+    "0.7": 0.149
+   },
+   "pi": {
+    "0.3": 0.253,
+    "0.5": 0.264,
+    "0.7": 0.253,
+    "0.9": 0.23
+   },
+   "delta": {
+    "1": 0.0,
+    "24": 0.172,
+    "168": 0.276,
+    "336": 0.276,
+    "720": 0.276
+   },
+   "mode": {
+    "AND": 0.0,
+    "OR": 1.0
+   }
+  }
+ },
+ "test": {
+  "tau+7": {
+   "10k rule": {
+    "precision": 0.7276,
+    "found": 0.0781,
+    "false_alerts_per_fraud": 0.1184,
+    "flagged_per_fraud": 0.435
+   },
+   "rev4 G1+": {
+    "precision": 0.4413,
+    "found": 0.5037,
+    "false_alerts_per_fraud": 2.581,
+    "flagged_per_fraud": 4.62
+   },
+   "rev4 G2+": {
+    "precision": 0.9104,
+    "found": 0.2347,
+    "false_alerts_per_fraud": 0.0935,
+    "flagged_per_fraud": 1.044
+   },
+   "rev4 G3": {
+    "precision": 1.0,
+    "found": 0.1658,
+    "false_alerts_per_fraud": 0.0,
+    "flagged_per_fraud": 0.671
+   },
+   "rev4 G2+ one exchange alone (V1)": {
+    "precision": 0.8773,
+    "found": 0.1624,
+    "false_alerts_per_fraud": 0.0919,
+    "flagged_per_fraud": 0.749
+   },
+   "rev4 + fan-out, same values": {
+    "precision": 0.9135,
+    "found": 0.317,
+    "false_alerts_per_fraud": 0.1215,
+    "flagged_per_fraud": 1.405
+   },
+   "rev3 G2+": {
+    "precision": 0.9068,
+    "found": 0.3371,
+    "false_alerts_per_fraud": 0.1402,
+    "flagged_per_fraud": 1.505
+   },
+   "share 20 %, no behaviour test": {
+    "precision": 0.9023,
+    "found": 0.2524,
+    "false_alerts_per_fraud": 0.1106,
+    "flagged_per_fraud": 1.132
+   },
+   "zone G2+ (min / median / max)": {
+    "precision": [
+     0.9142,
+     0.9202,
+     0.9264
+    ],
+    "recall": [
+     0.2309,
+     0.2397,
+     0.2459
+    ],
+    "fp_per_fraud": [
+     0.0763,
+     0.0841,
+     0.0935
+    ]
+   }
+  },
+  "tau+30": {
+   "10k rule": {
+    "precision": 0.7598,
+    "found": 0.1193,
+    "false_alerts_per_fraud": 0.1307,
+    "flagged_per_fraud": 0.544
+   },
+   "rev4 G1+": {
+    "precision": 0.421,
+    "found": 0.743,
+    "false_alerts_per_fraud": 3.5413,
+    "flagged_per_fraud": 6.116
+   },
+   "rev4 G2+": {
+    "precision": 0.8936,
+    "found": 0.3394,
+    "false_alerts_per_fraud": 0.14,
+    "flagged_per_fraud": 1.316
+   },
+   "rev4 G3": {
+    "precision": 0.9954,
+    "found": 0.2478,
+    "false_alerts_per_fraud": 0.004,
+    "flagged_per_fraud": 0.863
+   },
+   "rev4 G2+ one exchange alone (V1)": {
+    "precision": 0.862,
+    "found": 0.2428,
+    "false_alerts_per_fraud": 0.1347,
+    "flagged_per_fraud": 0.976
+   },
+   "rev4 + fan-out, same values": {
+    "precision": 0.8962,
+    "found": 0.4552,
+    "false_alerts_per_fraud": 0.1827,
+    "flagged_per_fraud": 1.76
+   },
+   "rev3 G2+": {
+    "precision": 0.9064,
+    "found": 0.4994,
+    "false_alerts_per_fraud": 0.1787,
+    "flagged_per_fraud": 1.909
+   },
+   "share 20 %, no behaviour test": {
+    "precision": 0.909,
+    "found": 0.3805,
+    "false_alerts_per_fraud": 0.132,
+    "flagged_per_fraud": 1.451
+   },
+   "zone G2+ (min / median / max)": {
+    "precision": [
+     0.9176,
+     0.9316,
+     0.9366
+    ],
+    "recall": [
+     0.3444,
+     0.3521,
+     0.3644
+    ],
+    "fp_per_fraud": [
+     0.0813,
+     0.0893,
+     0.1133
+    ]
+   }
+  },
+  "tau+90": {
+   "10k rule": {
+    "precision": 0.7734,
+    "found": 0.1497,
+    "false_alerts_per_fraud": 0.1439,
+    "flagged_per_fraud": 0.635
+   },
+   "rev4 G1+": {
+    "precision": 0.4122,
+    "found": 0.9192,
+    "false_alerts_per_fraud": 4.3018,
+    "flagged_per_fraud": 7.318
+   },
+   "rev4 G2+": {
+    "precision": 0.9193,
+    "found": 0.4209,
+    "false_alerts_per_fraud": 0.1212,
+    "flagged_per_fraud": 1.503
+   },
+   "rev4 G3": {
+    "precision": 0.9926,
+    "found": 0.3113,
+    "false_alerts_per_fraud": 0.0076,
+    "flagged_per_fraud": 1.029
+   },
+   "rev4 G2+ one exchange alone (V1)": {
+    "precision": 0.8952,
+    "found": 0.3024,
+    "false_alerts_per_fraud": 0.1162,
+    "flagged_per_fraud": 1.109
+   },
+   "rev4 + fan-out, same values": {
+    "precision": 0.9142,
+    "found": 0.5656,
+    "false_alerts_per_fraud": 0.1742,
+    "flagged_per_fraud": 2.03
+   },
+   "rev3 G2+": {
+    "precision": 0.9164,
+    "found": 0.6199,
+    "false_alerts_per_fraud": 0.1856,
+    "flagged_per_fraud": 2.22
+   },
+   "share 20 %, no behaviour test": {
+    "precision": 0.916,
+    "found": 0.4698,
+    "false_alerts_per_fraud": 0.1414,
+    "flagged_per_fraud": 1.683
+   },
+   "zone G2+ (min / median / max)": {
+    "precision": [
+     0.9278,
+     0.929,
+     0.9391
+    ],
+    "recall": [
+     0.4229,
+     0.4356,
+     0.449
+    ],
+    "fp_per_fraud": [
+     0.0922,
+     0.1086,
+     0.1111
+    ]
+   }
+  },
+  "end": {
+   "10k rule": {
+    "precision": 0.767,
+    "found": 0.1647,
+    "false_alerts_per_fraud": 0.1625,
+    "flagged_per_fraud": 0.698
+   },
+   "rev4 G1+": {
+    "precision": 0.3741,
+    "found": 0.9904,
+    "false_alerts_per_fraud": 5.3825,
+    "flagged_per_fraud": 8.6
+   },
+   "rev4 G2+": {
+    "precision": 0.9265,
+    "found": 0.4559,
+    "false_alerts_per_fraud": 0.1175,
+    "flagged_per_fraud": 1.599
+   },
+   "rev4 G3": {
+    "precision": 0.9921,
+    "found": 0.3371,
+    "false_alerts_per_fraud": 0.0088,
+    "flagged_per_fraud": 1.104
+   },
+   "rev4 G2+ one exchange alone (V1)": {
+    "precision": 0.9058,
+    "found": 0.3294,
+    "false_alerts_per_fraud": 0.1113,
+    "flagged_per_fraud": 1.181
+   },
+   "rev4 + fan-out, same values": {
+    "precision": 0.9202,
+    "found": 0.6075,
+    "false_alerts_per_fraud": 0.1713,
+    "flagged_per_fraud": 2.145
+   },
+   "rev3 G2+": {
+    "precision": 0.9128,
+    "found": 0.6645,
+    "false_alerts_per_fraud": 0.2062,
+    "flagged_per_fraud": 2.365
+   },
+   "share 20 %, no behaviour test": {
+    "precision": 0.9066,
+    "found": 0.5044,
+    "false_alerts_per_fraud": 0.1688,
+    "flagged_per_fraud": 1.808
+   },
+   "zone G2+ (min / median / max)": {
+    "precision": [
+     0.9167,
+     0.9182,
+     0.9401
+    ],
+    "recall": [
+     0.4513,
+     0.4621,
+     0.4836
+    ],
+    "fp_per_fraud": [
+     0.0975,
+     0.1338,
+     0.1363
+    ]
+   }
+  }
+ },
+ "cex_share_sensitivity_tau90": {
+  "0.3": {
+   "10k rule": {
+    "precision": 0.6696,
+    "found": 0.0889,
+    "false_alerts_per_fraud": 0.1439,
+    "flagged_per_fraud": 0.436
+   },
+   "rev4 G2+": {
+    "precision": 0.9088,
+    "found": 0.3682,
+    "false_alerts_per_fraud": 0.1212,
+    "flagged_per_fraud": 1.33
+   },
+   "rev4 G3": {
+    "precision": 0.992,
+    "found": 0.2847,
+    "false_alerts_per_fraud": 0.0076,
+    "flagged_per_fraud": 0.942
+   }
+  },
+  "0.86": {
+   "10k rule": {
+    "precision": 0.8445,
+    "found": 0.2382,
+    "false_alerts_per_fraud": 0.1439,
+    "flagged_per_fraud": 0.926
+   },
+   "rev4 G2+": {
+    "precision": 0.9291,
+    "found": 0.484,
+    "false_alerts_per_fraud": 0.1212,
+    "flagged_per_fraud": 1.71
+   },
+   "rev4 G3": {
+    "precision": 0.9929,
+    "found": 0.3251,
+    "false_alerts_per_fraud": 0.0076,
+    "flagged_per_fraud": 1.074
+   }
+  }
+ }
+}

@@ -1,0 +1,108 @@
+tables: cal 35640 rows, test 38074 rows (40s)
+calibrated V1: Rule(sigma=0.2, kappa=0.5, pi=0.7, delta=1, mode='OR', x_min=100.0, sigma_dom=0.1, amount_route=False, rep_months=2, use_sigma=True, use_kappa=True, use_pi=True, use_v=True, use_dom=True, conv_entry=True, g3_rep=True, rep_route=False) | cal precision 0.900 recall 0.205
+calibrated V2: Rule(sigma=0.15, kappa=0.5, pi=0.3, delta=1, mode='OR', x_min=100.0, sigma_dom=0.1, amount_route=False, rep_months=2, use_sigma=True, use_kappa=True, use_pi=True, use_v=True, use_dom=True, conv_entry=True, g3_rep=True, rep_route=False) | cal precision 0.909 recall 0.319
+calibrated V3: Rule(sigma=0.2, kappa=0.2, pi=0.7, delta=168, mode='OR', x_min=100.0, sigma_dom=0.1, amount_route=False, rep_months=2, use_sigma=True, use_kappa=True, use_pi=True, use_v=True, use_dom=True, conv_entry=True, g3_rep=True, rep_route=False) | cal precision 0.900 recall 0.525
+calibrated V4: Rule(sigma=0.2, kappa=0.2, pi=0.7, delta=168, mode='OR', x_min=100.0, sigma_dom=0.1, amount_route=False, rep_months=2, use_sigma=True, use_kappa=True, use_pi=True, use_v=True, use_dom=True, conv_entry=True, g3_rep=True, rep_route=False) | cal precision 0.901 recall 0.527
+                        detector  precision  prec_lo  prec_hi  recall  rec_lo  rec_hi  value_recall  fp_per_seed  accomplice_rate
+0            B0 10k per exchange      0.490    0.444    0.543   0.084   0.068   0.100         0.545        0.228            0.012
+1         B1 10k identity shared      0.589    0.535    0.646   0.125   0.100   0.151         0.592        0.228            0.012
+2   Pilot rule (old numbers) G2+      0.737    0.710    0.763   0.314   0.283   0.346         0.653        0.292            0.058
+3                  Grades V1 G2+      0.877    0.834    0.916   0.161   0.142   0.181         0.440        0.059            0.006
+4                   Grades V1 G3      1.000    1.000    1.000   0.004   0.001   0.007         0.016        0.000            0.001
+5                  Grades V2 G2+      0.895    0.865    0.920   0.226   0.203   0.248         0.514        0.069            0.009
+6                   Grades V2 G3      0.993    0.974    1.000   0.066   0.048   0.085         0.102        0.001            0.004
+7                  Grades V3 G2+      0.826    0.796    0.855   0.390   0.360   0.422         0.735        0.215            0.025
+8                   Grades V3 G3      0.832    0.791    0.868   0.133   0.102   0.163         0.267        0.070            0.014
+9                  Grades V4 G2+      0.826    0.796    0.855   0.391   0.360   0.424         0.735        0.215            0.025
+10                  Grades V4 G3      0.833    0.793    0.868   0.134   0.103   0.165         0.268        0.070            0.014
+11      Grades V3 G2+ target 80%      0.794    0.765    0.821   0.425   0.389   0.462         0.760        0.288            0.041
+12      Grades V3 G2+ target 95%      0.945    0.919    0.969   0.224   0.207   0.242         0.433        0.034            0.001
+13             Learned scorecard      0.621    0.590    0.647   0.562   0.532   0.593         0.608        0.895            0.313
+14             Gradient boosting      0.705    0.684    0.727   0.808   0.778   0.840         0.808        0.880            0.297
+                        detector  fpr_SERVICE  fpr_P2P  fpr_VICTIM  fpr_DUST  fpr_FRAMED  fpr_BAIT  fpr_LANDLORD
+0            B0 10k per exchange        0.009    0.014       0.073       0.0       0.145     0.000         0.079
+1         B1 10k identity shared        0.009    0.014       0.073       0.0       0.145     0.000         0.079
+2   Pilot rule (old numbers) G2+        0.000    0.038       0.033       0.0       0.145     0.010         0.408
+3                  Grades V1 G2+        0.000    0.003       0.018       0.0       0.082     0.000         0.000
+4                   Grades V1 G3        0.000    0.000       0.000       0.0       0.000     0.000         0.000
+5                  Grades V2 G2+        0.000    0.005       0.018       0.0       0.082     0.000         0.007
+6                   Grades V2 G3        0.000    0.000       0.000       0.0       0.000     0.000         0.007
+7                  Grades V3 G2+        0.009    0.019       0.026       0.0       0.150     0.019         0.243
+8                   Grades V3 G3        0.008    0.000       0.001       0.0       0.000     0.019         0.243
+9                  Grades V4 G2+        0.009    0.019       0.026       0.0       0.150     0.019         0.243
+10                  Grades V4 G3        0.008    0.000       0.001       0.0       0.000     0.019         0.243
+11      Grades V3 G2+ target 80%        0.009    0.033       0.026       0.0       0.150     0.029         0.375
+12      Grades V3 G2+ target 95%        0.000    0.002       0.012       0.0       0.032     0.000         0.000
+13             Learned scorecard        0.000    0.093       0.014       0.0       0.059     0.961         0.980
+14             Gradient boosting        0.001    0.139       0.078       0.0       0.509     0.126         0.645
+detector  B0 10k per exchange  B1 10k identity shared  Grades V1 G2+  Grades V3 G2+  Grades V3 G3
+typology                                                                                         
+T1                      0.486                   0.486          0.543          0.714         0.014
+T2                      0.452                   0.452          0.464          0.643         0.000
+T3                      0.060                   0.315          0.048          0.622         0.622
+T4                      0.014                   0.014          0.301          0.417         0.000
+T5                      0.041                   0.041          0.160          0.425         0.016
+T7                      0.022                   0.022          0.018          0.031         0.000
+T8                      0.479                   0.479          0.085          0.723         0.553
+T9                      0.013                   0.013          0.000          0.091         0.091
+  grade  per_seed  involved  involved_per_seed
+0    G0    45.482     0.057              2.606
+1    G1     1.325     0.768              1.018
+2    G2     1.232     0.826              1.018
+3    G3     0.416     0.832              0.346 
+        channel    n  precision  n_only
+0  same_person  209      1.000     185
+1  second_seed   64      0.812      63
+2  common_dest   34      0.971      10
+3   repetition   74      0.095      73
+    unmask_g2  unmask_g3  helpers_g2  paid_acc_g1  paid_acc_g2
+V1      0.269      0.000       0.159        0.023        0.006
+V2      0.445      0.149       0.168        0.036        0.009
+V3      0.523      0.188       0.325        0.028        0.025
+V4      0.523      0.188       0.325        0.028        0.025
+   message  ACC2_found  ACC2_reachable  SPEND2_found  SPEND2_reachable
+0    False       0.183           0.399         0.155             0.427
+1     True       0.385           0.399         0.339             0.427
+                  characteristic  pr_auc  chance
+0                     seed share   0.462   0.272
+1   concentration (fixed period)   0.507   0.272
+2          concentration (pilot)   0.468   0.272
+3                         amount   0.354   0.272
+4            pass-through 7 days   0.244   0.272
+5           pass-through 30 days   0.233   0.272
+6                   not a victim   0.295   0.272
+7                    new account   0.491   0.272
+8             common destination   0.416   0.272
+9     same person other exchange   0.388   0.272
+10                   second seed   0.264   0.272
+11           repetition (months)   0.268   0.272
+12      share cashed out to bank   0.203   0.272
+                                  variant  precision  recall  value_recall  fp_per_seed  fpr_BAIT  fpr_LANDLORD
+0                               full rule      0.826   0.390         0.735        0.215     0.019         0.243
+1                           no seed share      0.891   0.291         0.606        0.092     0.000         0.000
+2                        no concentration      0.825   0.366         0.688        0.202     0.013         0.230
+3   pilot concentration (period mismatch)      0.821   0.390         0.735        0.221     0.019         0.276
+4                         no pass-through      0.818   0.270         0.684        0.156     0.006         0.243
+5                     no victim signature      0.854   0.260         0.529        0.116     0.000         0.000
+6                       no dominant route      0.826   0.390         0.735        0.215     0.019         0.243
+7             no common destination at G1      0.913   0.120         0.224        0.030     0.000         0.000
+8                         no amount route      0.826   0.390         0.735        0.215     0.019         0.243
+9                  amount route forced on      0.826   0.390         0.735        0.215     0.019         0.243
+10               repetition also opens G2      0.826   0.390         0.735        0.215     0.019         0.243
+       field   value  precision  recall
+0      sigma    0.15      0.800   0.425
+1      sigma    0.30      0.830   0.333
+2      kappa    0.10      0.822   0.390
+3      kappa    0.30      0.827   0.390
+4         pi    0.50      0.824   0.390
+5         pi    0.90      0.827   0.390
+6      delta   24.00      0.855   0.366
+7      delta  336.00      0.821   0.390
+8  sigma_dom    0.15      0.826   0.390
+group       all involved  fraudster's own  mules
+delay_days                                      
+0                  0.000            0.001  0.000
+2                  0.330            0.265  0.386
+7                  0.920            0.858  0.968
+30                 0.969            0.935  0.999
+main done in 54s

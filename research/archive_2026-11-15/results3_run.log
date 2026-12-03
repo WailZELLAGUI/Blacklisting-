@@ -1,0 +1,159 @@
+calibration worlds: 34982 rows (16s)
+rev3 V1: Rule3(sigma=0.3, kappa=0.5, pi=0.9, delta=24, mode='OR', x_min=100.0, sigma_dom=0.1, amount_route=False, rep_months=2, use_sigma=True, use_kappa=True, use_pi=True, use_v=True, use_dom=True, conv_entry=True, g3_rep=False, rep_route=False, sigma_g1=0.01, ms_floor=0.05, fan_k=1, fan_dt=6, fan_ratio=1.5) | cal precision 0.903 recall 0.404 (27s)
+rev2 recalibrated V1: cal precision 0.905 recall 0.199
+rev3 V2: Rule3(sigma=0.2, kappa=0.5, pi=0.9, delta=24, mode='OR', x_min=100.0, sigma_dom=0.1, amount_route=False, rep_months=2, use_sigma=True, use_kappa=True, use_pi=True, use_v=True, use_dom=True, conv_entry=True, g3_rep=False, rep_route=False, sigma_g1=0.01, ms_floor=0.05, fan_k=2, fan_dt=24, fan_ratio=2.0) | cal precision 0.901 recall 0.486 (39s)
+rev2 recalibrated V2: cal precision 0.913 recall 0.288
+rev3 V3: Rule3(sigma=0.2, kappa=0.3, pi=0.5, delta=24, mode='OR', x_min=100.0, sigma_dom=0.1, amount_route=False, rep_months=2, use_sigma=True, use_kappa=True, use_pi=True, use_v=True, use_dom=True, conv_entry=True, g3_rep=False, rep_route=False, sigma_g1=0.01, ms_floor=0.05, fan_k=2, fan_dt=6, fan_ratio=2.0) | cal precision 0.903 recall 0.660 (50s)
+rev2 recalibrated V3: cal precision 0.903 recall 0.385
+rev3 V4: Rule3(sigma=0.2, kappa=0.3, pi=0.5, delta=24, mode='OR', x_min=100.0, sigma_dom=0.1, amount_route=False, rep_months=2, use_sigma=True, use_kappa=True, use_pi=True, use_v=True, use_dom=True, conv_entry=True, g3_rep=False, rep_route=False, sigma_g1=0.01, ms_floor=0.05, fan_k=2, fan_dt=6, fan_ratio=2.0) | cal precision 0.903 recall 0.663 (60s)
+rev2 recalibrated V4: cal precision 0.900 recall 0.408
+test worlds E: 38452 rows (86s)
+                    detector  precision  prec_lo  prec_hi  recall  rec_lo  rec_hi  value_recall  fp_per_seed
+0        B0 10k per exchange      0.574    0.508    0.636   0.082   0.060   0.103         0.543        0.155
+1     B1 10k identity shared      0.684    0.620    0.737   0.131   0.102   0.159         0.601        0.155
+2         Rev2 frozen V1 G2+      0.889    0.865    0.910   0.216   0.190   0.239         0.578        0.069
+3          Rev2 frozen V1 G3      0.997    0.988    1.000   0.142   0.119   0.161         0.183        0.001
+4                Rev3 V1 G2+      0.854    0.827    0.882   0.357   0.317   0.399         0.631        0.155
+5                 Rev3 V1 G3      0.996    0.988    1.000   0.138   0.115   0.158         0.174        0.001
+6         Rev2 frozen V2 G2+      0.897    0.873    0.917   0.291   0.260   0.320         0.653        0.085
+7          Rev2 frozen V2 G3      0.998    0.993    1.000   0.220   0.194   0.244         0.276        0.001
+8                Rev3 V2 G2+      0.885    0.862    0.908   0.423   0.381   0.464         0.712        0.140
+9                 Rev3 V2 G3      0.998    0.993    1.000   0.221   0.195   0.245         0.276        0.001
+10        Rev2 frozen V3 G2+      0.889    0.868    0.906   0.396   0.365   0.427         0.717        0.126
+11         Rev2 frozen V3 G3      0.992    0.985    0.998   0.311   0.282   0.340         0.338        0.006
+12               Rev3 V3 G2+      0.875    0.846    0.895   0.614   0.577   0.652         0.818        0.224
+13                Rev3 V3 G3      0.990    0.982    0.997   0.332   0.303   0.358         0.352        0.009
+14        Rev2 frozen V4 G2+      0.889    0.868    0.906   0.397   0.365   0.427         0.717        0.126
+15         Rev2 frozen V4 G3      0.992    0.985    0.998   0.312   0.282   0.341         0.339        0.006
+16               Rev3 V4 G2+      0.875    0.846    0.895   0.614   0.578   0.653         0.819        0.224
+17                Rev3 V4 G3      0.990    0.982    0.997   0.333   0.304   0.359         0.353        0.009
+18  Rev2 recalibrated V3 G2+      0.921    0.902    0.939   0.350   0.324   0.375         0.662        0.076
+                         group     n  B0 10k per exchange  Rev2 frozen V3 G2+  Rev3 V1 G2+  Rev3 V3 G2+  Rev3 V3 G3
+0           own account (SELF)   652                0.143               0.537        0.127        0.587       0.428
+1      own account, without T9   571                0.161               0.613        0.145        0.665       0.489
+2                         mule  1313                0.031               0.302        0.466        0.625       0.273
+3             mule, without T7   936                0.029               0.411        0.603        0.747       0.384
+4                  facilitator    77                0.429               0.805        0.429        0.649       0.506
+5                 all involved  2042                0.082               0.396        0.357        0.614       0.332
+6  paid accomplice (secondary)  1619                0.008               0.014        0.012        0.014       0.001
+          B0 10k per exchange  Rev2 frozen V3 G2+  Rev3 V1 G2+  Rev3 V3 G2+  Rev3 V3 G3
+typology                                                                               
+T1                      0.459               0.689        0.432        0.581       0.000
+T2                      0.385               0.637        0.330        0.626       0.000
+T3                      0.057               0.594        0.052        0.690       0.687
+T4                      0.022               0.438        0.828        0.813       0.428
+T5                      0.035               0.390        0.421        0.693       0.347
+T7                      0.037               0.032        0.127        0.321       0.000
+T8                      0.429               0.805        0.429        0.649       0.506
+T9                      0.012               0.000        0.000        0.037       0.000
+                    detector  fpr_SERVICE  fpr_P2P  fpr_VICTIM  fpr_DUST  fpr_FRAMED  fpr_BAIT  fpr_LANDLORD
+0        B0 10k per exchange        0.005    0.006       0.050       0.0       0.153     0.000         0.071
+1     B1 10k identity shared        0.005    0.006       0.050       0.0       0.153     0.000         0.071
+2         Rev2 frozen V1 G2+        0.003    0.006       0.012       0.0       0.089     0.000         0.022
+3          Rev2 frozen V1 G3        0.000    0.000       0.000       0.0       0.000     0.000         0.000
+4                Rev3 V1 G2+        0.003    0.028       0.017       0.0       0.133     0.011         0.011
+5                 Rev3 V1 G3        0.000    0.000       0.000       0.0       0.000     0.000         0.000
+6         Rev2 frozen V2 G2+        0.003    0.007       0.015       0.0       0.128     0.000         0.022
+7          Rev2 frozen V2 G3        0.000    0.000       0.000       0.0       0.000     0.000         0.000
+8                Rev3 V2 G2+        0.003    0.023       0.016       0.0       0.143     0.004         0.022
+9                 Rev3 V2 G3        0.000    0.000       0.000       0.0       0.000     0.000         0.000
+10        Rev2 frozen V3 G2+        0.003    0.018       0.015       0.0       0.128     0.004         0.044
+11         Rev2 frozen V3 G3        0.000    0.002       0.000       0.0       0.000     0.000         0.000
+12               Rev3 V3 G2+        0.003    0.039       0.023       0.0       0.158     0.014         0.104
+13                Rev3 V3 G3        0.000    0.002       0.000       0.0       0.000     0.004         0.005
+14        Rev2 frozen V4 G2+        0.003    0.018       0.015       0.0       0.128     0.004         0.044
+15         Rev2 frozen V4 G3        0.000    0.002       0.000       0.0       0.000     0.000         0.000
+16               Rev3 V4 G2+        0.003    0.039       0.023       0.0       0.158     0.014         0.104
+17                Rev3 V4 G3        0.000    0.002       0.000       0.0       0.000     0.004         0.005
+18  Rev2 recalibrated V3 G2+        0.003    0.009       0.012       0.0       0.089     0.000         0.022
+fan-out route adds: {'added': 551, 'added_by_role': {'MULE': 417, 'P2P': 66, 'SELF': 45, 'VICTIM': 8, 'ACCOMPLICE': 8, 'FRAMED': 3, 'BAIT': 3, 'LANDLORD': 1}}
+E0 (pilot split for every fraud):
+               detector  precision  recall  value_recall
+0  B0 10k per exchange      0.540   0.092         0.572
+1          Rev3 V1 G2+      0.871   0.404         0.700
+2           Rev3 V1 G3      1.000   0.159         0.158
+3   Rev2 frozen V3 G2+      0.886   0.395         0.737
+4    Rev2 frozen V3 G3      0.995   0.311         0.316
+5          Rev3 V3 G2+      0.870   0.626         0.841
+6           Rev3 V3 G3      0.994   0.328         0.328
+  sweep spread 0.0 window 1 h done (128s)
+  sweep spread 0.0 window 24 h done (140s)
+  sweep spread 0.0 window 72 h done (153s)
+  sweep spread 0.0 window 168 h done (167s)
+  sweep spread 0.2 window 1 h done (181s)
+  sweep spread 0.2 window 24 h done (194s)
+  sweep spread 0.2 window 72 h done (206s)
+  sweep spread 0.2 window 168 h done (219s)
+  sweep spread 0.5 window 1 h done (231s)
+  sweep spread 0.5 window 24 h done (245s)
+  sweep spread 0.5 window 72 h done (259s)
+  sweep spread 0.5 window 168 h done (273s)
+  sweep spread 0.8 window 1 h done (286s)
+  sweep spread 0.8 window 24 h done (299s)
+  sweep spread 0.8 window 72 h done (312s)
+  sweep spread 0.8 window 168 h done (326s)
+  sweep k=2 done (340s)
+  sweep k=3 done (353s)
+  sweep k=5 done (366s)
+  sweep k=10 done (380s)
+               setting  spread  mule_window_h            detector  precision  recall  fp_per_seed     k
+0                split     0.0            1.0  Rev2 frozen V3 G2+      0.864   0.406        0.165   NaN
+1                split     0.0            1.0         Rev3 V3 G2+      0.871   0.744        0.285   NaN
+2                split     0.0            1.0         Rev3 V1 G2+      0.858   0.445        0.190   NaN
+3                split     0.0           24.0  Rev2 frozen V3 G2+      0.888   0.367        0.130   NaN
+4                split     0.0           24.0         Rev3 V3 G2+      0.870   0.612        0.255   NaN
+5                split     0.0           24.0         Rev3 V1 G2+      0.874   0.428        0.172   NaN
+6                split     0.0           72.0  Rev2 frozen V3 G2+      0.853   0.367        0.152   NaN
+7                split     0.0           72.0         Rev3 V3 G2+      0.824   0.475        0.245   NaN
+8                split     0.0           72.0         Rev3 V1 G2+      0.809   0.320        0.182   NaN
+9                split     0.0          168.0  Rev2 frozen V3 G2+      0.882   0.378        0.132   NaN
+10               split     0.0          168.0         Rev3 V3 G2+      0.809   0.423        0.262   NaN
+11               split     0.0          168.0         Rev3 V1 G2+      0.858   0.322        0.140   NaN
+12               split     0.2            1.0  Rev2 frozen V3 G2+      0.867   0.384        0.155   NaN
+13               split     0.2            1.0         Rev3 V3 G2+      0.891   0.722        0.232   NaN
+14               split     0.2            1.0         Rev3 V1 G2+      0.885   0.450        0.155   NaN
+15               split     0.2           24.0  Rev2 frozen V3 G2+      0.874   0.401        0.168   NaN
+16               split     0.2           24.0         Rev3 V3 G2+      0.870   0.659        0.285   NaN
+17               split     0.2           24.0         Rev3 V1 G2+      0.852   0.414        0.208   NaN
+18               split     0.2           72.0  Rev2 frozen V3 G2+      0.884   0.424        0.142   NaN
+19               split     0.2           72.0         Rev3 V3 G2+      0.832   0.511        0.265   NaN
+20               split     0.2           72.0         Rev3 V1 G2+      0.810   0.332        0.200   NaN
+21               split     0.2          168.0  Rev2 frozen V3 G2+      0.870   0.378        0.150   NaN
+22               split     0.2          168.0         Rev3 V3 G2+      0.795   0.413        0.282   NaN
+23               split     0.2          168.0         Rev3 V1 G2+      0.772   0.253        0.198   NaN
+24               split     0.5            1.0  Rev2 frozen V3 G2+      0.847   0.411        0.195   NaN
+25               split     0.5            1.0         Rev3 V3 G2+      0.864   0.717        0.298   NaN
+26               split     0.5            1.0         Rev3 V1 G2+      0.864   0.416        0.172   NaN
+27               split     0.5           24.0  Rev2 frozen V3 G2+      0.896   0.387        0.118   NaN
+28               split     0.5           24.0         Rev3 V3 G2+      0.861   0.600        0.252   NaN
+29               split     0.5           24.0         Rev3 V1 G2+      0.854   0.386        0.172   NaN
+30               split     0.5           72.0  Rev2 frozen V3 G2+      0.849   0.380        0.178   NaN
+31               split     0.5           72.0         Rev3 V3 G2+      0.784   0.436        0.315   NaN
+32               split     0.5           72.0         Rev3 V1 G2+      0.721   0.257        0.260   NaN
+33               split     0.5          168.0  Rev2 frozen V3 G2+      0.876   0.372        0.152   NaN
+34               split     0.5          168.0         Rev3 V3 G2+      0.800   0.403        0.290   NaN
+35               split     0.5          168.0         Rev3 V1 G2+      0.828   0.280        0.168   NaN
+36               split     0.8            1.0  Rev2 frozen V3 G2+      0.865   0.404        0.162   NaN
+37               split     0.8            1.0         Rev3 V3 G2+      0.841   0.660        0.320   NaN
+38               split     0.8            1.0         Rev3 V1 G2+      0.811   0.366        0.220   NaN
+39               split     0.8           24.0  Rev2 frozen V3 G2+      0.889   0.402        0.135   NaN
+40               split     0.8           24.0         Rev3 V3 G2+      0.865   0.546        0.230   NaN
+41               split     0.8           24.0         Rev3 V1 G2+      0.856   0.316        0.142   NaN
+42               split     0.8           72.0  Rev2 frozen V3 G2+      0.888   0.418        0.140   NaN
+43               split     0.8           72.0         Rev3 V3 G2+      0.827   0.483        0.270   NaN
+44               split     0.8           72.0         Rev3 V1 G2+      0.805   0.287        0.185   NaN
+45               split     0.8          168.0  Rev2 frozen V3 G2+      0.887   0.370        0.125   NaN
+46               split     0.8          168.0         Rev3 V3 G2+      0.851   0.404        0.188   NaN
+47               split     0.8          168.0         Rev3 V1 G2+      0.801   0.236        0.155   NaN
+48  handlers per fraud     NaN            NaN  Rev2 frozen V3 G2+      0.801   0.445        0.130   2.0
+49  handlers per fraud     NaN            NaN         Rev3 V3 G2+      0.701   0.438        0.220   2.0
+50  handlers per fraud     NaN            NaN         Rev3 V1 G2+      0.706   0.321        0.158   2.0
+51  handlers per fraud     NaN            NaN  Rev2 frozen V3 G2+      0.821   0.404        0.148   3.0
+52  handlers per fraud     NaN            NaN         Rev3 V3 G2+      0.789   0.532        0.238   3.0
+53  handlers per fraud     NaN            NaN         Rev3 V1 G2+      0.723   0.305        0.195   3.0
+54  handlers per fraud     NaN            NaN  Rev2 frozen V3 G2+      0.828   0.409        0.182   5.0
+55  handlers per fraud     NaN            NaN         Rev3 V3 G2+      0.821   0.613        0.288   5.0
+56  handlers per fraud     NaN            NaN         Rev3 V1 G2+      0.798   0.375        0.205   5.0
+57  handlers per fraud     NaN            NaN  Rev2 frozen V3 G2+      0.873   0.351        0.182  10.0
+58  handlers per fraud     NaN            NaN         Rev3 V3 G2+      0.883   0.627        0.298  10.0
+59  handlers per fraud     NaN            NaN         Rev3 V1 G2+      0.873   0.402        0.210  10.0
