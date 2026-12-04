@@ -481,3 +481,50 @@
   month        = {sep},
   url          = {https://cloud.google.com/blog/products/data-analytics/data-for-11-more-blockchains-in-bigquery-public-datasets}
 }
+
+% Verified 4 Dec 2026 (official PDF read): Money Laundering chapter, PDF p. 14: "Scammers, on the other hand, send
+% the majority of their funds to addresses at centralized exchanges. This may reflect scammers' relative lack of
+% sophistication." Measure: first service reached by funds leaving illicit addresses.
+@techreport{chainalysis2022ccr,
+  author      = {{Chainalysis}},
+  title       = {The 2022 Crypto Crime Report},
+  institution = {Chainalysis},
+  year        = {2022},
+  month       = {feb},
+  url         = {https://go.chainalysis.com/rs/503-FAP-074/images/Crypto-Crime-Report-2022.pdf}
+}
+
+% Verified 4 Dec 2026 (page read): "A big share of crypto money laundering activity is relatively unsophisticated,
+% and consists of bad actors simply sending funds directly to exchanges."
+@misc{chainalysis2024launderingblog,
+  author       = {{Chainalysis Team}},
+  title        = {Money Laundering Activity Spread Across More Service Deposit Addresses in 2023, Plus New Tactics from {Lazarus Group}},
+  howpublished = {Chainalysis blog, 15 February 2024},
+  year         = {2024},
+  month        = {feb},
+  url          = {https://www.chainalysis.com/blog/2024-crypto-money-laundering/}
+}
+
+% Verified 4 Dec 2026 (CEUR PDF and arXiv:2406.18503 read): giveaway addresses -> consolidation address -> DEX swap
+% address -> Binance deposit address (about two thirds) and SimpleSwap deposit address.
+@inproceedings{cola2023tweet,
+  author    = {Cola, Guglielmo and Mazza, Michele and Tesconi, Maurizio},
+  title     = {From Tweet to Theft: Tracing the Flow of Stolen Cryptocurrency},
+  booktitle = {Proceedings of the Italian Conference on CyberSecurity (ITASEC 2023)},
+  series    = {CEUR Workshop Proceedings},
+  volume    = {3488},
+  year      = {2023},
+  url       = {https://ceur-ws.org/Vol-3488/paper11.pdf}
+}
+
+% Verified 4 Dec 2026 (arXiv PDF read), Sec. 6.1: tracing up to 15 hops, 17,566.99 ETH (about USD 38.09 million),
+% 22.97 % of observed victim losses, entering Tornado Cash. Preprint.
+@misc{dau2026poisoning,
+  author        = {Dau, Son Hoang and Nguyen, Thanh and Huynh, Phuong Duy and Tran, Hong Yen and Huppert, Nicholas and Nijsse, Jeff and Ha, Huong and Yi, Xun},
+  title         = {The Anatomy of Address Poisoning on {Ethereum}: Funding Mechanisms, Scam Signatures, and Laundering via {Tornado Cash}},
+  year          = {2026},
+  eprint        = {2609.23405},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR},
+  url           = {https://arxiv.org/abs/2609.23405}
+}

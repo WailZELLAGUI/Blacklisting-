@@ -4,47 +4,54 @@
 
 \paragraph{One step from the seed.}
 The method grades only the first exchange accounts that receive the money of a seed, directly or through a collector
-wallet (Section~\ref{sec:bl-fw-io}). It covers the frauds whose money reaches an exchange account in few steps, and
-these are the ones an exchange can act on quickly. It does not cover money that passes through a mixer, a
-decentralized exchange or a long chain of addresses first: in our real data, 13.0\,\% of the money goes to Tornado
-Cash and 7.6\,\% to decentralized exchanges at the first step (Section~\ref{sec:bl-real}), and Griffin and Mei
-followed money to exchanges over up to five hops~\cite{griffin2024v1}. We see the method as a proof of concept: it
-shows that the grades and the protocol work in this first case, not that they cover every fraud. Following the money
-further, from the accounts graded here or through more hops, is the natural next step.
+wallet (Section~\ref{sec:bl-fw-io}). This scope follows how scam money is usually laundered. Chainalysis reports that
+scammers, unlike hackers, send most of their funds to centralized exchanges, which it suggests may reflect their
+``relative lack of sophistication''~\cite{chainalysis2022ccr}, and that a large share of laundering consists of
+``simply sending funds directly to exchanges''~\cite{chainalysis2024launderingblog}. In a fake-giveaway scam traced by
+Cola et al., the money reached a Binance deposit address after one consolidation address and one swap
+address~\cite{cola2023tweet}. These sources measure the first service that the money reaches, not the number of steps,
+and some frauds go further. Tracing address-poisoning scams over up to fifteen hops, Dau et al.\ find that about
+23\,\% of the losses reach Tornado Cash~\cite{dau2026poisoning}. Chainalysis also reports that Chinese-language
+laundering networks laundered more than 10\,\% of the funds of pig-butchering scams in 2025, while the use of
+centralized exchanges by these scams steadily declined, possibly because exchanges can freeze
+funds~\cite{chainalysis2026}. In our real data, 13.0\,\% of the money goes to Tornado Cash and 7.6\,\% to
+decentralized exchanges at the first step (Section~\ref{sec:bl-real}). We therefore see the method as a proof of
+concept for the simplest and most common path; it does not cover every fraud. Following the money further, from the
+accounts graded here or through more hops, is left to future work.
 
 \paragraph{Trust in the participants.}
 The method assumes that the exchanges and the authority follow the protocol of Section~\ref{sec:bl-collab}. An
-exchange that changed its software could submit the identity of someone who is not its customer and learn whether
-this person holds an account in G1 at another exchange; the declarations to the authority and its log of requests
-make this costly and visible, but do not prevent it. The authority, which holds the key, could do the same for any
-identity of its choice. We assume that both behave honestly. Splitting the key between several parties would reduce
-the trust placed in the authority; we did not study it.
+exchange that changed its software could submit the identity of someone who is not its customer and learn whether this
+person holds an account in G1 at another exchange; the declarations to the authority and its log of requests make this
+costly and visible, but do not prevent it. The authority, which holds the key, could do the same for any identity of
+its choice. We assume that both behave honestly. Splitting the key between several parties would reduce the trust
+placed in the authority; we did not study it.
 
 \paragraph{A fraudster who knows the rule.}
-The signal $v$ ($v = 1$ when the account paid the seed before receiving its money) is the only condition that keeps
-an account out of G2 whatever its other signals. A fraudster who first sends a small payment to the seed from their
-own account keeps that account in G1, and the same happens by accident when the fraudster pays the fees of the seed
-from an exchange account. More generally, a fraudster who knows the thresholds can spread the money over more
-accounts, each below $\sigma_2$: the share of involved accounts found by G2 falls from 53.5\,\% with 2 mules per
-fraud to 35.6\,\% with 10 (Section~\ref{sec:bl-eval-stress}). Apart from the payment of fees, both evasions require
-the fraudster to know the rule, which should not happen. Banks and exchanges do not publish the rules or thresholds of their transaction monitoring,
-and we did not know them either when we designed ours; the grades are meant to stay internal to the exchange in the
-same way. Our simulator does not generate the payment to the seed, and varies the number of mules without aiming at
-the thresholds, so our results hold for fraudsters who do not know the rule. Even then, the account that paid the
-seed stays on the watch list, and with the protocol the other accounts of the same person still count its amount.
-Counting a payment to the seed only above $X_{\min}$, or only when the
-account paid at least part of what it later received, would make the first evasion harder, but the second condition
-would remove the protection of $v$ from the victims of a Ponzi-like scheme, who can receive more than they paid.
-Setting it requires data from an exchange.
+The signal $v$ ($v = 1$ when the account paid the seed before receiving its money) is the only condition that keeps an
+account out of G2 whatever its other signals. A fraudster who first sends a small payment to the seed from their own
+account keeps that account in G1, and the same happens by accident when the fraudster pays the fees of the seed from
+an exchange account. More generally, a fraudster who knows the thresholds can spread the money over more accounts,
+each below $\sigma_2$: the share of involved accounts found by G2 falls from 53.5\,\% with 2 mules per fraud to
+35.6\,\% with 10 (Section~\ref{sec:bl-eval-stress}). Apart from the payment of fees, both evasions require the
+fraudster to know the rule, which should not happen. Banks and exchanges do not publish the rules or thresholds of
+their transaction monitoring, and we did not know them either when we designed ours; the grades are meant to stay
+internal to the exchange in the same way. Our simulator does not generate the payment to the seed, and varies the
+number of mules without aiming at the thresholds, so our results hold for fraudsters who do not know the rule. Even
+then, the account that paid the seed stays on the watch list, and with the protocol the other accounts of the same
+person still count its amount. Counting a payment to the seed only above $X_{\min}$, or only when the account paid at
+least part of what it later received, would make the first evasion harder, but the second condition would remove the
+protection of $v$ from the victims of a Ponzi-like scheme, who can receive more than they paid. Setting it requires
+data from an exchange.
 
 \paragraph{The same person at two exchanges.}
-The signal $\rho$ (same person at another exchange) is what lets G3 find a large part of the fraudsters' accounts
-spread over several exchanges, and it is also its one weak point. An innocent who receives money of a fraud at two
-exchanges, such as a P2P seller, can reach G3: when one fraud in ten pays such a person 20\,\% of the fraud, the
-precision of G3 falls to 88.4\,\%, or 82.7\,\% for a seller who resells within hours
-(Section~\ref{sec:bl-eval-stress}). Without $\rho$, G3 stays at 98.8\,\% or more but finds 19.9 instead of
-27.7\,\% of the involved accounts. The case concerns at most 4.3\,\% of the real seeds that reach a deposit address.
-A middle way would be to require $\rho$ together with another signal; we have not tested it.
+The signal $\rho$ (same person at another exchange) lets G3 find many of the fraudsters' accounts spread over several
+exchanges, but it can also bring innocent people into G3. An innocent who receives money of a fraud at two exchanges,
+such as a P2P seller, can reach G3: when one fraud in ten pays such a person 20\,\% of the fraud, the precision of G3
+falls to 88.4\,\%, or 82.7\,\% for a seller who resells within hours (Section~\ref{sec:bl-eval-stress}). Without
+$\rho$, G3 stays at 98.8\,\% or more but finds 19.9 instead of 27.7\,\% of the involved accounts. The case concerns at
+most 4.3\,\% of the real seeds that reach a deposit address. A middle way would be to require $\rho$ together with
+another signal; we have not tested it.
 
 \paragraph{The second seed is counted within each exchange.}
 The pseudonyms change from one case to the next, so that innocent customers paid by several frauds do not build up a
@@ -54,26 +61,28 @@ exchange. A pseudonym shared across cases for the accounts already in G2 would r
 cost of the history we chose to avoid.
 
 \paragraph{Transfers inside an exchange.}
-A customer can also pay another customer of the same exchange by an internal transfer, without any transaction on
-the blockchain. Such payments are invisible in our real data, and in our worlds the money of a fraud reaches the
-exchanges only through the blockchain; internal transfers appear only between ordinary customers. We left the internal
-routes of the fraud aside on purpose: the chapter is about following the laundered money from a blacklisted address,
-and modelling them would have made the simulator much heavier. The payments between ordinary customers change little:
-in setting~11 of the final test, where 30\,\% of the deposits of customers come from other customers, the precision
-of G2 is 82.7\,\% against 84.7\,\% in setting~4, with the same share of accounts found. This does not measure the
-internal routes of the fraud itself. The method extends to them in a simple way. A victim who paid by internal
-transfer knows the identifier of the receiving account, so the authority can pass it to that exchange, which finds
-the account in its records; the addresses to which this account then withdraws the money become new seeds.
+A customer can also pay another customer of the same exchange by an internal transfer, without any transaction on the
+blockchain. Such payments are invisible in our real data. In our worlds, the money of a fraud reaches the first
+exchange accounts only through the blockchain; internal transfers appear only after them, when an account of the
+fraudster pays further people, half of the time by internal transfer (Section~\ref{sec:bl-sim-involved}), and between
+ordinary customers. We left the internal routes toward the first accounts aside on purpose: the chapter is about
+following the laundered money from a blacklisted address, and modeling them would have made the simulator much
+heavier. The payments between ordinary customers change little: in setting~11 of the final test, where 30\,\% of the
+deposits of customers come from other customers, the precision of G2 is 82.7\,\% against 84.7\,\% in setting~4, with
+the same share of accounts found. This does not measure the internal routes of the fraud itself. The method extends to
+them in a simple way. A victim who paid by internal transfer knows the identifier of the receiving account, so the
+authority can pass it to that exchange, which finds the account in its records; the addresses to which this account
+then withdraws the money become new seeds.
 
 \paragraph{Validity and future work.}
 All measures of precision come from simulated worlds. The real data check the timing and the observable part of the
 grades, but no public data set says which accounts belong to fraudsters, so they cannot measure the precision. The
 largest measured loss comes from the size of the frauds: with the sizes of our real phishing addresses, the precision
-of G2 falls to 80 to 87\,\% and it finds 12 to 20\,\% of the involved accounts, mostly because P2P buyers then
-receive a large share of a small fraud. They make 43 of the 77 false alerts of G2 in setting~4; an exchange could
-handle apart the accounts it already knows as P2P traders, which we have not tested. Some settings are set by hand,
-the common destination above all, and the share of accounts found depends on it (Section~\ref{sec:bl-eval-stress}).
-The plateau of Section~\ref{sec:bl-eval-protocol} suggests that the logic of the grades matters more than the exact
-thresholds, but the thresholds would still have to be recalibrated on the data of an exchange. Testing the grades on
-the labelled cases of one or more exchanges is therefore the main step left, and the same data would settle the open
-choices above: the condition on $v$, the use of $\rho$ in G3, and the second seed across exchanges.
+of G2 falls to 80 to 87\,\% and it finds 12 to 20\,\% of the involved accounts, mostly because P2P buyers then receive
+a large share of a small fraud. They make 43 of the 77 false alerts of G2 in setting~4; an exchange could handle apart
+the accounts it already knows as P2P traders, which we have not tested. Some settings are set by hand, the common
+destination above all, and the share of accounts found depends on it (Section~\ref{sec:bl-eval-stress}). The plateau
+of Section~\ref{sec:bl-eval-protocol} suggests that the logic of the grades matters more than the exact thresholds,
+but the thresholds would still have to be recalibrated on the data of an exchange. Testing the grades on the labeled
+cases of one or more exchanges is therefore the main step left, and the same data would settle the open choices above:
+the condition on $v$, the use of $\rho$ in G3, and the second seed across exchanges.

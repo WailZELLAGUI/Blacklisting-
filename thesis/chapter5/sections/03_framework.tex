@@ -92,7 +92,9 @@ candidate account: none, G1, G2 or G3.
 The method grades the first exchange accounts that receive the money of the seed. The collector wallet is treated
 as a wallet of the fraudster, not as a step. When the holder of an exchange account pays someone else, the person
 paid is one step further from the seed and is not graded; the people that a fraudster pays in this way are
-outside the scope of the method. When the seed is itself a deposit address of an exchange, the exchange knows the
+outside the scope of the method. We chose this scope because scammers, unlike hackers, send most of their funds to
+centralized exchanges, which Chainalysis suggests may reflect their ``relative lack of sophistication''~\cite{chainalysis2022ccr};
+the frauds that layer their money further are left to future work (Section~\ref{sec:bl-discussion}). When the seed is itself a deposit address of an exchange, the exchange knows the
 holder directly and no tracing is needed (Section~\ref{sec:bl-real}).
 
 The authority can only list a seed once a fraud has been reported, so the listing date comes after the first

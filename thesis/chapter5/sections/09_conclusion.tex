@@ -1,0 +1,35 @@
+% Section 9 -- Conclusion
+\section{Conclusion}
+\label{sec:bl-conclusion}
+
+This chapter started from a blacklisted address and asked whether centralized exchanges can identify, among the
+accounts that received its money, those of the fraudster and their accomplices, without revealing their customers to
+one another. The amount received, on which a threshold of EUR~10{,}000 relies, is not enough: it misses the mules that
+receive less and flags the innocent accounts that receive more.
+
+Inside its own accounts, an exchange sees more than the amount (SQ1): the share of the fraud that an account received,
+how much of its recent deposits came from the fraud, how fast the money left again, and whether the account paid the
+seed first, as a victim would. It can also see whether the account sends money to the same destination as another
+account paid by the seed, and whether a second seed paid it. Combined into three nested grades, these signals let G2
+find 44.3\,\% of the involved accounts with a precision of 94.0\,\% when each fraud stays at one exchange, against
+16.8\,\% and 72.7\,\% for the threshold. When a fraud spreads over several exchanges, each of them sees only its part.
+The protocol of Section~\ref{sec:bl-collab} lets them learn that the same person received money from the seed at
+another exchange, through pseudonyms computed with an OPRF by the authority that keeps the blacklist, without any
+exchange learning who the others' customers are (SQ2). With it, G2 finds 41.5\,\% of the involved accounts instead of
+26.1\,\%, with a precision of 95.3\,\% instead of 94.2\,\%, and G3 finds 31.9\,\% instead of 14.0\,\%.
+
+Since no labeled data exist, we evaluated the method on a simulator of the money phase whose settings are measured on
+real data, taken from published sources or set by hand, with thresholds frozen before a single final test (SQ3). Over
+the twelve settings of this test, G2 finds 1.9 to 4.6 times as many involved accounts as the threshold, with a better
+precision in each. The results depend most on the size of the frauds: with the sizes of real phishing addresses, the
+precision of G2 falls to 80 to 87\,\%, mostly because of P2P buyers, and it finds 12 to 20\,\% of the involved
+accounts. Innocent accounts that receive a large share of a fraud lower the precision, and an innocent paid at two
+exchanges, such as a P2P seller, is the one case that markedly lowers the precision of G3. The way mules move the
+money, above all whether they send it to a common destination, changes the share of accounts found. On real Ethereum
+data, the part of the grades that can be computed from the blockchain is consistent with the simulation, without
+confirming it.
+
+The method is a proof of concept. It covers the first exchange accounts that receive the money of a seed, assumes that
+the exchanges and the authority follow the protocol, and has only been tested on simulated worlds. Testing it on the
+labeled cases of real exchanges, and following the money beyond the first accounts, are the next steps
+(Section~\ref{sec:bl-discussion}).
