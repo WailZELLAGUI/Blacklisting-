@@ -1,0 +1,338 @@
+% Section 7 -- Evaluation
+\section{Evaluation}
+\label{sec:bl-eval}
+
+This section measures how well the grades find the accounts involved in a fraud without flagging innocent ones. We
+first describe how the thresholds were chosen and tested, and show that the results do not depend on finely tuned
+values (Section~\ref{sec:bl-eval-protocol}). We then grade the accounts of frauds that stay at a single exchange
+(Section~\ref{sec:bl-eval-one}), and of frauds spread over several exchanges, without and with the protocol
+(Section~\ref{sec:bl-eval-several}). Section~\ref{sec:bl-eval-stress} looks for the assumptions under which the
+results break, and Section~\ref{sec:bl-real} reports what we measured on real Ethereum data and how we used it. In
+every case, we compare the grades with our first threshold of EUR~10{,}000.
+
+\subsection{Protocol, measures and calibration}
+\label{sec:bl-eval-protocol}
+
+The thresholds of the grades were chosen on calibration worlds and tested once on other worlds, never used before.
+Reaching the present rule took several revisions of the rule and of the simulator, each tested on new worlds; the
+repository lists every block of worlds and what it was used for. The final test uses the twenty worlds 18000 to
+18019, with the rule frozen beforehand, in twelve settings. Setting~1 is the reference world of
+Section~\ref{sec:bl-sim}; settings 2 and 3 send 30 and 86\,\% of the money to the exchanges instead of half. Settings
+4 to 12 draw the size of each fraud from our real phishing addresses: setting~4 changes nothing else, settings 5 and 6
+again send 30 and 86\,\% of the money to the exchanges, setting~7 adds P2P sales of a tenth of each fraud, setting~8
+lets the amounts paid to innocent accounts grow with the fraud, settings 9 and 10 halve and double the everyday
+activity of the customers, setting~11 lets 30\,\% of their deposits come from other customers, and setting~12
+combines settings 5, 7 and 9. The settings are
+not drawn on the same frauds, so small differences between them can come from the draw.
+
+We grade the accounts 90 days after the listing date and use three measures. The \emph{precision} of a grade is the
+share of involved accounts among the accounts it flags; P2P buyers count as false alerts, and the paid helpers are
+left out. The \emph{share found} is the share of the involved accounts that the grade flags, out of all the involved
+accounts that receive a traced payment from the fraud during the year, so that an account paid after the date of
+grading counts as missed.
+The \emph{false alerts per fraud} give the workload of the analyst. Each value comes with an interval obtained by
+resampling the twenty worlds.
+
+The thresholds were calibrated separately for a single exchange and with the protocol, which is why
+$\kappa^\ast$ differs between the two (Section~\ref{sec:bl-co-grades}). Before the final test, we checked how much
+the results depend on the exact thresholds, with the protocol. Figure~\ref{fig:bl-plateau} shows every rule of the
+calibration grid: each point is one combination of $\sigma_2$, $\kappa^\ast$, $\pi^\ast$, the delay of $\pi$ and the
+choice between ``and'' and ``or'' in the last condition of G2. A point further right finds more involved accounts,
+and a point higher up flags fewer innocent ones, even in the hardest of the twelve settings.\footnote{In this
+  figure, as in the search that chose the thresholds, P2P buyers count as neither true nor false alerts; everywhere
+  else in this section they count as false alerts.} No rule reaches the top right corner: the more accounts a
+rule finds, the more innocent ones it flags.
+
+The rules marked in blue form a plateau. They give almost the same results as the chosen rule, within 2 points of
+accounts found and 1 point of precision, and none does clearly better. Yet their values differ widely: $\kappa^\ast$
+goes from 20 to 90\,\%, $\pi^\ast$ from 30 to 90\,\%, and $\sigma_2$ from 15 to 40\,\%, though 28 of them use 15 or
+20\,\%. What all 31 share is the logic of the rule: they accept either $\kappa \geq \kappa^\ast$ or
+$\pi \geq \pi^\ast$, and all use a short delay, 24 hours for 27 of them and one hour for the others.\footnote{The plateau counts the rules of the same form
+  as ours. Three combinations with ``and'' come as close, all with $\kappa^\ast = 5\,\%$, the lowest value of the
+  grid, a delay of one or two weeks, and only when a further route to G2, which changes nothing in our rule, is
+  weakened or removed.} The results therefore rest on how the signals combine rather than on finely tuned values. This does not
+show that our values would hold on the data of a real exchange, which our worlds only approximate; it suggests that
+an exchange could apply the same logic and recalibrate the thresholds on its own data without having to find exact
+values.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig_plateau.pdf}
+  \caption{The rules of the calibration grid, with the protocol, scored on the calibration worlds.}
+  \label{fig:bl-plateau}
+\end{figure}
+
+\subsection{A single exchange}
+\label{sec:bl-eval-one}
+
+We first ask whether the grades work when an exchange is on its own. To give it a fair chance, we use worlds in
+which every fraud keeps its money at a single exchange: only the patterns T1, T2, T4, T8 and T9, which never spread
+the money over several exchanges, with the generator and the frozen rule of the final test, on twenty new worlds.
+Each exchange applies the grades of Section~\ref{sec:bl-grading} to its own customers. Table~\ref{tab:bl-eval-one}
+gives the results for two fraud sizes: \emph{simulated fraud sizes}, drawn from the log-normal model of the reference
+world with a median of EUR~30{,}000, and \emph{real-world fraud sizes}, drawn from the amounts received by our real
+phishing addresses, with a median of EUR~1{,}874 (Section~\ref{sec:bl-sim-world}). In both cases the worlds are
+simulated; only the size of the frauds changes.
+
+\begin{table}[t]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.15}
+  \caption{A single exchange: frauds that stay at one exchange. Precision with its 95\,\% interval.}
+  \label{tab:bl-eval-one}
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    & \multicolumn{3}{c}{Simulated fraud sizes (median EUR~30{,}000)} & \multicolumn{3}{c}{Real-world fraud sizes (median EUR~1{,}874)} \\
+    \cmidrule(lr){2-4}\cmidrule(l){5-7}
+    Rule & Precision & Found & False alerts & Precision & Found & False alerts \\
+         & (\%) & (\%) & per fraud & (\%) & (\%) & per fraud \\
+    \midrule
+    EUR~10{,}000 & 72.7 (66.0--79.8) & 16.8 & 0.13 & 68.1 (58.8--76.7) & 8.6 & 0.08 \\
+    G1 & 31.5 (29.2--33.9) & 88.8 & 3.94 & 27.9 (25.6--30.2) & 43.4 & 2.09 \\
+    G2 & 94.0 (92.1--95.9) & 44.3 & 0.06 & 80.3 (76.6--84.1) & 21.1 & 0.10 \\
+    G3 & 100 & 29.6 & 0 & 100 & 11.8 & 0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+With simulated fraud sizes, G2 finds 44.3\,\% of the involved accounts with a precision of 94.0\,\%, while the
+threshold of EUR~10{,}000 finds 16.8\,\% with a precision of 72.7\,\%: G2 finds more than twice as many accounts and
+makes fewer mistakes. With real-world fraud sizes, every rule finds fewer accounts, since a small fraud gives each account a
+small amount, but G2 still finds more than twice as many as the threshold, 21.1 against 8.6\,\%, with a precision of
+80.3\,\%; most of its false alerts are then P2P buyers, whose amounts do not shrink with the fraud.\footnote{Of the
+  77 false alerts of G2 with real-world fraud sizes, 47 are P2P buyers. Counting them as neither true nor false
+  alerts, since an analyst would check them anyway (Section~\ref{sec:bl-gr-grades}), the precision of G2 is
+  91.3\,\%.} G1 does what a
+watch list should, holding 88.8\,\% of the involved accounts together with many innocent ones. G3 flags no innocent account at all and still finds 29.6\,\% of the involved accounts, mostly through
+the common destination and, for the others, through a second seed.
+
+The threshold and G2 do not make the same mistakes. Most false alerts of the threshold are victims who received a
+large refund or Ponzi-like returns, and customers to whom the fraudster sent a large amount. The condition on $v$,
+which keeps out of G2 the accounts that paid the seed before receiving its money, removes most of the victims (62 of the false alerts of the threshold, 10 of those of G2), but the customers framed by
+the fraudster mostly remain (36 and 26). The false alerts left in G2 are thus mainly these framed customers, then
+victims who paid the seed from outside the exchange, as Section~\ref{sec:bl-gr-grades} anticipated.
+
+
+\subsection{Several exchanges, without and with the protocol}
+\label{sec:bl-eval-several}
+
+We now turn to the reference world of the final test, in which three of the eight patterns spread the money of a
+fraud over several exchanges. The grades without the protocol then find fewer accounts than in
+Section~\ref{sec:bl-eval-one}, 26.1\,\% instead of 44.3\,\%, partly because each exchange sees only its part of
+these frauds, and partly because one of the added patterns, T7, escapes the grades even with the protocol.
+Figure~\ref{fig:bl-eval-several} compares the grades of each exchange alone with the grades computed with the protocol
+of Section~\ref{sec:bl-collab}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig_protocol_gain.pdf}
+  \caption{The grades without and with the protocol, in the reference world (setting~1). Black lines: 95\,\% intervals.}
+  \label{fig:bl-eval-several}
+\end{figure}
+
+The protocol raises the share of involved accounts that G2 finds from 26.1 to 41.5\,\%, and the share that G3 finds
+from 14.0 to 31.9\,\%, while the precision of both grades stays the same or improves. G2 with the protocol finds three
+times as many involved accounts as the threshold of EUR~10{,}000, with a precision of 95.3\,\% against 81.0\,\%, and
+G3 makes two mistakes in the 800 frauds. The gain comes from the frauds spread over several exchanges. In the twenty worlds of
+Section~\ref{sec:bl-eval-one}, run this time with all eight patterns, G2 finds 14.4\,\% of the fraudster's own
+accounts at several exchanges (T3) without the protocol and 70.9\,\% with it, and 31.4 against 49.0\,\% of the mules
+spread over several exchanges (T5), while nothing changes for the mules of a single exchange (T4, 42.5 and
+43.1\,\%) or for the professional launderers (T8, 87.5\,\% in both cases). The fraudster's single accounts (T1 and
+T2) gain a few points, because $\kappa^\ast$ is lower with the protocol.
+
+The accounts that G2 flags are not a random part of the fraud: they received 75.3\,\% of the traced money that
+reached involved accounts, although they are only 41.5\,\% of these accounts.\footnote{The money covered counts the
+  amount received by each pair of seed and account over the whole year, so that an account paid by two seeds counts
+  once for each; like the share found, it compares the accounts flagged at the date of grading with all the involved
+  accounts of the year.} The accounts that G2 misses are on average much smaller: together, they received a quarter of the money.
+
+Figure~\ref{fig:bl-eval-roles} shows which involved accounts are found. G2 finds 83.7\,\% of the accounts of
+professional launderers and 56.8\,\% of the fraudsters' own accounts, but only 31.4\,\% of the mules. Two patterns
+explain most of the accounts it misses. The mules of T7 hold busy accounts and wait about two days, so they pass
+neither the condition on $\kappa$, the share of the money of the seed among what the account received, nor the
+condition on $\pi$, the share passed on within 24 hours; G2 finds 4.8\,\% of them. The fraudsters of T9 receive small
+monthly payments on an active account, and G2 finds none of them. Without these two patterns, G2 finds 64.0\,\% of
+the fraudsters' own accounts and 43.4\,\% of the mules.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figures/fig_roles.pdf}
+  \caption{Involved accounts found by role, G2 with the protocol against the threshold (setting~1).}
+  \label{fig:bl-eval-roles}
+\end{figure}
+
+The false alerts of G2 with the protocol are few, 0.06 per fraud: 51 in the 800 frauds. The largest group are customers to
+whom the fraudster sent a large amount (24), then victims who paid the seed from outside the exchange (13) and P2P buyers
+(12); one landlord and one shop make up the rest.
+
+The grades also find accounts early. One day after the listing date, G2 already finds 16.3\,\% of the involved
+accounts, then 22.8\,\% after seven days, 34.9\,\% after thirty days and 41.5\,\% after ninety, with a precision
+between 95.1 and 95.3\,\% at each of these dates. The share grows because the money of a fraud keeps reaching new
+accounts after the listing date (Section~\ref{sec:bl-fw-io}).
+
+Figure~\ref{fig:bl-eval-settings} shows the results in the twelve settings of the final test. G2 finds between 1.9 and
+4.6 times as many involved accounts as the threshold, with a better precision in every setting, and G3 keeps a
+precision of at least 98.2\,\%. The size of the frauds matters most. With simulated fraud sizes, G2 has a precision
+of 94 to 96\,\% and finds a third to a half of the involved accounts; with real-world fraud sizes, its precision falls
+to 80 to 87\,\% and it finds 12 to 20\,\% of the accounts, because small frauds pay each account a small amount and
+the P2P buyers make up a larger share of them, as in Section~\ref{sec:bl-eval-one}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig_settings.pdf}
+  \caption{G2 with the protocol and the threshold in the twelve settings of the final test.}
+  \label{fig:bl-eval-settings}
+\end{figure}
+
+\subsection{Breaking points}
+\label{sec:bl-eval-stress}
+
+The final test varies twelve settings, several at a time (Section~\ref{sec:bl-eval-protocol}). Here we vary, one at a
+time, the settings set by hand that the final test does not vary, we return to the size of the frauds and to the P2P
+sales, and we add innocent accounts that the simulator does not generate on its own. The rules are those of the final test, applied at $\tau + 90$ days; nothing
+is recalibrated. Each comparison uses its own set of new worlds, 10 or 20, in which the frauds are the same for every
+value of the setting (Section~\ref{sec:bl-sim}). Only the comparison of fraud sizes is taken from the final test,
+whose settings are not drawn on the same frauds (Section~\ref{sec:bl-eval-protocol}). The reference values therefore
+differ from one row to the next: at the reference, G2 finds between 37.2 and 41.5\,\% of the involved accounts. Figure~\ref{fig:bl-eval-stress} shows G2 with the protocol at the first and
+the last value of each setting.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig_stress.pdf}
+  \caption{G2 with the protocol when one setting moves from a first to a second value, the others at their
+    reference value. Each row compares its values on the same worlds; the rows come from different sets of worlds.}
+  \label{fig:bl-eval-stress}
+\end{figure}
+
+Three assumptions act on the precision, and all three concern innocent accounts. The first is how many refunded
+victims paid the seed from their account at the exchange, which is what the signal $v$ can see ($v = 1$ when the
+account paid the seed before receiving money from it). When 30\,\% of the victims do so instead of 70\,\%, the number
+of victims in G2 goes from 15 to 34 and the precision falls from 94.5 to 92.9\,\%; when all of them do, no victim
+reaches G2 and the precision is 96.0\,\%. The second is an innocent account that receives a large share of a fraud,
+as a seller of goods paid by the fraudster could. We add such an account to some of the frauds, with a share of
+20\,\%, which reaches $\sigma_2$. The precision falls from 95.4\,\% to 93.2, 90.5, 82.6 and 76.6\,\% when 5, 10, 30
+and 50\,\% of the frauds pay such an account, and to 63.8\,\% when every fraud does. This case is not only
+theoretical. In our real data, 40.3\,\% of the seeds that reach a deposit address send at least 20\,\% of their
+money to a single deposit address (Section~\ref{sec:bl-real}). We cannot tell whether this address belongs to the
+fraudster or to an innocent, so the figure bounds how often the case occurs but does not measure it. The
+third is a P2P buyer who receives a large part of a fraud. With real-world fraud sizes, when a single buyer receives
+20\,\% of the fraud in one fraud out of ten, the precision is 87.0\,\%; it is 84.3\,\% in one fraud out of four and
+81.5\,\% in half of the frauds. In all three cases the share of involved accounts found hardly moves.
+
+The way the fraud moves its money acts on the accounts found instead, above all through the common destination. When no mule sends the money to a common address, G2 finds 22.7\,\% of the involved
+accounts; when every mule does, it finds 53.5\,\%. In the
+reference world, where half of the mules do, 361 of the 917 involved accounts found by G2 would not be found without
+the signal $c$ (common destination). This behavior is set by hand and cannot be measured on the blockchain
+(Section~\ref{sec:bl-gr-link}), so the share of accounts found depends on an assumption we cannot check. The number of
+payments or mules per fraud comes next: with 2, G2 finds 53.5\,\% of the involved accounts, and with 10, 35.6\,\%,
+since each of them then receives a smaller part of the fraud. When every account of the fraudster is an old account
+with everyday income, which lowers $\kappa$ (the part of the deposits around the payment that comes from the fraud),
+G2 finds 34.5\,\% of the accounts instead of 40.5\,\% when none is. The precision moves less. It rises steadily with the
+common destination, from 92.7 to 96.8\,\%, and changes by about one point for the old accounts. With 2, 3, 5 and 10
+mules it is 92.4, 93.8, 92.3 and 96.4\,\%, with no trend: on these 10 worlds, the gap comes mostly from the draw.
+
+The size of the frauds acts on both. With the real-world fraud sizes of the final test, the precision of G2 falls
+from 95.3 to 84.7\,\% and the accounts found from 41.5 to 15.8\,\%. The P2P buyers explain most of the loss of precision: they
+make 43 of the 77 false alerts of G2 with real-world fraud sizes, against 12 of 51 with simulated fraud sizes, since
+each of them receives a larger share of a small fraud, as in Section~\ref{sec:bl-eval-one}.
+
+The other settings change almost nothing. Whether the payments of a fraud are spread over one hour or seven days, and
+whether they are equal or not, G2 finds between 39.0 and 41.4\,\% of the involved accounts with a precision between
+94.5 and 94.8\,\%. The two identity keys of the protocol change the share of accounts found by less than one point:
+two accounts of the same person are matched when either key matches, so that one key fails without consequence as
+long as the other holds. When the authority knows only a quarter of the amount stolen, so that $\hat F(s) = F(s)/4$,
+the share $\sigma$ of some accounts rises a little; the precision falls from 95.0 to 94.3\,\% and the accounts found
+rise from 39.6 to 40.0\,\%.
+
+G3 keeps a precision of at least 98.5\,\% in all the cases of this section where we measured it, except one. When the same innocent
+person receives money of a fraud at two exchanges, the protocol gives $\rho = 1$ (same person at another exchange),
+and the account can reach G3. When one fraud in ten pays such a person 20\,\% of the fraud, split between the two
+exchanges, the precision of G3 falls from 99.7 to 88.4\,\%, and to 82.7\,\% if this person resells every deposit within
+hours, as a P2P seller does. With real-world fraud sizes, when a P2P buyer is present at two exchanges in one fraud out
+of ten, the precision of G3 is 94.7\,\%. Without $\rho$, G3 keeps a precision of 98.8\,\% or more when such a person is added, but finds 19.9\,\% of the involved
+accounts in the reference world instead of 27.7\,\%. In our real data, 18 of the 422 seeds that reach a deposit
+address, 4.3\,\%, send at least 10\,\% of their money to each of two deposit addresses at different exchanges
+(Section~\ref{sec:bl-real}). We keep $\rho$ in G3 and return to this case in Section~\ref{sec:bl-discussion}.
+
+\subsection{Checks on real data}
+\label{sec:bl-real}
+
+No public data set says which exchange accounts belong to a fraudster, so the real data cannot measure the precision
+of the grades. They serve two other purposes: they give the measured settings of the simulator
+(Section~\ref{sec:bl-sim}), and they show what part of the method can be observed from outside the exchanges.
+
+We use the Ethereum data set of Google Cloud Blockchain Analytics~\cite{google_blockchain_analytics}, queried through
+BigQuery, from July 2022 to February 2023.
+Our seeds are the addresses of the ScamSniffer list~\cite{scamsniffer} and the phishing labels of Etherscan, as
+collected by Forta~\cite{forta_labelled}.
+We remove 18 token contracts that had entered the daily files of the list by mistake, and set aside 217 addresses of
+hacks of decentralized protocols, which are not frauds against customers. Of the remaining phishing addresses, 1{,}448
+sent money in the period: 32{,}270 transfers of ETH, WETH, USDT, USDC and DAI, worth EUR~87.2 million at the daily
+price of ETH given by Coin Metrics~\cite{coinmetrics_data} and the daily euro rate of the US Federal
+Reserve~\cite{exchange_rates_data}, with the three stablecoins valued at one dollar.
+The median phishing address sent EUR~1{,}874, which gives the real-world fraud sizes of
+Sections~\ref{sec:bl-eval-one} to~\ref{sec:bl-eval-stress}.
+
+From outside, the blockchain shows where the money goes but not to whom. At the first step, 75.7\,\% of the money
+goes to unlabelled addresses, 13.0\,\% to the mixer Tornado Cash, 7.6\,\% to decentralized exchanges, 2.0\,\% to
+other blacklisted addresses, 0.7\,\% to bridges, and only 0.7\,\% directly to a wallet of an exchange. The money therefore reaches the
+exchanges after the seed, through the deposit addresses of their customers. We recognize a deposit address by the
+pattern of Section~\ref{sec:bl-rel-tracing}: at least half of what it sends goes to the wallets of one exchange, as
+labelled by Etherscan in June 2023~\cite{etherscan_labels}.
+Following the money over two steps, through the addresses that pass it on, we find 1{,}011 deposit addresses, which
+receive EUR~8.2 million, 9.4\,\% of the money sent. Half of them, 512, are at Binance. 422 of the 1{,}448 seeds
+send at least EUR~100 to one of them. Among these 422 seeds, 170 (40.3\,\%) send at least 20\,\% of their money to a single deposit
+address, and 18 (4.3\,\%) send at least 10\,\% of it to each of two deposit addresses at different exchanges, the
+two cases of Section~\ref{sec:bl-eval-stress}.
+
+The dates of the ScamSniffer list give the timing of the simulator. For the 551 seeds of the list whose first payment
+falls in the period, the listing comes a median of 6.1 days after the first payment received, and 66\,\% of the
+money they send leaves after the listing. Of the pairs of seed and deposit address, 34.8\,\% have received money by
+the listing date, 47.9\,\% seven days later and 73.7\,\% thirty days later, which is why we grade at $\tau + 90$
+days. In the simulated worlds, 34.6, 52.5 and 78.7\,\% of the pairs of seed and involved account have received money
+at these dates, close to the real values (Figure~\ref{fig:bl-timing}a).
+
+The addresses frozen by Tether~\cite{tether_freeze} are listed later: over 261 of them, the freeze
+comes a median of 26.2 days after the first payment, when 84.4\,\% of the money has already left. The variant of the
+simulator draws among the 176 of them that had sent money before the freeze, with a median delay of 19.7 days; the
+others kept their money, so there is no pay-out to copy. Since we do not trace the money of these addresses to
+deposit addresses, the order of the pay-outs within the period in which each one sent money is taken from a seed of
+ScamSniffer. The simulated seeds send 70.8\,\% of their money before a freeze drawn in this way, against 84.4\,\% for
+the real addresses, and 30.4\,\% before a listing of ScamSniffer, against 33.8\,\% (Figure~\ref{fig:bl-timing}b).
+The real share for Tether is measured on what the addresses received rather than on what they sent, so the two values
+are not exactly the same quantity. With these listing dates, most accounts have already been paid at the listing
+date: G2 with the protocol then finds 40.3\,\% of the involved accounts one day after the listing, against 16.3\,\% with the dates of
+ScamSniffer, and 47.0\,\% after 90 days, with a precision of 94.7\,\%.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig_timing.pdf}
+  \caption{Timing of the simulated worlds against the real data: (a)~pairs already paid, (b)~money sent before the
+    listing or the freeze.}
+  \label{fig:bl-timing}
+\end{figure}
+
+On the blockchain, an outside observer can compute part of the grades: the amount $X$, the share $\sigma$, the
+concentration $\kappa$ and the second seed $m$. The fast pass-through $\pi$, the victim signal $v$, the common
+destination $c$ and the same person at another exchange happen inside the books of the exchange. With the visible
+signals only, 428 of the 1{,}011 deposit addresses reach G1, 98 reach G2 and 14 reach G3, through a second seed; the
+threshold of EUR~10{,}000 flags 83, of which 41 are also in G2 or G3. Since we do not know which addresses belong to
+fraudsters, we use a proxy: whether an address is paid again by a blacklisted address in the 90 days after the date
+at which we grade it. We grade at four dates, from September to December 2022. Figure~\ref{fig:bl-real} shows the
+result. The rate rises with the grade, from 11.8\,\% below G1 to 14.9\,\% in G1, 16.1\,\% in G2 and 36.4\,\% in G3,
+against 15.1\,\% for the threshold of EUR~10{,}000; but G3 holds 8 addresses and the intervals overlap. The real data are therefore consistent with the simulation; they do not confirm
+it.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig_real.pdf}
+  \caption{Deposit addresses paid again by a blacklisted address within 90 days, by grade computed on the blockchain,
+    with 95\,\% intervals.}
+  \label{fig:bl-real}
+\end{figure}
+
+These data have limits of their own. The labels of the exchange wallets come from a 2023 snapshot, so deposit
+addresses of exchanges missing from it are not found. We follow the money over two steps only, and lose it in the
+mixer and in decentralized exchanges. Transfers made by contracts inside a transaction are not in the data set. One
+deposit address stands for one customer, whereas a customer can hold several. And payments between accounts of the
+same exchange, without a transaction on the blockchain, cannot be seen at all.
