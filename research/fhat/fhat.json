@@ -1,0 +1,634 @@
+{
+ "plan": "preregistration_fhat.md",
+ "worlds": "47000-47019",
+ "streams": "paired",
+ "offset_days": 90,
+ "n_pos": {
+  "reference": 2428,
+  "F_known=0.5": 2428,
+  "F_known=0.25": 2428
+ },
+ "n_frauds": {
+  "reference": 800,
+  "F_known=0.5": 800,
+  "F_known=0.25": 800
+ },
+ "budget_check": "passed",
+ "results": {
+  "reference": {
+   "10k": {
+    "tp": 319,
+    "fp": 83,
+    "precision": 0.7935,
+    "precision_ci_lo5_hi": [
+     0.7448,
+     0.7522,
+     0.8463
+    ],
+    "precision_complementary": 0.7935,
+    "precision_complementary_ci_lo5_hi": [
+     0.7448,
+     0.7522,
+     0.8463
+    ],
+    "found": 0.1314,
+    "money_covered": 0.6956,
+    "false_alerts_per_fraud": 0.1038,
+    "p2p_flagged_per_fraud": 0.0,
+    "false_alerts_by_role": {
+     "SERVICE": 2,
+     "P2P": 0,
+     "VICTIM": 58,
+     "DUST": 0,
+     "FRAMED": 23,
+     "BAIT": 0,
+     "LANDLORD": 0
+    }
+   },
+   "V1 G1": {
+    "tp": 2059,
+    "fp": 3109,
+    "precision": 0.3984,
+    "precision_ci_lo5_hi": [
+     0.382,
+     0.3846,
+     0.4148
+    ],
+    "precision_complementary": 0.6123,
+    "precision_complementary_ci_lo5_hi": [
+     0.5952,
+     0.5982,
+     0.6278
+    ],
+    "found": 0.848,
+    "money_covered": 0.998,
+    "false_alerts_per_fraud": 3.8862,
+    "p2p_flagged_per_fraud": 2.2563,
+    "false_alerts_by_role": {
+     "SERVICE": 269,
+     "P2P": 1805,
+     "VICTIM": 584,
+     "DUST": 0,
+     "FRAMED": 179,
+     "BAIT": 130,
+     "LANDLORD": 142
+    }
+   },
+   "V1 G2+": {
+    "tp": 616,
+    "fp": 39,
+    "precision": 0.9405,
+    "precision_ci_lo5_hi": [
+     0.928,
+     0.9302,
+     0.953
+    ],
+    "precision_complementary": 0.9595,
+    "precision_complementary_ci_lo5_hi": [
+     0.946,
+     0.9485,
+     0.9738
+    ],
+    "found": 0.2537,
+    "money_covered": 0.7022,
+    "false_alerts_per_fraud": 0.0488,
+    "p2p_flagged_per_fraud": 0.0163,
+    "false_alerts_by_role": {
+     "SERVICE": 2,
+     "P2P": 13,
+     "VICTIM": 11,
+     "DUST": 0,
+     "FRAMED": 13,
+     "BAIT": 0,
+     "LANDLORD": 0
+    }
+   },
+   "V1 G3": {
+    "tp": 347,
+    "fp": 1,
+    "precision": 0.9971,
+    "precision_ci_lo5_hi": [
+     0.9914,
+     0.992,
+     1.0
+    ],
+    "precision_complementary": 1.0,
+    "precision_complementary_ci_lo5_hi": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "found": 0.1429,
+    "money_covered": 0.1872,
+    "false_alerts_per_fraud": 0.0012,
+    "p2p_flagged_per_fraud": 0.0013,
+    "false_alerts_by_role": {
+     "SERVICE": 0,
+     "P2P": 1,
+     "VICTIM": 0,
+     "DUST": 0,
+     "FRAMED": 0,
+     "BAIT": 0,
+     "LANDLORD": 0
+    }
+   },
+   "V3 G1": {
+    "tp": 2060,
+    "fp": 3113,
+    "precision": 0.3982,
+    "precision_ci_lo5_hi": [
+     0.3819,
+     0.3845,
+     0.4145
+    ],
+    "precision_complementary": 0.6118,
+    "precision_complementary_ci_lo5_hi": [
+     0.5949,
+     0.5979,
+     0.6271
+    ],
+    "found": 0.8484,
+    "money_covered": 0.998,
+    "false_alerts_per_fraud": 3.8912,
+    "p2p_flagged_per_fraud": 2.2575,
+    "false_alerts_by_role": {
+     "SERVICE": 269,
+     "P2P": 1806,
+     "VICTIM": 585,
+     "DUST": 0,
+     "FRAMED": 179,
+     "BAIT": 132,
+     "LANDLORD": 142
+    }
+   },
+   "V3 G2+": {
+    "tp": 962,
+    "fp": 51,
+    "precision": 0.9497,
+    "precision_ci_lo5_hi": [
+     0.9389,
+     0.9406,
+     0.96
+    ],
+    "precision_complementary": 0.9678,
+    "precision_complementary_ci_lo5_hi": [
+     0.9574,
+     0.9591,
+     0.9787
+    ],
+    "found": 0.3962,
+    "money_covered": 0.8179,
+    "false_alerts_per_fraud": 0.0638,
+    "p2p_flagged_per_fraud": 0.0238,
+    "false_alerts_by_role": {
+     "SERVICE": 2,
+     "P2P": 19,
+     "VICTIM": 14,
+     "DUST": 0,
+     "FRAMED": 16,
+     "BAIT": 0,
+     "LANDLORD": 0
+    }
+   },
+   "V3 G3": {
+    "tp": 730,
+    "fp": 7,
+    "precision": 0.9905,
+    "precision_ci_lo5_hi": [
+     0.9775,
+     0.9802,
+     0.9987
+    ],
+    "precision_complementary": 0.9986,
+    "precision_complementary_ci_lo5_hi": [
+     0.9957,
+     0.9959,
+     1.0
+    ],
+    "found": 0.3007,
+    "money_covered": 0.3369,
+    "false_alerts_per_fraud": 0.0088,
+    "p2p_flagged_per_fraud": 0.0075,
+    "false_alerts_by_role": {
+     "SERVICE": 0,
+     "P2P": 6,
+     "VICTIM": 0,
+     "DUST": 0,
+     "FRAMED": 1,
+     "BAIT": 0,
+     "LANDLORD": 0
+    }
+   }
+  },
+  "F_known=0.5": {
+   "10k": {
+    "tp": 319,
+    "fp": 83,
+    "precision": 0.7935,
+    "precision_ci_lo5_hi": [
+     0.7448,
+     0.7522,
+     0.8463
+    ],
+    "precision_complementary": 0.7935,
+    "precision_complementary_ci_lo5_hi": [
+     0.7448,
+     0.7522,
+     0.8463
+    ],
+    "found": 0.1314,
+    "money_covered": 0.6956,
+    "false_alerts_per_fraud": 0.1038,
+    "p2p_flagged_per_fraud": 0.0,
+    "false_alerts_by_role": {
+     "SERVICE": 2,
+     "P2P": 0,
+     "VICTIM": 58,
+     "DUST": 0,
+     "FRAMED": 23,
+     "BAIT": 0,
+     "LANDLORD": 0
+    }
+   },
+   "V1 G1": {
+    "tp": 2065,
+    "fp": 3190,
+    "precision": 0.393,
+    "precision_ci_lo5_hi": [
+     0.3772,
+     0.3794,
+     0.4089
+    ],
+    "precision_complementary": 0.6057,
+    "precision_complementary_ci_lo5_hi": [
+     0.5887,
+     0.592,
+     0.6211
+    ],
+    "found": 0.8505,
+    "money_covered": 0.9984,
+    "false_alerts_per_fraud": 3.9875,
+    "p2p_flagged_per_fraud": 2.3075,
+    "false_alerts_by_role": {
+     "SERVICE": 290,
+     "P2P": 1846,
+     "VICTIM": 592,
+     "DUST": 0,
+     "FRAMED": 179,
+     "BAIT": 140,
+     "LANDLORD": 143
+    }
+   },
+   "V1 G2+": {
+    "tp": 624,
+    "fp": 46,
+    "precision": 0.9313,
+    "precision_ci_lo5_hi": [
+     0.9213,
+     0.923,
+     0.9414
+    ],
+    "precision_complementary": 0.9556,
+    "precision_complementary_ci_lo5_hi": [
+     0.9437,
+     0.9455,
+     0.9682
+    ],
+    "found": 0.257,
+    "money_covered": 0.7053,
+    "false_alerts_per_fraud": 0.0575,
+    "p2p_flagged_per_fraud": 0.0213,
+    "false_alerts_by_role": {
+     "SERVICE": 2,
+     "P2P": 17,
+     "VICTIM": 11,
+     "DUST": 0,
+     "FRAMED": 14,
+     "BAIT": 1,
+     "LANDLORD": 1
+    }
+   },
+   "V1 G3": {
+    "tp": 349,
+    "fp": 1,
+    "precision": 0.9971,
+    "precision_ci_lo5_hi": [
+     0.9914,
+     0.992,
+     1.0
+    ],
+    "precision_complementary": 1.0,
+    "precision_complementary_ci_lo5_hi": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "found": 0.1437,
+    "money_covered": 0.1933,
+    "false_alerts_per_fraud": 0.0012,
+    "p2p_flagged_per_fraud": 0.0013,
+    "false_alerts_by_role": {
+     "SERVICE": 0,
+     "P2P": 1,
+     "VICTIM": 0,
+     "DUST": 0,
+     "FRAMED": 0,
+     "BAIT": 0,
+     "LANDLORD": 0
+    }
+   },
+   "V3 G1": {
+    "tp": 2066,
+    "fp": 3193,
+    "precision": 0.3929,
+    "precision_ci_lo5_hi": [
+     0.377,
+     0.3794,
+     0.4089
+    ],
+    "precision_complementary": 0.6055,
+    "precision_complementary_ci_lo5_hi": [
+     0.5887,
+     0.5918,
+     0.6209
+    ],
+    "found": 0.8509,
+    "money_covered": 0.9984,
+    "false_alerts_per_fraud": 3.9912,
+    "p2p_flagged_per_fraud": 2.3087,
+    "false_alerts_by_role": {
+     "SERVICE": 290,
+     "P2P": 1847,
+     "VICTIM": 593,
+     "DUST": 0,
+     "FRAMED": 179,
+     "BAIT": 141,
+     "LANDLORD": 143
+    }
+   },
+   "V3 G2+": {
+    "tp": 971,
+    "fp": 58,
+    "precision": 0.9436,
+    "precision_ci_lo5_hi": [
+     0.9347,
+     0.9361,
+     0.9521
+    ],
+    "precision_complementary": 0.9652,
+    "precision_complementary_ci_lo5_hi": [
+     0.9555,
+     0.9569,
+     0.9757
+    ],
+    "found": 0.3999,
+    "money_covered": 0.8192,
+    "false_alerts_per_fraud": 0.0725,
+    "p2p_flagged_per_fraud": 0.0288,
+    "false_alerts_by_role": {
+     "SERVICE": 2,
+     "P2P": 23,
+     "VICTIM": 14,
+     "DUST": 0,
+     "FRAMED": 17,
+     "BAIT": 1,
+     "LANDLORD": 1
+    }
+   },
+   "V3 G3": {
+    "tp": 736,
+    "fp": 7,
+    "precision": 0.9906,
+    "precision_ci_lo5_hi": [
+     0.9778,
+     0.9804,
+     0.9987
+    ],
+    "precision_complementary": 0.9986,
+    "precision_complementary_ci_lo5_hi": [
+     0.9958,
+     0.9959,
+     1.0
+    ],
+    "found": 0.3031,
+    "money_covered": 0.3432,
+    "false_alerts_per_fraud": 0.0088,
+    "p2p_flagged_per_fraud": 0.0075,
+    "false_alerts_by_role": {
+     "SERVICE": 0,
+     "P2P": 6,
+     "VICTIM": 0,
+     "DUST": 0,
+     "FRAMED": 1,
+     "BAIT": 0,
+     "LANDLORD": 0
+    }
+   }
+  },
+  "F_known=0.25": {
+   "10k": {
+    "tp": 319,
+    "fp": 83,
+    "precision": 0.7935,
+    "precision_ci_lo5_hi": [
+     0.7448,
+     0.7522,
+     0.8463
+    ],
+    "precision_complementary": 0.7935,
+    "precision_complementary_ci_lo5_hi": [
+     0.7448,
+     0.7522,
+     0.8463
+    ],
+    "found": 0.1314,
+    "money_covered": 0.6956,
+    "false_alerts_per_fraud": 0.1038,
+    "p2p_flagged_per_fraud": 0.0,
+    "false_alerts_by_role": {
+     "SERVICE": 2,
+     "P2P": 0,
+     "VICTIM": 58,
+     "DUST": 0,
+     "FRAMED": 23,
+     "BAIT": 0,
+     "LANDLORD": 0
+    }
+   },
+   "V1 G1": {
+    "tp": 2065,
+    "fp": 3195,
+    "precision": 0.3926,
+    "precision_ci_lo5_hi": [
+     0.3766,
+     0.3791,
+     0.4087
+    ],
+    "precision_complementary": 0.605,
+    "precision_complementary_ci_lo5_hi": [
+     0.5881,
+     0.5913,
+     0.6206
+    ],
+    "found": 0.8505,
+    "money_covered": 0.9984,
+    "false_alerts_per_fraud": 3.9938,
+    "p2p_flagged_per_fraud": 2.3087,
+    "false_alerts_by_role": {
+     "SERVICE": 291,
+     "P2P": 1847,
+     "VICTIM": 595,
+     "DUST": 0,
+     "FRAMED": 179,
+     "BAIT": 140,
+     "LANDLORD": 143
+    }
+   },
+   "V1 G2+": {
+    "tp": 624,
+    "fp": 47,
+    "precision": 0.93,
+    "precision_ci_lo5_hi": [
+     0.9208,
+     0.9223,
+     0.9392
+    ],
+    "precision_complementary": 0.9541,
+    "precision_complementary_ci_lo5_hi": [
+     0.943,
+     0.9447,
+     0.9659
+    ],
+    "found": 0.257,
+    "money_covered": 0.7053,
+    "false_alerts_per_fraud": 0.0588,
+    "p2p_flagged_per_fraud": 0.0213,
+    "false_alerts_by_role": {
+     "SERVICE": 2,
+     "P2P": 17,
+     "VICTIM": 12,
+     "DUST": 0,
+     "FRAMED": 14,
+     "BAIT": 1,
+     "LANDLORD": 1
+    }
+   },
+   "V1 G3": {
+    "tp": 349,
+    "fp": 1,
+    "precision": 0.9971,
+    "precision_ci_lo5_hi": [
+     0.9914,
+     0.992,
+     1.0
+    ],
+    "precision_complementary": 1.0,
+    "precision_complementary_ci_lo5_hi": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "found": 0.1437,
+    "money_covered": 0.1933,
+    "false_alerts_per_fraud": 0.0012,
+    "p2p_flagged_per_fraud": 0.0013,
+    "false_alerts_by_role": {
+     "SERVICE": 0,
+     "P2P": 1,
+     "VICTIM": 0,
+     "DUST": 0,
+     "FRAMED": 0,
+     "BAIT": 0,
+     "LANDLORD": 0
+    }
+   },
+   "V3 G1": {
+    "tp": 2066,
+    "fp": 3197,
+    "precision": 0.3926,
+    "precision_ci_lo5_hi": [
+     0.3767,
+     0.3791,
+     0.4087
+    ],
+    "precision_complementary": 0.605,
+    "precision_complementary_ci_lo5_hi": [
+     0.5881,
+     0.5913,
+     0.6203
+    ],
+    "found": 0.8509,
+    "money_covered": 0.9984,
+    "false_alerts_per_fraud": 3.9962,
+    "p2p_flagged_per_fraud": 2.31,
+    "false_alerts_by_role": {
+     "SERVICE": 291,
+     "P2P": 1848,
+     "VICTIM": 595,
+     "DUST": 0,
+     "FRAMED": 179,
+     "BAIT": 141,
+     "LANDLORD": 143
+    }
+   },
+   "V3 G2+": {
+    "tp": 972,
+    "fp": 59,
+    "precision": 0.9428,
+    "precision_ci_lo5_hi": [
+     0.9342,
+     0.9355,
+     0.9507
+    ],
+    "precision_complementary": 0.9643,
+    "precision_complementary_ci_lo5_hi": [
+     0.955,
+     0.9567,
+     0.9739
+    ],
+    "found": 0.4003,
+    "money_covered": 0.8192,
+    "false_alerts_per_fraud": 0.0738,
+    "p2p_flagged_per_fraud": 0.0288,
+    "false_alerts_by_role": {
+     "SERVICE": 2,
+     "P2P": 23,
+     "VICTIM": 15,
+     "DUST": 0,
+     "FRAMED": 17,
+     "BAIT": 1,
+     "LANDLORD": 1
+    }
+   },
+   "V3 G3": {
+    "tp": 736,
+    "fp": 7,
+    "precision": 0.9906,
+    "precision_ci_lo5_hi": [
+     0.9778,
+     0.9804,
+     0.9987
+    ],
+    "precision_complementary": 0.9986,
+    "precision_complementary_ci_lo5_hi": [
+     0.9958,
+     0.9959,
+     1.0
+    ],
+    "found": 0.3031,
+    "money_covered": 0.3432,
+    "false_alerts_per_fraud": 0.0088,
+    "p2p_flagged_per_fraud": 0.0075,
+    "false_alerts_by_role": {
+     "SERVICE": 0,
+     "P2P": 6,
+     "VICTIM": 0,
+     "DUST": 0,
+     "FRAMED": 1,
+     "BAIT": 0,
+     "LANDLORD": 0
+    }
+   }
+  }
+ }
+}
